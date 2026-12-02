@@ -15,10 +15,17 @@
 <style>
 html{scroll-behavior:smooth}
 body{margin:0;background:#F7F6F3;color:#141414;-webkit-font-smoothing:antialiased}
-a{color:#141414;text-decoration:none}a:hover{color:#E8501C}
+a{color:#141414;text-decoration:none}a:hover{color:#341F1A}
 input,textarea,button{font:inherit}
 ::selection{background:#141414;color:#F7F6F3}
 @keyframes pulse{0%,100%{opacity:1}50%{opacity:0.25}}
+.work-card .work-overlay{background:rgba(20,20,20,0);transition:background .3s}
+.work-card .work-cta{opacity:0;transition:opacity .3s}
+.work-card:hover .work-overlay{background:rgba(20,20,20,0.3)}
+.work-card:hover .work-cta{opacity:1}
+.work-card img{transition:transform .8s cubic-bezier(.2,.7,.2,1)}
+.work-card:hover img{transform:scale(1.03)}
+.nav-pill{transition:background .2s,color .2s}
 </style>
 </helmet>
 <div style="font-family:'Geist',sans-serif;font-size:14px;line-height:1.5;background:#F7F6F3;color:#141414;min-height:100vh">
@@ -26,14 +33,15 @@ input,textarea,button{font:inherit}
 <header style="position:sticky;top:0;z-index:20;background:rgba(247,246,243,0.92);backdrop-filter:blur(10px)">
   <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:10px 24px;align-items:center;padding:16px clamp(16px,2.4vw,32px)">
     <a href="#top" style="font-weight:600;letter-spacing:-0.01em">Hrithick.xyz</a>
-    <nav style="display:flex;gap:4px 20px;flex-wrap:wrap;color:#6B6862">
-      <a href="#work" style="color:#141414" style-hover="color:#E8501C">Work</a>
-      <a href="#practice" style="color:#141414" style-hover="color:#E8501C">Practice</a>
-      <a href="#about" style="color:#141414" style-hover="color:#E8501C">Info</a>
-      <a href="#enquiry" style="color:#141414" style-hover="color:#E8501C">Enquiry</a>
-      <a href="/portal" style="color:#6B6862" style-hover="color:#E8501C">Client login</a>
+    <nav style="display:flex;gap:2px;padding:4px;border-radius:999px;background:#EDEBE6;flex-wrap:wrap;justify-self:center">
+      <sc-for list="{{ navItems }}" as="n" hint-placeholder-count="4">
+        <a href="{{ n.href }}" style="padding:7px 14px;border-radius:999px;font-size:13px;background:{{ n.bg }};color:{{ n.fg }};font-weight:{{ n.weight }}">{{ n.label }}</a>
+      </sc-for>
     </nav>
-    <a href="#enquiry" style="justify-self:end;display:flex;align-items:center;gap:8px;padding:7px 14px;border-radius:999px;background:#141414;color:#F7F6F3;font-size:13px" style-hover="background:#E8501C;color:#141414">{{ dot }}{{ spotsLabel }}</a>
+    <div style="justify-self:end;display:flex;flex-direction:column;align-items:flex-end;gap:6px">
+      <a href="#enquiry" style="display:flex;align-items:center;gap:8px;padding:7px 14px;border-radius:999px;background:#141414;color:#F7F6F3;font-size:13px" style-hover="background:#341F1A;color:#FFF8E7">{{ dot }}{{ spotsLabel }}</a>
+      <a href="/portal" style="color:#8A867E;font-size:12px">Client login</a>
+    </div>
   </div>
 </header>
 
@@ -46,7 +54,7 @@ input,textarea,button{font:inherit}
   <div style="grid-column:span 2;display:flex;flex-direction:column;gap:28px">
     <h1 style="margin:0;max-width:17ch;font-weight:500;font-size:clamp(32px,4.4vw,64px);line-height:1.02;letter-spacing:-0.035em;text-wrap:balance">Turning established names into worlds people want to step into.</h1>
     <div style="display:flex;gap:10px;flex-wrap:wrap">
-      <a href="#enquiry" style="padding:11px 18px;border-radius:999px;background:#E8501C;color:#141414;font-weight:500" style-hover="background:#141414;color:#F7F6F3">Start a project</a>
+      <a href="#enquiry" style="padding:11px 18px;border-radius:999px;background:#341F1A;color:#FFF8E7;font-weight:500" style-hover="background:#141414;color:#F7F6F3">Start a project</a>
       <a href="#practice" style="padding:11px 18px;border-radius:999px;border:1px solid #D9D6CF;color:#141414" style-hover="border-color:#141414">Ways to work together</a>
     </div>
   </div>
@@ -63,9 +71,14 @@ input,textarea,button{font:inherit}
   </div>
   <div style="columns:{{ colsCss }};column-gap:8px">
     <sc-for list="{{ works }}" as="w" hint-placeholder-count="10">
-      <a href="{{ w.href }}" target="_blank" style="display:block;break-inside:avoid;margin-bottom:8px;position:relative;overflow:hidden;border-radius:4px;background:{{ w.bg }};color:#141414" style-hover="color:#141414">
-        <img src="{{ w.src }}" alt="{{ w.title }}" loading="lazy" style="width:100%;display:block;aspect-ratio:{{ w.ratio }};object-fit:cover;transition:transform .8s cubic-bezier(.2,.7,.2,1)" style-hover="transform:scale(1.03)">
-        <span style="position:absolute;left:8px;bottom:8px;display:flex;gap:8px;padding:4px 8px;border-radius:3px;background:rgba(247,246,243,0.94);font-size:12px"><span style="font-weight:500">{{ w.title }}</span><span style="color:#6B6862">{{ w.tag }}</span></span>
+      <a href="{{ w.href }}" target="_blank" class="work-card" style="display:block;break-inside:avoid;margin-bottom:14px;color:#141414">
+        <div style="position:relative;overflow:hidden;border-radius:4px;background:{{ w.bg }}">
+          <img src="{{ w.src }}" alt="{{ w.title }}" loading="lazy" style="width:100%;display:block;aspect-ratio:{{ w.ratio }};object-fit:cover">
+          <span class="work-overlay" style="position:absolute;inset:0;display:flex;align-items:center;justify-content:center"><span class="work-cta" style="padding:8px 16px;border-radius:999px;background:#F7F6F3;color:#141414;font-size:12px;font-weight:500">See case study ↗</span></span>
+        </div>
+        <div style="display:flex;justify-content:space-between;gap:8px;padding:8px 2px 0;font-size:12px">
+          <span style="font-weight:500">{{ w.title }}</span><span style="color:#6B6862">{{ w.tag }}</span>
+        </div>
       </a>
     </sc-for>
   </div>
@@ -140,6 +153,13 @@ input,textarea,button{font:inherit}
       <div style="display:flex;flex-direction:column;gap:2px"><span style="color:#141414;font-weight:500">Disciplines</span><span>Positioning</span><span>Identity &amp; art direction</span><span>Systems &amp; teams</span></div>
       <div style="display:flex;flex-direction:column;gap:2px"><span style="color:#141414;font-weight:500">Engagement</span><span>8 to 10 weeks</span><span>Direct with Hrithick</span><span>Limited clients</span></div>
     </div>
+    <div style="border-radius:16px;border:1px solid #E4E1DA;overflow:hidden;max-width:460px;margin-top:8px">
+      <div style="padding:10px 16px;background:#F1EFE9;font-size:13px;color:#6B6862">A note from me, directly:</div>
+      <div style="padding:16px;display:flex;gap:12px;align-items:flex-start;background:#FFFFFF">
+        <img src="https://hrithick.xyz/assets/art/portrait-bw-1120.webp" alt="Hrithick Chowdary" style="width:34px;height:34px;border-radius:50%;object-fit:cover;flex:none;filter:grayscale(1)">
+        <p style="margin:0;font-size:14px;line-height:1.5;color:#3E3C38;text-wrap:pretty">Most founders and experts I meet are better at their craft than their public presence lets on. I take that gap personally — it's the whole reason this practice exists. I read every enquiry myself, and I only take on work I can give real attention to.</p>
+      </div>
+    </div>
   </div>
 </section>
 
@@ -169,19 +189,46 @@ input,textarea,button{font:inherit}
   <div style="grid-column:span 2;max-width:760px">
     <sc-if value="{{ notSent }}" hint-placeholder-val="{{ true }}">
       <form onSubmit="{{ submit }}" style="display:flex;flex-direction:column;gap:22px">
-        <p style="margin:0;font-size:clamp(20px,1.8vw,26px);line-height:1.25;letter-spacing:-0.02em">What would you like your name to make possible?</p>
-        <div style="display:flex;gap:6px;flex-wrap:wrap">
-          <sc-for list="{{ chips }}" as="c" hint-placeholder-count="5">
-            <button type="button" onClick="{{ c.onClick }}" style="padding:7px 13px;border-radius:999px;border:1px solid {{ c.bd }};background:{{ c.bg }};color:{{ c.fg }};cursor:pointer;font-size:13px">{{ c.label }}</button>
-          </sc-for>
+        <div style="display:flex;flex-direction:column;gap:6px">
+          <div style="display:flex;gap:6px">
+            <sc-for list="{{ eqDots }}" as="d" hint-placeholder-count="3">
+              <span style="flex:1;height:4px;border-radius:999px;background:{{ d.bg }}"></span>
+            </sc-for>
+          </div>
+          <span style="font-size:12px;color:#8A867E">About 2 minutes · {{ eqStepLabel }}</span>
         </div>
-        <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:22px">
-          <input name="name" required="" placeholder="Name" style="padding:10px 0;border:none;border-bottom:1px solid #CFCBC3;background:transparent;font-size:15px;outline:none">
-          <input name="email" type="email" required="" placeholder="Email" style="padding:10px 0;border:none;border-bottom:1px solid #CFCBC3;background:transparent;font-size:15px;outline:none">
+
+        <div style="display:{{ eqStep0Disp }};flex-direction:column;gap:22px">
+          <p style="margin:0;font-size:clamp(20px,1.8vw,26px);line-height:1.25;letter-spacing:-0.02em">What would you like your name to make possible?</p>
+          <div style="display:flex;gap:6px;flex-wrap:wrap">
+            <sc-for list="{{ chips }}" as="c" hint-placeholder-count="5">
+              <button type="button" onClick="{{ c.onClick }}" style="padding:7px 13px;border-radius:999px;border:1px solid {{ c.bd }};background:{{ c.bg }};color:{{ c.fg }};cursor:pointer;font-size:13px">{{ c.label }}</button>
+            </sc-for>
+          </div>
+          <button type="button" onClick="{{ eqNext }}" style="align-self:flex-start;padding:11px 20px;border-radius:999px;border:none;background:#141414;color:#F7F6F3;cursor:pointer;font-size:14px">Next →</button>
         </div>
-        <input name="link" placeholder="Website or social link" style="padding:10px 0;border:none;border-bottom:1px solid #CFCBC3;background:transparent;font-size:15px;outline:none">
-        <textarea name="message" required="" rows="4" placeholder="Where you are now, and the ambition ahead" style="padding:10px 0;border:none;border-bottom:1px solid #CFCBC3;background:transparent;font-size:15px;outline:none;resize:vertical"></textarea>
-        <button type="submit" style="align-self:flex-start;padding:11px 20px;border-radius:999px;border:none;background:#141414;color:#F7F6F3;cursor:pointer;font-size:14px" style-hover="background:#E8501C;color:#141414">Send enquiry ↗</button>
+
+        <div style="display:{{ eqStep1Disp }};flex-direction:column;gap:22px">
+          <p style="margin:0;font-size:clamp(20px,1.8vw,26px);line-height:1.25;letter-spacing:-0.02em">Who am I speaking with?</p>
+          <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:22px">
+            <input name="name" required="{{ true }}" placeholder="Name" style="padding:10px 0;border:none;border-bottom:1px solid #CFCBC3;background:transparent;font-size:15px;outline:none">
+            <input name="email" type="email" required="{{ true }}" placeholder="Email" style="padding:10px 0;border:none;border-bottom:1px solid #CFCBC3;background:transparent;font-size:15px;outline:none">
+          </div>
+          <div style="display:flex;gap:10px">
+            <button type="button" onClick="{{ eqBack }}" style="padding:11px 20px;border-radius:999px;border:1px solid #D9D6CF;background:none;color:#141414;cursor:pointer;font-size:14px">Back</button>
+            <button type="button" onClick="{{ eqNext }}" style="padding:11px 20px;border-radius:999px;border:none;background:#141414;color:#F7F6F3;cursor:pointer;font-size:14px">Next →</button>
+          </div>
+        </div>
+
+        <div style="display:{{ eqStep2Disp }};flex-direction:column;gap:22px">
+          <p style="margin:0;font-size:clamp(20px,1.8vw,26px);line-height:1.25;letter-spacing:-0.02em">Where you are now, and the ambition ahead.</p>
+          <input name="link" placeholder="Website or social link (optional)" style="padding:10px 0;border:none;border-bottom:1px solid #CFCBC3;background:transparent;font-size:15px;outline:none">
+          <textarea name="message" required="{{ true }}" rows="4" placeholder="A few lines on where you are and where you want to go" style="padding:10px 0;border:none;border-bottom:1px solid #CFCBC3;background:transparent;font-size:15px;outline:none;resize:vertical"></textarea>
+          <div style="display:flex;gap:10px">
+            <button type="button" onClick="{{ eqBack }}" style="padding:11px 20px;border-radius:999px;border:1px solid #D9D6CF;background:none;color:#141414;cursor:pointer;font-size:14px">Back</button>
+            <button type="submit" style="padding:11px 20px;border-radius:999px;border:none;background:#141414;color:#F7F6F3;cursor:pointer;font-size:14px">Send enquiry ↗</button>
+          </div>
+        </div>
       </form>
     </sc-if>
     <sc-if value="{{ sent }}" hint-placeholder-val="{{ false }}">
@@ -212,7 +259,7 @@ input,textarea,button{font:inherit}
       <a href="mailto:collab@hrithick.xyz" style="color:#6B6862">collab@hrithick.xyz</a>
       <a href="https://houseofsvolta.com" target="_blank" style="color:#6B6862">House of Svolta ↗</a>
     </div>
-    <a href="#enquiry" style="justify-self:start;align-self:start;display:flex;align-items:center;gap:8px;padding:7px 14px;border-radius:999px;background:#141414;color:#F7F6F3;font-size:13px" style-hover="background:#E8501C;color:#141414">{{ dot }}{{ spotsLabel }}</a>
+    <a href="#enquiry" style="justify-self:start;align-self:start;display:flex;align-items:center;gap:8px;padding:7px 14px;border-radius:999px;background:#141414;color:#F7F6F3;font-size:13px" style-hover="background:#341F1A;color:#FFF8E7">{{ dot }}{{ spotsLabel }}</a>
   </div>
   <div style="font-weight:600;font-size:clamp(56px,15.5vw,280px);line-height:0.8;letter-spacing:-0.065em;margin-left:-0.04em">Hrithick</div>
   <div style="display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;font-size:12px;color:#8A867E">
@@ -227,14 +274,21 @@ const sb = window.supabase.createClient('https://puozickscvklidwjfvon.supabase.c
 const DEFAULT_TEAM_ID = '00000000-0000-0000-0000-000000000001';
 
 class Component extends DCLogic {
-  state = { svc: 0, faq: -1, filter: 'All', chip: null, sent: false, sentName: '', now: Date.now() };
-  componentDidMount() { this.t = setInterval(() => this.setState({ now: Date.now() }), 20000); }
-  componentWillUnmount() { clearInterval(this.t); }
+  state = { svc: 0, faq: -1, filter: 'All', chip: null, sent: false, sentName: '', now: Date.now(), section: 'top', eqStep: 0 };
+  componentDidMount() {
+    this.t = setInterval(() => this.setState({ now: Date.now() }), 20000);
+    const ids = ['top', 'work', 'practice', 'about', 'enquiry'];
+    this.io = new IntersectionObserver(entries => {
+      entries.forEach(e => { if (e.isIntersecting) this.setState({ section: e.target.id }); });
+    }, { rootMargin: '-40% 0px -55% 0px' });
+    ids.forEach(id => { const el = document.getElementById(id); if (el) this.io.observe(el); });
+  }
+  componentWillUnmount() { clearInterval(this.t); this.io && this.io.disconnect(); }
   renderVals() {
     const h = React.createElement, s = this.state;
     const spots = this.props.spots ?? 2;
     const cols = this.props.galleryCols ?? 4;
-    const dot = h('span', { style: { width: 7, height: 7, borderRadius: '50%', background: '#E8501C', display: 'inline-block', animation: 'pulse 1.6s ease-in-out infinite' } });
+    const dot = h('span', { style: { width: 7, height: 7, borderRadius: '50%', background: '#341F1A', display: 'inline-block', animation: 'pulse 1.6s ease-in-out infinite' } });
 
     const all = [
       { title: 'Litchi Siciliani', tag: 'Brand world', cat: 'Brand', src: 'https://framerusercontent.com/images/vAEMpzHcA47iSeQq3N9IIEDqMkE.jpg', href: 'https://hrithick.com/works/reckless-protagonistas', bg: '#C9302C', ratio: '4/5' },
@@ -244,11 +298,14 @@ class Component extends DCLogic {
       { title: 'Forbidden Fire', tag: 'Artwork', cat: 'Art', src: 'https://framerusercontent.com/images/6Ahird8o56olj3xlHrs0LWzhw.png?width=1200', href: 'https://hrithick.com/works/ascii', bg: '#E9A90C', ratio: '1/1' },
       { title: 'A Reputation Becomes a World', tag: 'Editorial', cat: 'Editorial', src: 'https://hrithick.xyz/assets/art/recognition-1774.webp', href: 'https://hrithick.xyz/', bg: '#3B2F2A', ratio: '16/10' },
       { title: '3D Statue', tag: '3D', cat: 'Art', src: 'https://framerusercontent.com/images/dpDCGP3kGAjsxiiz3JxagFrs2U.png?width=600', href: 'https://www.behance.net/hrithicchowdar1', bg: '#141414', ratio: '4/5' },
-      { title: 'Open Hearted', tag: 'Procreate', cat: 'Art', src: 'https://framerusercontent.com/images/Xm3SfnhlxoxONf0NuYFGppDJ1dE.gif', href: 'https://hrithick.com/works/procreate', bg: '#FF4F17', ratio: '1/1' },
       { title: 'The Details', tag: 'Editorial', cat: 'Editorial', src: 'https://hrithick.xyz/assets/art/details-1448.webp', href: 'https://hrithick.xyz/', bg: '#3B2F2A', ratio: '4/3' },
       { title: '3D Face Studies', tag: '3D', cat: 'Art', src: 'https://framerusercontent.com/images/yhwAkIhyAvVvyGsEzUzqJ6oT0w.png?width=1200', href: 'https://www.behance.net/hrithicchowdar1', bg: '#1E40AF', ratio: '4/5' },
       { title: 'Sculpted Form', tag: '3D', cat: 'Art', src: 'https://framerusercontent.com/images/OjmvPHtRg1OAPqUOxPqiQnOwHn8.jpg?width=1000', href: 'https://www.behance.net/hrithicchowdar1', bg: '#141414', ratio: '3/4' },
     ];
+    const navItems = [['Work', '#work'], ['Practice', '#practice'], ['Info', '#about'], ['Enquiry', '#enquiry']].map(([label, href]) => {
+      const on = s.section === href.slice(1);
+      return { label, href, bg: on ? '#141414' : 'transparent', fg: on ? '#F7F6F3' : '#6B6862', weight: on ? 500 : 400 };
+    });
     const works = s.filter === 'All' ? all : all.filter(w => w.cat === s.filter);
     const filters = ['All', 'Brand', 'Art', 'Editorial'].map(l => ({ label: l, fg: s.filter === l ? '#141414' : '#8A867E', onClick: () => this.setState({ filter: l }) }));
 
@@ -271,6 +328,17 @@ class Component extends DCLogic {
     ].map(([q, a], i) => ({ q, a, open: s.faq === i, sign: s.faq === i ? '−' : '+', onClick: () => this.setState({ faq: s.faq === i ? -1 : i }) }));
 
     const chips = ['Personal Institution', 'Concept to Distribution', 'Ghost Founder', 'Art & Creative Direction', 'Not sure yet'].map(l => { const on = s.chip === l; return { label: l, bg: on ? '#141414' : 'transparent', fg: on ? '#F7F6F3' : '#141414', bd: on ? '#141414' : '#CFCBC3', onClick: () => this.setState({ chip: l }) }; });
+    const eqDots = [0, 1, 2].map(i => ({ bg: i <= s.eqStep ? '#141414' : '#E4E1DA' }));
+    const eqStepLabel = ['Step 1 of 3', 'Step 2 of 3', 'Step 3 of 3'][s.eqStep];
+    const eqNext = () => {
+      if (s.eqStep === 1) {
+        const nameEl = document.querySelector('#enquiry [name=name]'), emailEl = document.querySelector('#enquiry [name=email]');
+        if (nameEl && !nameEl.reportValidity()) return;
+        if (emailEl && !emailEl.reportValidity()) return;
+      }
+      this.setState(st => ({ eqStep: Math.min(2, st.eqStep + 1) }));
+    };
+    const eqBack = () => this.setState(st => ({ eqStep: Math.max(0, st.eqStep - 1) }));
 
     const fmt = tz => { try { return new Date(s.now).toLocaleTimeString('en-GB', { hour: '2-digit', minute: '2-digit', timeZone: tz }); } catch (e) { return '--:--'; } };
     const clocks = [{ city: 'India', time: fmt('Asia/Kolkata') }, { city: 'Europe', time: fmt('Europe/Rome') }];
@@ -286,11 +354,12 @@ class Component extends DCLogic {
     };
 
     return {
-      dot, works, filters, caseSteps, services, faqs, chips, clocks, submit,
+      dot, navItems, works, filters, caseSteps, services, faqs, chips, clocks, submit,
       colsCss: `${cols} 220px`,
       spotsLabel: `${spots} ${spots === 1 ? 'spot' : 'spots'} left this quarter`,
       notSent: !s.sent, sent: s.sent, sentName: s.sentName,
-      reset: () => this.setState({ sent: false, chip: null }),
+      eqStep0Disp: s.eqStep === 0 ? 'flex' : 'none', eqStep1Disp: s.eqStep === 1 ? 'flex' : 'none', eqStep2Disp: s.eqStep === 2 ? 'flex' : 'none', eqDots, eqStepLabel, eqNext, eqBack,
+      reset: () => this.setState({ sent: false, chip: null, eqStep: 0 }),
     };
   }
 }
