@@ -187,7 +187,7 @@ input,textarea,button{font:inherit}
     <a href="https://calendly.com/mikkilinenihrithickchowdary/30min" target="_blank" style="color:#341F1A;border-bottom:1px solid currentColor;align-self:flex-start;margin-top:8px">Or book a 30-min call ↗</a>
   </div>
   <div style="grid-column:span 2;max-width:760px">
-      <form onSubmit="{{ submit }}" style="display:flex;flex-direction:column;gap:22px">
+      <form onSubmit="{{ submit }}" novalidate="{{ true }}" style="display:flex;flex-direction:column;gap:22px">
         <div style="display:flex;flex-direction:column;gap:6px">
           <div style="display:flex;gap:6px">
             <sc-for list="{{ eqDots }}" as="d" hint-placeholder-count="3">
@@ -195,6 +195,7 @@ input,textarea,button{font:inherit}
             </sc-for>
           </div>
           <span style="font-size:12px;color:#8A867E">About 2 minutes · {{ eqStepLabel }}</span>
+          <span style="font-size:13px;color:#B5472F;min-height:16px">{{ eqError }}</span>
         </div>
 
         <div style="display:{{ eqStep0Disp }};flex-direction:column;gap:22px">
@@ -210,8 +211,8 @@ input,textarea,button{font:inherit}
         <div style="display:{{ eqStep1Disp }};flex-direction:column;gap:22px">
           <p style="margin:0;font-size:clamp(20px,1.8vw,26px);line-height:1.25;letter-spacing:-0.02em">Who am I speaking with?</p>
           <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:22px">
-            <input name="name" required="{{ true }}" placeholder="Name" style="padding:10px 0;border:none;border-bottom:1px solid #CFCBC3;background:transparent;font-size:15px;outline:none">
-            <input name="email" type="email" required="{{ true }}" placeholder="Email" style="padding:10px 0;border:none;border-bottom:1px solid #CFCBC3;background:transparent;font-size:15px;outline:none">
+            <input name="name" placeholder="Name" style="padding:10px 0;border:none;border-bottom:1px solid {{ eqNameBd }};background:transparent;font-size:15px;outline:none">
+            <input name="email" type="email" placeholder="Email" style="padding:10px 0;border:none;border-bottom:1px solid {{ eqEmailBd }};background:transparent;font-size:15px;outline:none">
           </div>
           <div style="display:flex;gap:10px">
             <button type="button" onClick="{{ eqBack }}" style="padding:11px 20px;border-radius:1px;border:1px solid #D9D6CF;background:none;color:#341F1A;cursor:pointer;font-size:14px">Back</button>
@@ -222,7 +223,7 @@ input,textarea,button{font:inherit}
         <div style="display:{{ eqStep2Disp }};flex-direction:column;gap:22px">
           <p style="margin:0;font-size:clamp(20px,1.8vw,26px);line-height:1.25;letter-spacing:-0.02em">Where you are now, and the ambition ahead.</p>
           <input name="link" placeholder="Website or social link (optional)" style="padding:10px 0;border:none;border-bottom:1px solid #CFCBC3;background:transparent;font-size:15px;outline:none">
-          <textarea name="message" required="{{ true }}" rows="4" placeholder="A few lines on where you are and where you want to go" style="padding:10px 0;border:none;border-bottom:1px solid #CFCBC3;background:transparent;font-size:15px;outline:none;resize:vertical"></textarea>
+          <textarea name="message" rows="4" placeholder="A few lines on where you are and where you want to go" style="padding:10px 0;border:none;border-bottom:1px solid {{ eqMessageBd }};background:transparent;font-size:15px;outline:none;resize:vertical"></textarea>
           <div style="display:flex;gap:10px">
             <button type="button" onClick="{{ eqBack }}" style="padding:11px 20px;border-radius:1px;border:1px solid #D9D6CF;background:none;color:#341F1A;cursor:pointer;font-size:14px">Back</button>
             <button type="submit" style="padding:11px 20px;border-radius:1px;border:none;background:#341F1A;color:#FFF8E7;cursor:pointer;font-size:14px">Send enquiry ↗</button>
@@ -260,7 +261,7 @@ const sb = window.supabase.createClient('https://puozickscvklidwjfvon.supabase.c
 const DEFAULT_TEAM_ID = '00000000-0000-0000-0000-000000000001';
 
 class Component extends DCLogic {
-  state = { svc: 0, faq: -1, filter: 'All', chip: null, section: 'top', eqStep: 0 };
+  state = { svc: 0, faq: -1, filter: 'All', chip: null, section: 'top', eqStep: 0, eqError: '', eqErrField: '' };
   componentDidMount() {
     const ids = ['top', 'work', 'practice', 'about', 'enquiry'];
     this.io = new IntersectionObserver(entries => {
@@ -315,33 +316,40 @@ class Component extends DCLogic {
     const chips = ['Personal Institution', 'Concept to Distribution', 'Ghost Founder', 'Art & Creative Direction', 'Not sure yet'].map(l => { const on = s.chip === l; return { label: l, bg: on ? '#341F1A' : 'transparent', fg: on ? '#FFF8E7' : '#341F1A', bd: on ? '#341F1A' : '#CFCBC3', onClick: () => this.setState({ chip: l }) }; });
     const eqDots = [0, 1, 2].map(i => ({ bg: i <= s.eqStep ? '#341F1A' : '#E4E1DA' }));
     const eqStepLabel = ['Step 1 of 3', 'Step 2 of 3', 'Step 3 of 3'][s.eqStep];
+    const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
     const eqNext = () => {
       if (s.eqStep === 1) {
         const nameEl = document.querySelector('#enquiry [name=name]'), emailEl = document.querySelector('#enquiry [name=email]');
-        if (nameEl && !nameEl.reportValidity()) return;
-        if (emailEl && !emailEl.reportValidity()) return;
+        const name = nameEl ? nameEl.value.trim() : '', email = emailEl ? emailEl.value.trim() : '';
+        if (!name) { this.setState({ eqError: 'Please add your name.', eqErrField: 'name' }); nameEl && nameEl.focus(); return; }
+        if (!email || !EMAIL_RE.test(email)) { this.setState({ eqError: 'Please add a valid email.', eqErrField: 'email' }); emailEl && emailEl.focus(); return; }
       }
-      this.setState(st => ({ eqStep: Math.min(2, st.eqStep + 1) }));
+      this.setState(st => ({ eqStep: Math.min(2, st.eqStep + 1), eqError: '', eqErrField: '' }));
     };
-    const eqBack = () => this.setState(st => ({ eqStep: Math.max(0, st.eqStep - 1) }));
+    const eqBack = () => this.setState(st => ({ eqStep: Math.max(0, st.eqStep - 1), eqError: '', eqErrField: '' }));
 
     const submit = e => {
       e.preventDefault();
       const f = new FormData(e.target), name = f.get('name') || '';
+      const message = (f.get('message') || '').toString().trim();
+      if (!message) { this.setState({ eqError: 'Please add a few lines before sending.', eqErrField: 'message' }); return; }
       sb.from('enquiries').insert({
         team_id: DEFAULT_TEAM_ID, name: String(name), email: f.get('email'), link: f.get('link') || '',
-        service: s.chip || '', message: f.get('message'),
+        service: s.chip || '', message,
       }).then(({ error }) => {
         if (error) console.error('enquiry save failed', error);
         window.location.href = '/thank-you?name=' + encodeURIComponent(String(name).split(' ')[0] || '');
       });
     };
 
+    const fieldBd = key => s.eqErrField === key ? '#B5472F' : '#CFCBC3';
+
     return {
       dot, navItems, works, filters, caseSteps, services, faqs, chips, submit,
       colsCss: `${cols} 220px`,
       spotsLabel: `${spots} ${spots === 1 ? 'spot' : 'spots'} left this quarter`,
       eqStep0Disp: s.eqStep === 0 ? 'flex' : 'none', eqStep1Disp: s.eqStep === 1 ? 'flex' : 'none', eqStep2Disp: s.eqStep === 2 ? 'flex' : 'none', eqDots, eqStepLabel, eqNext, eqBack,
+      eqError: s.eqError || '', eqNameBd: fieldBd('name'), eqEmailBd: fieldBd('email'), eqMessageBd: fieldBd('message'),
     };
   }
 }
