@@ -31,7 +31,7 @@ input:focus,select:focus,textarea:focus{outline:none;border-color:var(--line2) !
 </helmet>
 <div data-theme="{{ theme }}" style="position:relative;min-height:100vh;font-family:-apple-system,BlinkMacSystemFont,'SF Pro Text','Geist',sans-serif;font-size:14px;line-height:1.45;color:var(--fg);background:var(--base);transition:background .4s">
 <div style="position:fixed;inset:0;z-index:0;overflow:hidden">
-  <img src="https://hrithick.xyz/assets/art/recognition-1774.webp" alt="" style="width:100%;height:100%;object-fit:cover;display:block;transform:scale(1.06);filter:saturate(1.1)">
+  <img src="https://framerusercontent.com/images/vAEMpzHcA47iSeQq3N9IIEDqMkE.jpg" alt="" style="width:100%;height:100%;object-fit:cover;display:block;transform:scale(1.06);filter:saturate(1.1)">
   <sc-if value="{{ customWall }}" hint-placeholder-val="{{ false }}"><img src="{{ wallpaper }}" alt="" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block;transform:scale(1.06);filter:saturate(1.1)"></sc-if>
   <div style="position:absolute;inset:0;background:var(--tint);transition:background .4s"></div>
 </div>
@@ -681,7 +681,8 @@ function seed() {
     seq: 100,
   };
 }
-const WALL = { Recognition: 'https://hrithick.xyz/assets/art/recognition-1774.webp', People: 'https://hrithick.xyz/assets/art/proximity-1122.webp', Details: 'https://hrithick.xyz/assets/art/details-1448.webp', Litchi: 'https://framerusercontent.com/images/vAEMpzHcA47iSeQq3N9IIEDqMkE.jpg' };
+const WALL_IMG = 'https://framerusercontent.com/images/vAEMpzHcA47iSeQq3N9IIEDqMkE.jpg';
+const WALL = { Recognition: WALL_IMG, People: WALL_IMG, Details: WALL_IMG, Litchi: WALL_IMG };
 const STAGES = ['Enquiry', 'Call', 'Proposal', 'Won'];
 const W = { Enquiry: 0.1, Call: 0.3, Proposal: 0.6 };
 const SOURCE_OPTS = ['Referral', 'Outreach', 'Inbound', 'Content', 'Event', 'Other'];

@@ -143,7 +143,7 @@ input,textarea,button{font:inherit}
 <section id="about" data-screen-label="05 Info" style="padding:clamp(64px,8vw,120px) clamp(16px,2.4vw,32px);border-top:1px solid #E4E1DA;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:32px">
   <div style="display:flex;flex-direction:column;gap:16px">
     <span style="font-weight:500">Info</span>
-    <div style="max-width:240px;aspect-ratio:4/5;overflow:hidden;border-radius:4px;background:#341F1A"><img src="https://hrithick.xyz/assets/art/portrait-bw-1120.webp" alt="Portrait of Hrithick Chowdary" style="width:100%;height:100%;object-fit:cover;display:block;filter:grayscale(1)"></div>
+    <div style="max-width:240px;aspect-ratio:4/5;border-radius:4px;background:#341F1A;display:grid;place-items:center"><span style="font-size:72px;font-weight:600;color:#FFF8E7">H</span></div>
   </div>
   <div style="grid-column:span 2;display:flex;flex-direction:column;gap:24px;max-width:760px">
     <p style="margin:0;font-size:clamp(20px,1.8vw,26px);line-height:1.25;letter-spacing:-0.02em;text-wrap:pretty">From napkin sketch to an international brand. I'm the department in between.</p>
@@ -156,7 +156,7 @@ input,textarea,button{font:inherit}
     <div style="border-radius:16px;border:1px solid #E4E1DA;overflow:hidden;max-width:460px;margin-top:8px">
       <div style="padding:10px 16px;background:#CFE1E2;font-size:13px;color:#6B6862">A note from me, directly:</div>
       <div style="padding:16px;display:flex;gap:12px;align-items:flex-start;background:#FFFFFF">
-        <img src="https://hrithick.xyz/assets/art/portrait-bw-1120.webp" alt="Hrithick Chowdary" style="width:34px;height:34px;border-radius:50%;object-fit:cover;flex:none;filter:grayscale(1)">
+        <span style="width:34px;height:34px;border-radius:50%;flex:none;background:#341F1A;display:grid;place-items:center;font-size:14px;font-weight:600;color:#FFF8E7">H</span>
         <p style="margin:0;font-size:14px;line-height:1.5;color:#3E3C38;text-wrap:pretty">Most founders and experts I meet are better at their craft than their public presence lets on. I take that gap personally — it's the whole reason this practice exists. I read every enquiry myself, and I only take on work I can give real attention to.</p>
       </div>
     </div>
@@ -277,16 +277,15 @@ class Component extends DCLogic {
 
     const all = [
       { title: 'Litchi Siciliani', tag: 'Brand world', cat: 'Brand', src: 'https://framerusercontent.com/images/vAEMpzHcA47iSeQq3N9IIEDqMkE.jpg', href: 'https://hrithick.com/works/reckless-protagonistas', bg: '#C9302C', ratio: '4/5' },
-      { title: 'The People', tag: 'Editorial', cat: 'Editorial', src: 'https://hrithick.xyz/assets/art/proximity-1122.webp', href: 'https://hrithick.xyz/', bg: '#3B2F2A', ratio: '4/5' },
       { title: 'Retro Future', tag: 'Animation', cat: 'Art', src: 'https://framerusercontent.com/images/KEhrRBgsRXgF4Fad6AObNWMPVmg.gif', href: 'https://hrithick.com/works/retro-future', bg: '#1E3A8A', ratio: '1/1' },
       { title: 'Signature', tag: 'Art direction', cat: 'Art', src: 'https://framerusercontent.com/images/YNwd8QT1GqE7WqHQjukS0rX4afg.png?width=900', href: 'https://hrithick.com/', bg: '#8E14A0', ratio: '3/4' },
-      { title: 'Forbidden Fire', tag: 'Artwork', cat: 'Art', src: 'https://framerusercontent.com/images/6Ahird8o56olj3xlHrs0LWzhw.png?width=1200', href: 'https://hrithick.com/works/ascii', bg: '#E9A90C', ratio: '1/1' },
-      { title: 'A Reputation Becomes a World', tag: 'Editorial', cat: 'Editorial', src: 'https://hrithick.xyz/assets/art/recognition-1774.webp', href: 'https://hrithick.xyz/', bg: '#3B2F2A', ratio: '16/10' },
+      { title: 'Forbidden Fire', tag: 'Brand world', cat: 'Brand', src: 'https://mir-s3-cdn-cf.behance.net/project_modules/1400_webp/0fd3c3227595767.6842c0ddf277d.jpg', href: 'https://www.behance.net/gallery/227595767/Instagram-Post-Brand-Vanity', bg: '#E9A90C', ratio: '1/1' },
       { title: '3D Statue', tag: '3D', cat: 'Art', src: 'https://framerusercontent.com/images/dpDCGP3kGAjsxiiz3JxagFrs2U.png?width=600', href: 'https://www.behance.net/hrithicchowdar1/projects', bg: '#341F1A', ratio: '4/5' },
-      { title: 'The Details', tag: 'Editorial', cat: 'Editorial', src: 'https://hrithick.xyz/assets/art/details-1448.webp', href: 'https://hrithick.xyz/', bg: '#3B2F2A', ratio: '4/3' },
       { title: '3D Face Studies', tag: '3D', cat: 'Art', src: 'https://framerusercontent.com/images/yhwAkIhyAvVvyGsEzUzqJ6oT0w.png?width=1200', href: 'https://www.behance.net/hrithicchowdar1/projects', bg: '#1E40AF', ratio: '4/5' },
       { title: 'Sculpted Form', tag: '3D', cat: 'Art', src: 'https://framerusercontent.com/images/OjmvPHtRg1OAPqUOxPqiQnOwHn8.jpg?width=1000', href: 'https://www.behance.net/hrithicchowdar1/projects', bg: '#341F1A', ratio: '3/4' },
       { title: 'Space Monk', tag: 'Illustration', cat: 'Art', src: 'https://mir-s3-cdn-cf.behance.net/projects/404/e27bb9244164649.6991917aa7d86.jpg', href: 'https://www.behance.net/gallery/244164649/Space-Monk', bg: '#1B1B1B', ratio: '4/5' },
+      { title: 'The Details', tag: 'Editorial', cat: 'Editorial', src: 'https://mir-s3-cdn-cf.behance.net/project_modules/1400_webp/2d46ad227589897.6842a90f84a8d.jpg', href: 'https://www.behance.net/gallery/227589897/is-it-even-passion', bg: '#3B2F2A', ratio: '4/5' },
+      { title: 'Vanity, Heritage', tag: 'Brand world', cat: 'Brand', src: 'https://mir-s3-cdn-cf.behance.net/project_modules/hd_webp/64b695227595767.6842c0ddf2b66.jpg', href: 'https://www.behance.net/gallery/227595767/Instagram-Post-Brand-Vanity', bg: '#3B1A14', ratio: '4/5' },
     ];
     const navItems = [['Work', '#work'], ['Practice', '#practice'], ['Info', '#about'], ['Enquiry', '#enquiry']].map(([label, href]) => {
       const on = s.section === href.slice(1);
