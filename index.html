@@ -195,7 +195,7 @@ input,textarea,button{font:inherit}
             </sc-for>
           </div>
           <span style="font-size:12px;color:#8A867E">About 2 minutes · {{ eqStepLabel }}</span>
-          <span style="font-size:13px;color:#B5472F;min-height:16px">{{ eqError }}</span>
+          <span role="status" style="font-size:13px;color:#B5472F;min-height:16px">{{ eqError }}</span>
         </div>
 
         <div style="display:{{ eqStep0Disp }};flex-direction:column;gap:22px">
@@ -328,18 +328,30 @@ class Component extends DCLogic {
     };
     const eqBack = () => this.setState(st => ({ eqStep: Math.max(0, st.eqStep - 1), eqError: '', eqErrField: '' }));
 
-    const submit = e => {
+    const submit = async e => {
       e.preventDefault();
-      const f = new FormData(e.target), name = f.get('name') || '';
+      const form = e.currentTarget || e.target;
+      const button = form.querySelector('button[type="submit"]');
+      if (button?.disabled) return;
+
+      const f = new FormData(form), name = f.get('name') || '';
       const message = (f.get('message') || '').toString().trim();
       if (!message) { this.setState({ eqError: 'Please add a few lines before sending.', eqErrField: 'message' }); return; }
-      sb.from('enquiries').insert({
-        team_id: DEFAULT_TEAM_ID, name: String(name), email: f.get('email'), link: f.get('link') || '',
-        service: s.chip || '', message,
-      }).then(({ error }) => {
-        if (error) console.error('enquiry save failed', error);
+
+      if (button) button.disabled = true;
+      try {
+        this.setState({ eqError: '', eqErrField: '' });
+        const { error } = await sb.from('enquiries').insert({
+          team_id: DEFAULT_TEAM_ID, name: String(name), email: f.get('email'), link: f.get('link') || '',
+          service: s.chip || '', message,
+        });
+        if (error) throw error;
         window.location.href = '/thank-you?name=' + encodeURIComponent(String(name).split(' ')[0] || '');
-      });
+      } catch {
+        this.setState({ eqError: 'We couldn’t confirm your enquiry. Please try again or email collab@hrithick.xyz.', eqErrField: '' });
+      } finally {
+        if (button) button.disabled = false;
+      }
     };
 
     const fieldBd = key => s.eqErrField === key ? '#B5472F' : '#CFCBC3';
