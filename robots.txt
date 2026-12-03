@@ -1,0 +1,6 @@
+# Search crawling is allowed. Training preferences remain unchanged.
+User-agent: *
+Allow: /
+
+Sitemap: https://hrithick.xyz/sitemap.xml
+
