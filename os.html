@@ -1,0 +1,412 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Personal Institution OS</title>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@1,500;1,600;1,700&family=Bricolage+Grotesque:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ink:#15140F; --panel:#1E1C16; --line:#34312A; --bone:#F0EAE0; --soft:#C9C1B2; --muted:#8A8270;
+    --ochre:#C9A066; --terracotta:#D88A63;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;min-height:100vh;background:var(--ink);color:var(--bone);font-family:'Bricolage Grotesque',-apple-system,sans-serif;-webkit-font-smoothing:antialiased}
+  h1,h2,.serif{font-family:'Cormorant Garamond',serif;font-style:italic;font-weight:600}
+  a{color:inherit}
+  button{font:inherit;color:inherit;cursor:pointer}
+  input,textarea,select{font:inherit;color:var(--bone);background:transparent}
+  ::selection{background:var(--ochre);color:var(--ink)}
+  .wrap{max-width:1080px;margin:0 auto;padding:20px 20px 80px}
+  .topbar{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:18px}
+  .brand{font-size:15px;color:var(--muted);letter-spacing:0.02em}
+  .saved{font-size:12px;color:var(--muted)}
+  .client-tabs{display:flex;gap:6px;overflow-x:auto;padding-bottom:4px;margin-bottom:18px}
+  .client-pill{flex:none;padding:8px 16px;border-radius:999px;border:1px solid var(--line);background:var(--panel);color:var(--soft);font-size:13px;white-space:nowrap}
+  .client-pill.active{background:var(--ochre);color:var(--ink);border-color:var(--ochre);font-weight:600}
+  .client-pill.add{border-style:dashed;color:var(--muted)}
+  .card-panel{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:18px}
+  .header-card{display:flex;justify-content:space-between;align-items:flex-start;gap:20px;flex-wrap:wrap;margin-bottom:16px}
+  .client-name{font-size:28px;margin:0 0 4px}
+  .client-meta{font-size:13px;color:var(--soft)}
+  .stage-chip{display:inline-block;margin-top:8px;padding:3px 10px;border-radius:999px;border:1px solid var(--line);font-size:12px;color:var(--soft)}
+  .build-pct{font-size:48px;line-height:1;margin:0}
+  .now-in{font-size:13px;color:var(--ochre);margin-top:4px}
+  .track{display:flex;gap:4px;margin:16px 0 4px;flex-wrap:wrap}
+  .track-seg{flex:1;min-width:30px;height:8px;border-radius:3px;background:var(--line);cursor:pointer;position:relative}
+  .track-seg .fill{position:absolute;inset:0;border-radius:3px;background:var(--ochre)}
+  .track-seg.signed .fill{background:var(--ochre)}
+  .track-seg.current{outline:1.5px solid var(--bone);outline-offset:2px}
+  .tabs{display:flex;gap:4px;margin:20px 0 14px;border-bottom:1px solid var(--line)}
+  .tab-btn{padding:10px 14px;border:none;background:none;color:var(--muted);border-bottom:2px solid transparent;font-size:14px}
+  .tab-btn.active{color:var(--bone);border-color:var(--ochre)}
+  .week-panel{display:flex;flex-direction:column;gap:10px;margin-bottom:20px}
+  .week-obj-input{width:100%;padding:10px 12px;border:1px solid var(--line);border-radius:8px;background:var(--ink)}
+  .waiting-item{display:flex;justify-content:space-between;gap:10px;padding:8px 0;border-top:1px solid var(--line);font-size:13px}
+  .phase-row{border:1px solid var(--line);border-radius:12px;margin-bottom:10px;overflow:hidden;background:var(--panel)}
+  .phase-head{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px 16px;cursor:pointer}
+  .phase-title{font-size:16px}
+  .phase-pct{font-size:13px;color:var(--soft);display:flex;align-items:center;gap:10px}
+  .phase-body{padding:0 16px 16px;border-top:1px solid var(--line)}
+  .done-when{font-size:13px;color:var(--soft);padding:12px 0}
+  .signoff{display:flex;align-items:center;gap:8px;font-size:13px;color:var(--soft);margin-bottom:12px}
+  .card-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:8px}
+  .card-tile{text-align:left;padding:10px 12px;border-radius:9px;border:1px solid var(--line);background:var(--ink);display:flex;flex-direction:column;gap:6px}
+  .card-tile .title{font-size:13px}
+  .chip{display:inline-block;padding:2px 8px;border-radius:999px;font-size:11px;width:fit-content}
+  .chip-done{background:var(--ochre);color:var(--ink)}
+  .chip-waiting{border:1px solid var(--terracotta);color:var(--terracotta)}
+  .chip-progress{background:var(--line);color:var(--bone)}
+  .chip-notstarted{color:var(--muted)}
+  .card-note{font-size:11px;color:var(--muted)}
+  .overlay{position:fixed;inset:0;background:rgba(0,0,0,0.5);z-index:40}
+  .side-panel{position:fixed;top:0;right:0;bottom:0;width:min(420px,100%);background:var(--panel);border-left:1px solid var(--line);z-index:41;padding:22px;overflow-y:auto;display:flex;flex-direction:column;gap:14px}
+  .side-panel label{font-size:12px;color:var(--muted);display:block;margin-bottom:4px}
+  .side-panel input,.side-panel textarea,.side-panel select{width:100%;padding:9px 10px;border:1px solid var(--line);border-radius:8px;background:var(--ink)}
+  .side-panel textarea{min-height:60px;resize:vertical}
+  .close-btn{align-self:flex-end;background:none;border:none;font-size:20px;color:var(--muted)}
+  .rhythm-cols{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+  .log-item{padding:10px 0;border-top:1px solid var(--line);font-size:13px}
+  .add-row{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+  .add-row input,.add-row select,.add-row textarea{padding:8px 10px;border:1px solid var(--line);border-radius:8px;background:var(--ink);font-size:13px}
+  .btn{padding:8px 14px;border-radius:999px;border:1px solid var(--line);background:var(--ink);font-size:13px}
+  .btn-primary{background:var(--ochre);color:var(--ink);border-color:var(--ochre);font-weight:600}
+  .lib-group{margin-bottom:18px}
+  .lib-group h3{font-size:15px;color:var(--ochre);margin:0 0 8px}
+  .lib-item{display:flex;justify-content:space-between;gap:10px;padding:6px 0;font-size:13px;border-top:1px solid var(--line)}
+  .empty{color:var(--muted);font-size:13px;padding:12px 0}
+  @media (max-width: 700px) {
+    .rhythm-cols{grid-template-columns:1fr}
+    .header-card{flex-direction:column}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="topbar">
+    <span class="brand">Personal Institution OS</span>
+    <span class="saved" id="savedIndicator"></span>
+  </div>
+  <div class="client-tabs" id="clientTabs"></div>
+  <div id="app"></div>
+</div>
+
+<div id="sideOverlay" class="overlay" style="display:none"></div>
+<div id="sidePanel" class="side-panel" style="display:none"></div>
+
+<script>
+const SB_URL = 'https://puozickscvklidwjfvon.supabase.co';
+const SB_KEY = 'sb_publishable_OTokK2tq9dDsouQsA_NcnQ_FkeEXo7V';
+const sb = window.supabase.createClient(SB_URL, SB_KEY);
+const TEAM_ID = '00000000-0000-0000-0000-000000000001';
+
+const STATUS_WEIGHT = { 'Not started': 0, 'In progress': 0.4, 'Waiting on client': 0.5, 'Review': 0.8, 'Done': 1 };
+const STATUSES = ['Not started', 'In progress', 'Waiting on client', 'Review', 'Done'];
+const OWNERS = ['Hrithick', 'Client', 'Specialist', 'Together'];
+
+let STATE = { clients: [], activeClientId: null, activeTab: 'phases', expandedPhase: null, search: '', lastChange: null };
+
+function $(id) { return document.getElementById(id); }
+function esc(s) { return (s || '').toString().replace(/</g, '&lt;'); }
+
+function cardPct(card) { return STATUS_WEIGHT[card.status] ?? 0; }
+function phasePct(phase) {
+  if (phase.signedOff) return 1;
+  if (!phase.cards.length) return 0;
+  return phase.cards.reduce((a, c) => a + cardPct(c), 0) / phase.cards.length;
+}
+function buildPct(client) {
+  if (!client.phases.length) return 0;
+  return client.phases.reduce((a, p) => a + phasePct(p), 0) / client.phases.length;
+}
+function nowInPhase(client) {
+  return client.phases.find(p => !p.signedOff && phasePct(p) < 1) || client.phases[client.phases.length - 1];
+}
+function pctLabel(n) { return Math.round(n * 100) + '%'; }
+
+function setSaved(text) {
+  $('savedIndicator').textContent = text;
+  if (text === 'Saved') setTimeout(() => { if ($('savedIndicator').textContent === 'Saved') $('savedIndicator').textContent = ''; }, 1500);
+}
+
+async function loadAll() {
+  const { data, error } = await sb.rpc('get_pios_data', { p_team_id: TEAM_ID });
+  if (error) { console.error(error); $('app').innerHTML = '<p class="empty">Failed to load.</p>'; return; }
+  STATE.clients = data.clients || [];
+  if (!STATE.activeClientId && STATE.clients[0]) STATE.activeClientId = STATE.clients[0].id;
+  render();
+}
+
+function activeClient() { return STATE.clients.find(c => c.id === STATE.activeClientId); }
+
+function render() {
+  renderClientTabs();
+  const client = activeClient();
+  if (!client) { $('app').innerHTML = '<p class="empty">No clients yet.</p>'; return; }
+  const html = [];
+  html.push(renderHeader(client));
+  html.push(renderTabs());
+  if (STATE.activeTab === 'phases') { html.push(renderThisWeek(client)); html.push(renderPhases(client)); }
+  else if (STATE.activeTab === 'rhythm') html.push(renderRhythm(client));
+  else if (STATE.activeTab === 'library') html.push(renderLibrary(client));
+  $('app').innerHTML = html.join('');
+  wireHeader(client);
+  wireTabs();
+  if (STATE.activeTab === 'phases') { wireThisWeek(client); wirePhases(client); }
+  else if (STATE.activeTab === 'rhythm') wireRhythm(client);
+  else if (STATE.activeTab === 'library') wireLibrary(client);
+}
+
+function renderClientTabs() {
+  const el = $('clientTabs');
+  el.innerHTML = STATE.clients.map(c => `<button class="client-pill ${c.id === STATE.activeClientId ? 'active' : ''}" data-id="${c.id}">${esc(c.name)}</button>`).join('')
+    + `<button class="client-pill add" id="addClientBtn">+ New client</button>`;
+  el.querySelectorAll('.client-pill[data-id]').forEach(btn => btn.addEventListener('click', () => {
+    STATE.activeClientId = btn.getAttribute('data-id'); STATE.expandedPhase = null; render();
+  }));
+  $('addClientBtn').addEventListener('click', onAddClient);
+}
+
+function renderHeader(client) {
+  const np = nowInPhase(client);
+  const seats = STATE.clients.filter(c => c.stage !== 'Complete' && c.stage !== 'Prospect').length;
+  return `<div class="card-panel header-card">
+    <div>
+      <h1 class="client-name">${esc(client.name)}</h1>
+      <div class="client-meta">${esc(client.brand || '—')} · started ${client.startDate || 'not set'}</div>
+      <span class="stage-chip">${esc(client.stage)}</span>
+      <div class="client-meta" style="margin-top:10px">${seats} of 3 active seats</div>
+    </div>
+    <div>
+      <p class="build-pct">${pctLabel(buildPct(client))}</p>
+      <div class="now-in">now in ${esc(np ? np.name.split('(')[0].trim() : '—')}</div>
+    </div>
+  </div>
+  <div class="track">${client.phases.map(p => `<div class="track-seg ${p.signedOff ? 'signed' : ''} ${np && p.id === np.id ? 'current' : ''}" data-phase="${p.id}" title="${esc(p.name)} · ${pctLabel(phasePct(p))}"><div class="fill" style="width:${pctLabel(phasePct(p))}"></div></div>`).join('')}</div>`;
+}
+
+function wireHeader(client) {
+  document.querySelectorAll('.track-seg').forEach(seg => seg.addEventListener('click', () => {
+    STATE.activeTab = 'phases'; STATE.expandedPhase = seg.getAttribute('data-phase'); render();
+  }));
+}
+
+function renderTabs() {
+  return `<div class="tabs">
+    ${['phases', 'rhythm', 'library'].map(t => `<button class="tab-btn ${STATE.activeTab === t ? 'active' : ''}" data-tab="${t}">${t[0].toUpperCase() + t.slice(1)}</button>`).join('')}
+  </div>`;
+}
+function wireTabs() {
+  document.querySelectorAll('.tab-btn').forEach(b => b.addEventListener('click', () => { STATE.activeTab = b.getAttribute('data-tab'); render(); }));
+}
+
+function renderThisWeek(client) {
+  const waiting = [];
+  client.phases.forEach(p => p.cards.forEach(c => { if (c.status === 'Waiting on client') waiting.push({ phase: p.name, card: c }); }));
+  return `<div class="card-panel" style="margin-bottom:16px">
+    <label style="font-size:12px;color:var(--muted)">This week's objective</label>
+    <input class="week-obj-input" id="weekObjInput" value="${esc(client.weeklyObjective)}" placeholder="What matters most this week">
+    <div style="margin-top:12px">
+      <span style="font-size:12px;color:var(--muted)">Waiting on client (${waiting.length})</span>
+      ${waiting.length ? waiting.map(w => `<div class="waiting-item"><span>${esc(w.card.title)}</span><span style="color:var(--muted)">${esc(w.phase.split('(')[0].trim())}</span></div>`).join('') : '<div class="empty">Nothing waiting on the client.</div>'}
+    </div>
+  </div>`;
+}
+function wireThisWeek(client) {
+  const input = $('weekObjInput');
+  if (!input) return;
+  let t;
+  input.addEventListener('input', () => {
+    clearTimeout(t); setSaved('Saving…');
+    t = setTimeout(async () => {
+      const { error } = await sb.from('pios_clients').update({ weekly_objective: input.value }).eq('id', client.id);
+      setSaved(error ? '' : 'Saved');
+      client.weeklyObjective = input.value;
+    }, 500);
+  });
+}
+
+function chipClass(status) {
+  if (status === 'Done') return 'chip-done';
+  if (status === 'Waiting on client') return 'chip-waiting';
+  if (status === 'Not started') return 'chip-notstarted';
+  return 'chip-progress';
+}
+
+function renderPhases(client) {
+  const np = nowInPhase(client);
+  return client.phases.map((p, i) => {
+    const isOpen = STATE.expandedPhase ? STATE.expandedPhase === p.id : (np && p.id === np.id);
+    const done = p.cards.filter(c => c.status === 'Done').length;
+    return `<div class="phase-row">
+      <div class="phase-head" data-phase="${p.id}">
+        <span class="phase-title serif">${esc(p.code === 'day0' ? 'Day 0' : p.code)} · ${esc(p.name)}</span>
+        <span class="phase-pct">${done} of ${p.cards.length} done · ${pctLabel(phasePct(p))} ${isOpen ? '▾' : '▸'}</span>
+      </div>
+      ${isOpen ? `<div class="phase-body">
+        <div class="done-when">Done when: ${esc(p.doneWhen)}</div>
+        <label class="signoff"><input type="checkbox" data-signoff="${p.id}" ${p.signedOff ? 'checked' : ''}> Phase signed off ${p.signedOff ? `(by ${esc(p.signedOffBy || 'Hrithick')}, ${p.signedOffAt || ''})` : ''}</label>
+        <div class="card-grid">
+          ${p.cards.map(c => `<button class="card-tile" data-card="${c.id}" data-phase="${p.id}">
+            <span class="title">${esc(c.title)}</span>
+            <span class="chip ${chipClass(c.status)}">${esc(c.status)}</span>
+            ${c.note ? `<span class="card-note">${esc(c.note)}</span>` : ''}
+          </button>`).join('')}
+        </div>
+      </div>` : ''}
+    </div>`;
+  }).join('');
+}
+
+function wirePhases(client) {
+  document.querySelectorAll('.phase-head').forEach(h => h.addEventListener('click', () => {
+    const id = h.getAttribute('data-phase');
+    STATE.expandedPhase = STATE.expandedPhase === id ? null : id;
+    render();
+  }));
+  document.querySelectorAll('[data-signoff]').forEach(cb => cb.addEventListener('click', async e => {
+    e.stopPropagation();
+    const phaseId = cb.getAttribute('data-signoff');
+    setSaved('Saving…');
+    const { error } = await sb.rpc('sign_off_pios_phase', { p_phase_id: phaseId, p_signed_off: cb.checked, p_by: 'Hrithick' });
+    setSaved(error ? '' : 'Saved');
+    await loadAll();
+  }));
+  document.querySelectorAll('.card-tile').forEach(t => t.addEventListener('click', () => openCardPanel(t.getAttribute('data-card'), t.getAttribute('data-phase'))));
+}
+
+function findCard(cardId) {
+  for (const cl of STATE.clients) for (const p of cl.phases) for (const c of p.cards) if (c.id === cardId) return { card: c, phase: p };
+  return null;
+}
+
+function openCardPanel(cardId) {
+  const found = findCard(cardId);
+  if (!found) return;
+  const { card } = found;
+  $('sideOverlay').style.display = 'block';
+  const panel = $('sidePanel');
+  panel.style.display = 'flex';
+  panel.innerHTML = `
+    <button class="close-btn" id="closePanelBtn">×</button>
+    <h2 class="serif" style="margin:0">${esc(card.title)}</h2>
+    <div><label>Status</label><select id="f_status">${STATUSES.map(s => `<option ${s === card.status ? 'selected' : ''}>${s}</option>`).join('')}</select></div>
+    <div><label>Owner</label><select id="f_owner">${OWNERS.map(o => `<option ${o === card.owner ? 'selected' : ''}>${o}</option>`).join('')}</select></div>
+    <div><label>Purpose</label><textarea id="f_purpose">${esc(card.purpose)}</textarea></div>
+    <div><label>Sources</label><textarea id="f_sources" placeholder="Where the inputs come from">${esc(card.sources)}</textarea></div>
+    <div><label>Steps</label><textarea id="f_steps" placeholder="How this gets made">${esc(card.steps)}</textarea></div>
+    <div><label>Output (file + where it lives)</label><input id="f_output" value="${esc(card.output)}" placeholder="Drive link or file name"></div>
+    <div><label>Done when</label><textarea id="f_done_when" placeholder="The sentence that confirms this is finished">${esc(card.doneWhen)}</textarea></div>
+    <div><label>Note</label><textarea id="f_note" placeholder="Anything worth flagging">${esc(card.note)}</textarea></div>
+    <label style="display:flex;align-items:center;gap:8px;font-size:13px;color:var(--soft)"><input type="checkbox" id="f_consent" ${card.needsConsent ? 'checked' : ''}> Needs consent</label>
+  `;
+  $('closePanelBtn').addEventListener('click', closeCardPanel);
+  $('sideOverlay').onclick = closeCardPanel;
+  const save = debounce(async () => {
+    setSaved('Saving…');
+    const prevStatus = card.status;
+    const newStatus = $('f_status').value;
+    const { error } = await sb.rpc('update_pios_card', {
+      p_card_id: card.id, p_status: newStatus, p_note: $('f_note').value, p_owner: $('f_owner').value,
+      p_output: $('f_output').value, p_sources: $('f_sources').value, p_steps: $('f_steps').value, p_done_when: $('f_done_when').value,
+    });
+    await sb.from('pios_cards').update({ purpose: $('f_purpose').value, needs_consent: $('f_consent').checked }).eq('id', card.id);
+    setSaved(error ? '' : 'Saved');
+    if (newStatus !== prevStatus) STATE.lastChange = { cardId: card.id, prevStatus };
+    await loadAll();
+  }, 500);
+  ['f_status', 'f_owner', 'f_purpose', 'f_sources', 'f_steps', 'f_output', 'f_done_when', 'f_note', 'f_consent'].forEach(id => {
+    $(id).addEventListener('change', save); $(id).addEventListener('input', save);
+  });
+}
+function closeCardPanel() { $('sideOverlay').style.display = 'none'; $('sidePanel').style.display = 'none'; }
+function debounce(fn, ms) { let t; return (...a) => { clearTimeout(t); t = setTimeout(() => fn(...a), ms); }; }
+
+function renderRhythm(client) {
+  return `<div class="rhythm-cols">
+    <div class="card-panel">
+      <h3 class="serif" style="margin:0 0 10px">Weekly objectives</h3>
+      ${client.weeklyLog.length ? client.weeklyLog.map(w => `<div class="log-item"><strong>${w.weekStart} – ${w.weekEnd}</strong><div>${esc(w.objective)}</div>${w.outcome ? `<div style="color:var(--muted)">Outcome: ${esc(w.outcome)}</div>` : ''}</div>`).join('') : '<div class="empty">No weeks logged yet.</div>'}
+      <div class="add-row">
+        <input type="date" id="w_start"><input type="date" id="w_end">
+        <input id="w_obj" placeholder="Objective" style="flex:1;min-width:140px">
+        <button class="btn" id="w_add">Add week</button>
+      </div>
+    </div>
+    <div class="card-panel">
+      <h3 class="serif" style="margin:0 0 10px">Reviews &amp; audits</h3>
+      ${client.reviews.length ? client.reviews.map(r => `<div class="log-item"><strong>${esc(r.type)} · ${r.reviewDate}</strong><div>${esc(r.notes)}</div></div>`).join('') : '<div class="empty">No reviews logged yet.</div>'}
+      <div class="add-row">
+        <select id="r_type"><option>Monthly</option><option>Quarterly</option></select>
+        <input type="date" id="r_date">
+        <input id="r_notes" placeholder="Keep / cut / add" style="flex:1;min-width:140px">
+        <button class="btn" id="r_add">Add review</button>
+      </div>
+    </div>
+  </div>`;
+}
+function wireRhythm(client) {
+  $('w_add').addEventListener('click', async () => {
+    const week_start = $('w_start').value, week_end = $('w_end').value, objective = $('w_obj').value;
+    if (!week_start || !week_end) return;
+    setSaved('Saving…');
+    await sb.from('pios_weekly_objectives').insert({ team_id: TEAM_ID, client_id: client.id, week_start, week_end, objective });
+    setSaved('Saved'); await loadAll();
+  });
+  $('r_add').addEventListener('click', async () => {
+    const type = $('r_type').value, review_date = $('r_date').value, notes = $('r_notes').value;
+    if (!review_date) return;
+    setSaved('Saving…');
+    await sb.from('pios_reviews').insert({ team_id: TEAM_ID, client_id: client.id, type, review_date, notes });
+    setSaved('Saved'); await loadAll();
+  });
+}
+
+function renderLibrary(client) {
+  const groups = client.phases.map(p => ({ phase: p, done: p.cards.filter(c => c.status === 'Done' && c.output) }));
+  const anyDone = groups.some(g => g.done.length);
+  return `<div class="card-panel">
+    ${anyDone ? groups.filter(g => g.done.length).map(g => `<div class="lib-group"><h3>${esc(g.phase.name)}</h3>${g.done.map(c => `<div class="lib-item"><span>${esc(c.title)}</span><span style="color:var(--ochre)">${esc(c.output)}</span></div>`).join('')}</div>`).join('') : '<div class="empty">No finished outputs yet.</div>'}
+  </div>
+  <div class="card-panel" style="margin-top:16px">
+    <h3 class="serif" style="margin:0 0 10px">Shared templates</h3>
+    ${STATE.clients[0] && STATE.clients.length ? '' : ''}
+    <div id="templateList"></div>
+    <div class="add-row">
+      <input id="t_name" placeholder="Template name" style="flex:1;min-width:140px">
+      <input id="t_link" placeholder="Link" style="flex:1;min-width:140px">
+      <button class="btn" id="t_add">Add template</button>
+    </div>
+  </div>`;
+}
+function wireLibrary(client) {
+  sb.rpc('get_pios_data', { p_team_id: TEAM_ID }).then(({ data }) => {
+    const list = (data && data.templates) || [];
+    $('templateList').innerHTML = list.length ? list.map(t => `<div class="lib-item"><span>${esc(t.name)}</span><a href="${esc(t.link)}" target="_blank" style="color:var(--ochre)">Open ↗</a></div>`).join('') : '<div class="empty">No shared templates yet.</div>';
+  });
+  $('t_add').addEventListener('click', async () => {
+    const name = $('t_name').value, link = $('t_link').value;
+    if (!name) return;
+    setSaved('Saving…');
+    await sb.from('pios_templates').insert({ team_id: TEAM_ID, name, link });
+    setSaved('Saved'); render();
+  });
+}
+
+async function onAddClient() {
+  const name = prompt('Client name?');
+  if (!name) return;
+  const brand = prompt('Brand / project (optional)?') || '';
+  setSaved('Saving…');
+  const { error } = await sb.rpc('seed_pios_client', { p_team_id: TEAM_ID, p_name: name, p_brand: brand, p_stage: 'Prospect', p_start_date: null });
+  setSaved(error ? '' : 'Saved');
+  await loadAll();
+}
+
+loadAll();
+</script>
+</body>
+</html>
