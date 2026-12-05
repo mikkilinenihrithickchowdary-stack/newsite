@@ -13,77 +13,52 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="robots" content="noindex, nofollow">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@1,500;1,600;1,700&family=Bricolage+Grotesque:wght@300;400;500;600&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
 <style>
-:root{--fg:#F0EAE0;--fg2:rgba(240,234,224,0.66);--fg3:rgba(240,234,224,0.46);--glass:rgba(30,28,22,0.75);--card:rgba(240,234,224,0.06);--card2:rgba(240,234,224,0.1);--hover:rgba(240,234,224,0.08);--sel:rgba(201,160,102,0.18);--line:rgba(240,234,224,0.09);--line2:rgba(240,234,224,0.16);--track:rgba(240,234,224,0.13);--solid:#C9A066;--solidFg:#15140F;--sheet:rgba(30,28,22,0.92);--tint:rgba(21,20,15,0.6);--hi:rgba(240,234,224,0.12);--shadow:rgba(0,0,0,0.4);--base:#15140F;--ochre:#C9A066;--terracotta:#D88A63}
-[data-theme="light"]{--fg:#15140F;--fg2:rgba(21,20,15,0.66);--fg3:rgba(21,20,15,0.48);--glass:rgba(240,234,224,0.75);--card:rgba(21,20,15,0.05);--card2:rgba(21,20,15,0.08);--hover:rgba(21,20,15,0.05);--sel:rgba(201,160,102,0.22);--line:rgba(21,20,15,0.08);--line2:rgba(21,20,15,0.15);--track:rgba(21,20,15,0.1);--solid:#15140F;--solidFg:#F0EAE0;--sheet:rgba(240,234,224,0.92);--tint:rgba(240,234,224,0.5);--hi:rgba(255,255,255,0.7);--shadow:rgba(60,40,20,0.15);--base:#F0EAE0;--ochre:#C9A066;--terracotta:#D88A63}
-body{margin:0;background:#15140F;-webkit-font-smoothing:antialiased;font-family:'Bricolage Grotesque',-apple-system,sans-serif}
-.serif{font-family:'Cormorant Garamond',serif;font-style:italic;font-weight:600}
-a{color:inherit;text-decoration:none}a:hover{color:#C9A066}
+:root{--fg:#F2F2F0;--fg2:rgba(242,242,240,0.64);--fg3:rgba(242,242,240,0.42);--glass:#141414;--card:#1B1B1B;--card2:#232323;--hover:#262626;--sel:rgba(52,249,111,0.14);--line:#272727;--line2:#333333;--track:#2A2A2A;--solid:#F2F2F0;--solidFg:#0E0E0E;--sheet:#161616;--tint:rgba(14,14,14,0.6);--hi:rgba(255,255,255,0.06);--shadow:rgba(0,0,0,0.5);--base:#0E0E0E;--accent:#34F96F;--accentFg:#0E0E0E}
+[data-theme="light"]{--fg:#141414;--fg2:rgba(20,20,20,0.64);--fg3:rgba(20,20,20,0.44);--glass:#FFFFFF;--card:#F6F6F4;--card2:#EFEEEA;--hover:#EDECE8;--sel:rgba(31,157,82,0.12);--line:#E6E4DE;--line2:#D9D6CF;--track:#E6E4DE;--solid:#141414;--solidFg:#F7F6F3;--sheet:#FFFFFF;--tint:rgba(247,246,243,0.6);--hi:rgba(255,255,255,0.8);--shadow:rgba(20,20,20,0.1);--base:#F7F6F3;--accent:#1F9D52;--accentFg:#F7F6F3}
+body{margin:0;background:#0E0E0E;-webkit-font-smoothing:antialiased;font-family:'Inter',-apple-system,sans-serif}
+.serif{font-family:'Inter',sans-serif;font-style:normal;font-weight:600}
+a{color:inherit;text-decoration:none}a:hover{color:var(--accent)}
 input,select,textarea,button{font:inherit;color:inherit}
-select option{background:#1E1C16;color:#F0EAE0}
+select option{background:#1B1B1B;color:#F2F2F0}
 input::placeholder,textarea::placeholder{color:var(--fg3)}
 input:focus,select:focus,textarea:focus{outline:none;border-color:var(--line2) !important}
-::selection{background:#C9A066;color:#15140F}
+::selection{background:var(--accent);color:var(--accentFg)}
 ::-webkit-scrollbar{width:10px;height:10px}::-webkit-scrollbar-thumb{background:var(--track);border-radius:10px;border:3px solid transparent;background-clip:padding-box}
 @keyframes slideIn{from{transform:translateY(16px);opacity:0}to{transform:none;opacity:1}}
 @keyframes rise{from{transform:translate(-50%,12px);opacity:0}to{transform:translate(-50%,0);opacity:1}}
 </style>
 </helmet>
-<div data-theme="{{ theme }}" style="position:relative;min-height:100vh;font-family:'Bricolage Grotesque',-apple-system,sans-serif;font-size:14px;line-height:1.45;color:var(--fg);background:var(--base);transition:background .4s">
+<div data-theme="{{ theme }}" style="position:relative;min-height:100vh;font-family:'Inter',-apple-system,sans-serif;font-size:14px;line-height:1.45;color:var(--fg);background:var(--base);transition:background .4s">
 
-<div style="position:relative;z-index:1;display:flex;gap:12px;padding:{{ outerPad }};min-height:100vh;box-sizing:border-box">
+<header style="position:sticky;top:0;z-index:20;display:flex;align-items:center;justify-content:space-between;gap:10px;padding:14px clamp(16px,4vw,20px);max-width:560px;margin:0 auto;background:var(--base)">
+  <div style="display:flex;align-items:center;gap:9px">
+    <span style="width:28px;height:28px;flex:none;border-radius:8px;background:var(--solid);display:grid;place-items:center;font-weight:700;font-size:13px;color:var(--solidFg)">H</span>
+    <span style="font-weight:600;letter-spacing:-0.01em">Hrithick Studio</span>
+  </div>
+  <div style="display:flex;align-items:center;gap:6px">
+    <button onClick="{{ flipTheme }}" style="width:34px;height:34px;border-radius:50%;border:1px solid var(--line2);background:var(--card);cursor:pointer;font-size:14px">{{ themeIcon }}</button>
+    <button onClick="{{ toggleMore }}" style="width:34px;height:34px;border-radius:50%;border:1px solid var(--line2);background:var(--card);cursor:pointer;font-size:15px">⋯</button>
+  </div>
+</header>
 
-<sc-if value="{{ showSidebar }}" hint-placeholder-val="{{ true }}">
-<aside style="flex:0 0 {{ sideW }};box-sizing:border-box;position:sticky;top:12px;align-self:flex-start;height:calc(100vh - 24px);overflow:auto;display:flex;flex-direction:column;gap:22px;padding:18px 10px;background:var(--glass);backdrop-filter:blur(40px) saturate(170%);-webkit-backdrop-filter:blur(40px) saturate(170%);border:1px solid var(--line2);border-radius:24px;box-shadow:inset 0 1px 0 var(--hi),0 30px 80px var(--shadow);transition:background .4s">
-  <div style="display:flex;align-items:center;gap:10px;padding:0 6px">
-    <span style="width:32px;height:32px;flex:none;border-radius:10px;background:#E8501C;display:grid;place-items:center;font-weight:700;font-size:14px;color:#15140F">H</span>
-    <sc-if value="{{ showLabels }}" hint-placeholder-val="{{ true }}"><span style="display:flex;flex-direction:column;line-height:1.2"><span style="font-weight:600;letter-spacing:-0.01em">Hrithick Studio</span><span style="font-size:12px;color:var(--fg2)">Workspace</span></span></sc-if>
+<sc-if value="{{ moreOpen }}" hint-placeholder-val="{{ false }}">
+  <div onClick="{{ toggleMore }}" style="position:fixed;inset:0;z-index:35;background:var(--tint)"></div>
+  <div style="position:fixed;top:58px;right:max(16px,calc(50% - 280px + 16px));z-index:36;display:flex;flex-direction:column;gap:2px;padding:6px;border-radius:14px;background:var(--sheet);border:1px solid var(--line2);box-shadow:0 20px 50px var(--shadow);min-width:200px">
+    <a href="/os" style="padding:9px 10px;border-radius:9px;color:var(--fg)" style-hover="background:var(--hover)">Personal Institution OS</a>
+    <a href="/" style="padding:9px 10px;border-radius:9px;color:var(--fg)" style-hover="background:var(--hover)">Public site ↗</a>
+    <button onClick="{{ signOut }}" style="padding:9px 10px;border-radius:9px;border:none;background:none;text-align:left;cursor:pointer;color:var(--fg)" style-hover="background:var(--hover)">Sign out</button>
   </div>
-  <a href="/os" style="display:flex;align-items:center;gap:11px;padding:9px 10px;border-radius:11px;color:var(--fg);text-decoration:none;background:var(--card);border:1px solid var(--line);margin:0 0 4px" style-hover="background:var(--hover)"><span style="width:18px;text-align:center;opacity:0.75;font-size:14px">◆</span><sc-if value="{{ showLabels }}" hint-placeholder-val="{{ true }}"><span>Personal Institution OS</span></sc-if></a>
-  <nav style="display:flex;flex-direction:column;gap:2px">
-    <sc-for list="{{ nav }}" as="n" hint-placeholder-count="5">
-      <button onClick="{{ n.go }}" title="{{ n.label }}" style="display:flex;justify-content:space-between;align-items:center;gap:8px;padding:9px 10px;border:none;border-radius:11px;background:{{ n.bg }};cursor:pointer;text-align:left;color:var(--fg)" style-hover="background:var(--hover)">
-        <span style="display:flex;gap:11px;align-items:center"><span style="width:18px;text-align:center;opacity:0.75;font-size:14px">{{ n.icon }}</span><sc-if value="{{ showLabels }}" hint-placeholder-val="{{ true }}"><span>{{ n.label }}</span></sc-if></span>
-        <sc-if value="{{ showLabels }}" hint-placeholder-val="{{ true }}"><span style="font-size:11px;padding:1px 7px;border-radius:999px;background:{{ n.badgeBg }};color:{{ n.badgeFg }}">{{ n.badge }}</span></sc-if>
-      </button>
-    </sc-for>
-  </nav>
-  <div style="display:flex;flex-direction:column;gap:2px">
-    <sc-if value="{{ showLabels }}" hint-placeholder-val="{{ true }}"><span style="padding:0 10px 6px;font-size:11px;letter-spacing:0.06em;text-transform:uppercase;color:var(--fg3)">Active projects</span></sc-if>
-    <sc-for list="{{ sideProjects }}" as="p" hint-placeholder-count="4">
-      <button onClick="{{ p.open }}" title="{{ p.name }}" style="display:flex;align-items:center;gap:10px;padding:8px 10px;border:none;border-radius:11px;background:{{ p.bg }};cursor:pointer;text-align:left;color:var(--fg);min-width:0" style-hover="background:var(--hover)">
-        <span style="width:18px;display:grid;place-items:center;flex:none"><span style="width:9px;height:9px;border-radius:3px;background:{{ p.color }}"></span></span>
-        <sc-if value="{{ showLabels }}" hint-placeholder-val="{{ true }}"><span style="display:flex;flex-direction:column;min-width:0;line-height:1.25"><span style="white-space:nowrap;overflow:hidden;text-overflow:ellipsis">{{ p.name }}</span><span style="font-size:11px;color:var(--fg3);white-space:nowrap;overflow:hidden;text-overflow:ellipsis">{{ p.client }}</span></span></sc-if>
-      </button>
-    </sc-for>
-  </div>
-  <div style="margin-top:auto;display:flex;flex-direction:column;gap:12px;padding:12px 4px 0;border-top:1px solid var(--line)">
-    <div style="display:flex;flex-direction:{{ toggleDir }};padding:3px;gap:2px;border-radius:999px;background:var(--card);border:1px solid var(--line)">
-      <sc-for list="{{ themeOpts }}" as="t" hint-placeholder-count="2">
-        <button onClick="{{ t.set }}" title="{{ t.label }}" style="flex:1;padding:6px 8px;border:none;border-radius:999px;background:{{ t.bg }};color:var(--fg);cursor:pointer;font-size:12px;display:flex;gap:6px;justify-content:center;align-items:center;box-shadow:{{ t.shadow }}"><span>{{ t.icon }}</span><sc-if value="{{ showLabels }}" hint-placeholder-val="{{ true }}"><span>{{ t.label }}</span></sc-if></button>
-      </sc-for>
-    </div>
-    <div style="display:flex;align-items:center;gap:10px;padding:0 4px"><span style="width:30px;height:30px;flex:none;border-radius:50%;background:#C9A066;display:grid;place-items:center;font-size:11px;font-weight:600;color:#15140F">HC</span><sc-if value="{{ showLabels }}" hint-placeholder-val="{{ true }}"><span style="display:flex;flex-direction:column;line-height:1.2"><span>Hrithick Chowdary</span><span style="font-size:11px;color:var(--fg3)">Creative director</span></span></sc-if></div>
-    <sc-if value="{{ showLabels }}" hint-placeholder-val="{{ true }}"><div style="display:flex;justify-content:space-between;font-size:12px;padding:0 4px"><a href="/" style="color:var(--fg2)">Public site ↗</a><button onClick="{{ signOut }}" style="padding:0;border:none;background:none;cursor:pointer;color:var(--fg2)">Sign out</button></div></sc-if>
-  </div>
-</aside>
 </sc-if>
 
-<main style="flex:1 1 auto;min-width:0;box-sizing:border-box;padding:{{ mainPad }};display:flex;flex-direction:column;gap:22px;background:var(--glass);backdrop-filter:blur(40px) saturate(170%);-webkit-backdrop-filter:blur(40px) saturate(170%);border:1px solid var(--line2);border-radius:{{ mainRadius }};box-shadow:inset 0 1px 0 var(--hi),0 30px 80px var(--shadow);transition:background .4s">
-
-  <sc-if value="{{ isMobile }}" hint-placeholder-val="{{ false }}">
-    <div style="display:flex;justify-content:space-between;align-items:center;gap:10px">
-      <div style="display:flex;align-items:center;gap:10px"><span style="width:30px;height:30px;border-radius:10px;background:#E8501C;display:grid;place-items:center;font-weight:700;font-size:13px;color:#15140F">H</span><span style="font-weight:600">Hrithick Studio</span></div>
-      <button onClick="{{ flipTheme }}" style="width:38px;height:38px;border-radius:50%;border:1px solid var(--line2);background:var(--card);cursor:pointer;font-size:15px">{{ themeIcon }}</button>
-    </div>
-  </sc-if>
+<main style="max-width:560px;margin:0 auto;box-sizing:border-box;padding:4px clamp(16px,4vw,20px) 110px;display:flex;flex-direction:column;gap:22px">
 
   <sc-if value="{{ isHome }}" hint-placeholder-val="{{ true }}">
     <div data-screen-label="Home" style="display:flex;flex-direction:column;gap:22px">
       <div style="display:flex;justify-content:space-between;align-items:flex-end;gap:14px;flex-wrap:wrap">
-        <div style="display:flex;flex-direction:column;gap:4px"><span style="color:var(--fg2)">Monday, 23 November</span><h1 style="font-family:'Cormorant Garamond',serif;font-style:italic;margin:0;font-size:clamp(26px,3vw,40px);font-weight:600;letter-spacing:-0.035em;line-height:1.05">Good evening, Hrithick.</h1></div>
-        <button onClick="{{ openUseTpl }}" style="padding:10px 18px;border-radius:999px;border:none;background:var(--solid);color:var(--solidFg);font-weight:500;cursor:pointer" style-hover="background:#C9A066;color:#15140F">New project from template</button>
+        <div style="display:flex;flex-direction:column;gap:4px"><span style="color:var(--fg2)">Monday, 23 November</span><h1 style="font-family:'Inter',sans-serif;font-style:normal;margin:0;font-size:clamp(26px,3vw,40px);font-weight:600;letter-spacing:-0.02em;line-height:1.05">Good evening, Hrithick.</h1></div>
+        <button onClick="{{ openUseTpl }}" style="padding:10px 18px;border-radius:999px;border:none;background:var(--solid);color:var(--solidFg);font-weight:500;cursor:pointer" style-hover="background:var(--accent);color:var(--accentFg)">New project from template</button>
       </div>
       <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,140px),1fr));gap:10px">
         <sc-for list="{{ homeStats }}" as="k" hint-placeholder-count="4">
@@ -101,7 +76,7 @@ input:focus,select:focus,textarea:focus{outline:none;border-color:var(--line2) !
               <div style="display:flex;justify-content:space-between;gap:8px"><span style="font-weight:500">{{ eq.name }}</span><span style="font-size:12px;color:var(--fg3)">{{ eq.when }}</span></div>
               <span style="font-size:12px;color:var(--fg2)">{{ eq.email }} · {{ eq.service }}</span>
               <span style="font-size:13px;color:var(--fg2)">{{ eq.message }}</span>
-              <div style="display:flex;gap:8px;flex-wrap:wrap"><a href="{{ eq.bookUrl }}" target="_blank" style="padding:5px 12px;border-radius:999px;background:#C9A066;color:#15140F;cursor:pointer;font-size:12px;font-weight:500">Open Calendly link ↗</a><button onClick="{{ eq.convert }}" style="padding:5px 12px;border-radius:999px;border:none;background:var(--solid);color:var(--solidFg);cursor:pointer;font-size:12px">Convert to lead</button><button onClick="{{ eq.dismiss }}" style="padding:5px 12px;border-radius:999px;border:1px solid var(--line2);background:transparent;color:var(--fg2);cursor:pointer;font-size:12px">Dismiss</button></div>
+              <div style="display:flex;gap:8px;flex-wrap:wrap"><a href="{{ eq.bookUrl }}" target="_blank" style="padding:5px 12px;border-radius:999px;background:var(--accent);color:var(--accentFg);cursor:pointer;font-size:12px;font-weight:500">Open Calendly link ↗</a><button onClick="{{ eq.convert }}" style="padding:5px 12px;border-radius:999px;border:none;background:var(--solid);color:var(--solidFg);cursor:pointer;font-size:12px">Convert to lead</button><button onClick="{{ eq.dismiss }}" style="padding:5px 12px;border-radius:999px;border:1px solid var(--line2);background:transparent;color:var(--fg2);cursor:pointer;font-size:12px">Dismiss</button></div>
             </div>
           </sc-for>
         </div>
@@ -111,7 +86,7 @@ input:focus,select:focus,textarea:focus{outline:none;border-color:var(--line2) !
           <div style="display:flex;justify-content:space-between;padding:0 4px 8px"><span style="font-weight:600">My week</span><button onClick="{{ goMyTasks }}" style="border:none;background:none;cursor:pointer;color:var(--fg2);font-size:13px">All tasks →</button></div>
           <sc-for list="{{ weekTasks }}" as="t" hint-placeholder-count="6">
             <div onClick="{{ t.open }}" style="display:grid;grid-template-columns:22px minmax(0,1fr) auto;gap:10px;align-items:center;padding:9px 6px;border-top:1px solid var(--line);cursor:pointer;border-radius:10px" style-hover="background:var(--hover)">
-              <button onClick="{{ t.toggle }}" style="width:18px;height:18px;border-radius:50%;border:1.5px solid {{ t.ring }};background:{{ t.fill }};cursor:pointer;padding:0;font-size:10px;color:#15140F">{{ t.tick }}</button>
+              <button onClick="{{ t.toggle }}" style="width:18px;height:18px;border-radius:50%;border:1.5px solid {{ t.ring }};background:{{ t.fill }};cursor:pointer;padding:0;font-size:10px;color:#0E0E0E">{{ t.tick }}</button>
               <span style="display:flex;flex-direction:column;min-width:0"><span style="white-space:nowrap;overflow:hidden;text-overflow:ellipsis">{{ t.title }}</span><span style="font-size:12px;color:var(--fg3);white-space:nowrap;overflow:hidden;text-overflow:ellipsis">{{ t.where }}</span></span>
               <span style="font-size:12px;color:{{ t.dueColor }}">{{ t.dueFmt }}</span>
             </div>
@@ -132,7 +107,7 @@ input:focus,select:focus,textarea:focus{outline:none;border-color:var(--line2) !
         <span style="font-weight:600;padding:0 4px 8px">Activity</span>
         <sc-for list="{{ activity }}" as="a" hint-placeholder-count="4">
           <div onClick="{{ a.open }}" style="display:grid;grid-template-columns:28px minmax(0,1fr) auto;gap:12px;align-items:start;padding:10px 6px;border-top:1px solid var(--line);cursor:pointer;border-radius:10px" style-hover="background:var(--hover)">
-            <span style="width:28px;height:28px;border-radius:50%;background:{{ a.av.color }};display:grid;place-items:center;font-size:10px;font-weight:600;color:#15140F">{{ a.av.ini }}</span>
+            <span style="width:28px;height:28px;border-radius:50%;background:{{ a.av.color }};display:grid;place-items:center;font-size:10px;font-weight:600;color:#0E0E0E">{{ a.av.ini }}</span>
             <span style="display:flex;flex-direction:column;gap:2px;min-width:0"><span><span style="font-weight:500">{{ a.av.first }}</span> <span style="color:var(--fg2)">on {{ a.task }}</span></span><span style="color:var(--fg2)">{{ a.text }}</span></span>
             <span style="font-size:12px;color:var(--fg3)">{{ a.when }}</span>
           </div>
@@ -143,13 +118,13 @@ input:focus,select:focus,textarea:focus{outline:none;border-color:var(--line2) !
 
   <sc-if value="{{ isMyTasks }}" hint-placeholder-val="{{ false }}">
     <div data-screen-label="My tasks" style="display:flex;flex-direction:column;gap:20px">
-      <div style="display:flex;flex-direction:column;gap:4px"><span style="color:var(--fg2)">Assigned to you, across every client</span><h1 style="font-family:'Cormorant Garamond',serif;font-style:italic;margin:0;font-size:clamp(26px,3vw,34px);font-weight:600;letter-spacing:-0.035em">My tasks</h1></div>
+      <div style="display:flex;flex-direction:column;gap:4px"><span style="color:var(--fg2)">Assigned to you, across every client</span><h1 style="font-family:'Inter',sans-serif;font-style:normal;margin:0;font-size:clamp(26px,3vw,34px);font-weight:600;letter-spacing:-0.02em">My tasks</h1></div>
       <sc-for list="{{ myGroups }}" as="g" hint-placeholder-count="3">
         <div style="display:flex;flex-direction:column;padding:14px;border-radius:20px;border:1px solid var(--line);background:var(--card)">
           <div style="display:flex;gap:8px;align-items:baseline;padding:0 6px 8px"><span style="font-weight:600;color:{{ g.color }}">{{ g.name }}</span><span style="font-size:12px;color:var(--fg3)">{{ g.count }}</span></div>
           <sc-for list="{{ g.tasks }}" as="t" hint-placeholder-count="3">
             <div onClick="{{ t.open }}" style="display:grid;grid-template-columns:{{ myCols }};gap:12px;align-items:center;padding:10px 6px;border-top:1px solid var(--line);cursor:pointer;border-radius:10px" style-hover="background:var(--hover)">
-              <button onClick="{{ t.toggle }}" style="width:18px;height:18px;border-radius:50%;border:1.5px solid {{ t.ring }};background:{{ t.fill }};cursor:pointer;padding:0;font-size:10px;color:#15140F">{{ t.tick }}</button>
+              <button onClick="{{ t.toggle }}" style="width:18px;height:18px;border-radius:50%;border:1.5px solid {{ t.ring }};background:{{ t.fill }};cursor:pointer;padding:0;font-size:10px;color:#0E0E0E">{{ t.tick }}</button>
               <span style="display:flex;flex-direction:column;min-width:0"><span style="white-space:nowrap;overflow:hidden;text-overflow:ellipsis">{{ t.title }}</span><span style="display:flex;align-items:center;gap:6px;font-size:12px;color:var(--fg3);min-width:0"><span style="width:7px;height:7px;border-radius:2px;background:{{ t.color }};flex:none"></span><span style="white-space:nowrap;overflow:hidden;text-overflow:ellipsis">{{ t.where }}</span></span></span>
               <sc-if value="{{ wide }}" hint-placeholder-val="{{ true }}"><span style="font-size:12px;color:{{ t.prColor }}">{{ t.priority }}</span></sc-if>
               <span style="font-size:12px;text-align:right;color:{{ t.dueColor }}">{{ t.dueFmt }}</span>
@@ -163,13 +138,13 @@ input:focus,select:focus,textarea:focus{outline:none;border-color:var(--line2) !
   <sc-if value="{{ isClients }}" hint-placeholder-val="{{ false }}">
     <div data-screen-label="Clients" style="display:flex;flex-direction:column;gap:20px">
       <div style="display:flex;justify-content:space-between;align-items:flex-end;gap:12px;flex-wrap:wrap">
-        <div style="display:flex;flex-direction:column;gap:4px"><span style="color:var(--fg2)">{{ clientCount }} clients · {{ activeCount }} active projects</span><h1 style="font-family:'Cormorant Garamond',serif;font-style:italic;margin:0;font-size:clamp(26px,3vw,34px);font-weight:600;letter-spacing:-0.035em">Clients</h1></div>
+        <div style="display:flex;flex-direction:column;gap:4px"><span style="color:var(--fg2)">{{ clientCount }} clients · {{ activeCount }} active projects</span><h1 style="font-family:'Inter',sans-serif;font-style:normal;margin:0;font-size:clamp(26px,3vw,34px);font-weight:600;letter-spacing:-0.02em">Clients</h1></div>
         <button onClick="{{ openNewClient }}" style="padding:10px 18px;border-radius:999px;border:1px solid var(--line2);background:var(--card);cursor:pointer" style-hover="background:var(--card2)">New client</button>
       </div>
       <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,250px),1fr));gap:12px">
         <sc-for list="{{ clientCards }}" as="c" hint-placeholder-count="5">
           <button onClick="{{ c.open }}" style="padding:18px;border-radius:20px;border:1px solid var(--line);background:var(--card);display:flex;flex-direction:column;gap:14px;text-align:left;cursor:pointer;color:var(--fg);transition:transform .25s,background .25s" style-hover="background:var(--card2);transform:translateY(-2px)">
-            <div style="display:flex;gap:12px;align-items:center"><span style="width:44px;height:44px;border-radius:14px;background:{{ c.color }};display:grid;place-items:center;font-weight:600;font-size:16px;color:#15140F;flex:none">{{ c.initial }}</span><span style="display:flex;flex-direction:column;line-height:1.25;min-width:0"><span style="font-weight:600">{{ c.name }}</span><span style="font-size:12px;color:var(--fg2)">{{ c.company }}</span></span></div>
+            <div style="display:flex;gap:12px;align-items:center"><span style="width:44px;height:44px;border-radius:14px;background:{{ c.color }};display:grid;place-items:center;font-weight:600;font-size:16px;color:#0E0E0E;flex:none">{{ c.initial }}</span><span style="display:flex;flex-direction:column;line-height:1.25;min-width:0"><span style="font-weight:600">{{ c.name }}</span><span style="font-size:12px;color:var(--fg2)">{{ c.company }}</span></span></div>
             <span style="font-size:12px;color:var(--fg2)">{{ c.service }}</span>
             <div style="display:flex;flex-direction:column;gap:6px"><div style="display:flex;justify-content:space-between;font-size:12px"><span>{{ c.projLabel }}</span><span style="color:var(--fg2)">{{ c.pctLabel }}</span></div><div style="height:5px;border-radius:5px;background:var(--track);overflow:hidden"><div style="height:100%;width:{{ c.pctLabel }};background:{{ c.color }};border-radius:5px"></div></div></div>
             <span style="font-size:12px;color:var(--fg3)">{{ c.next }}</span>
@@ -183,8 +158,8 @@ input:focus,select:focus,textarea:focus{outline:none;border-color:var(--line2) !
     <div data-screen-label="Client" style="display:flex;flex-direction:column;gap:22px">
       <div style="display:flex;gap:6px;font-size:13px;color:var(--fg2)"><button onClick="{{ goClients }}" style="padding:0;border:none;background:none;cursor:pointer;color:var(--fg2)">Clients</button><span>/</span><span style="color:var(--fg)">{{ cl.name }}</span></div>
       <div style="display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;align-items:center">
-        <div style="display:flex;gap:16px;align-items:center"><span style="width:58px;height:58px;border-radius:18px;background:{{ cl.color }};display:grid;place-items:center;font-weight:600;font-size:22px;color:#15140F;flex:none">{{ cl.initial }}</span><div style="display:flex;flex-direction:column;gap:2px"><h1 style="font-family:'Cormorant Garamond',serif;font-style:italic;margin:0;font-size:clamp(24px,3vw,30px);font-weight:600;letter-spacing:-0.035em;line-height:1.1">{{ cl.name }}</h1><span style="color:var(--fg2)">{{ cl.company }} · {{ cl.service }}</span></div></div>
-        <button onClick="{{ cl.newProject }}" style="padding:10px 18px;border-radius:999px;border:none;background:var(--solid);color:var(--solidFg);font-weight:500;cursor:pointer" style-hover="background:#C9A066;color:#15140F">New project from template</button>
+        <div style="display:flex;gap:16px;align-items:center"><span style="width:58px;height:58px;border-radius:18px;background:{{ cl.color }};display:grid;place-items:center;font-weight:600;font-size:22px;color:#0E0E0E;flex:none">{{ cl.initial }}</span><div style="display:flex;flex-direction:column;gap:2px"><h1 style="font-family:'Inter',sans-serif;font-style:normal;margin:0;font-size:clamp(24px,3vw,30px);font-weight:600;letter-spacing:-0.02em;line-height:1.1">{{ cl.name }}</h1><span style="color:var(--fg2)">{{ cl.company }} · {{ cl.service }}</span></div></div>
+        <button onClick="{{ cl.newProject }}" style="padding:10px 18px;border-radius:999px;border:none;background:var(--solid);color:var(--solidFg);font-weight:500;cursor:pointer" style-hover="background:var(--accent);color:var(--accentFg)">New project from template</button>
       </div>
       <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,130px),1fr));gap:10px">
         <sc-for list="{{ cl.stats }}" as="k" hint-placeholder-count="4">
@@ -221,14 +196,14 @@ input:focus,select:focus,textarea:focus{outline:none;border-color:var(--line2) !
         <div style="display:flex;gap:14px;align-items:center;min-width:0">
           <svg width="52" height="52" viewBox="0 0 36 36" style="transform:rotate(-90deg);flex:none"><circle cx="18" cy="18" r="15" style="fill:none;stroke:var(--track);stroke-width:3"></circle><circle cx="18" cy="18" r="15" style="fill:none;stroke:{{ pj.color }};stroke-width:3;stroke-linecap:round;stroke-dasharray:{{ pj.dash }}"></circle></svg>
           <div style="display:flex;flex-direction:column;gap:4px;min-width:0">
-            <div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap"><h1 style="font-family:'Cormorant Garamond',serif;font-style:italic;margin:0;font-size:clamp(22px,3vw,28px);font-weight:600;letter-spacing:-0.035em;line-height:1.1">{{ pj.name }}</h1><button onClick="{{ pj.flag }}" title="Toggle risk flag" style="font-size:12px;padding:3px 10px;border-radius:999px;border:none;background:{{ pj.stBg }};color:{{ pj.stFg }};cursor:pointer">{{ pj.status }}</button></div>
+            <div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap"><h1 style="font-family:'Inter',sans-serif;font-style:normal;margin:0;font-size:clamp(22px,3vw,28px);font-weight:600;letter-spacing:-0.02em;line-height:1.1">{{ pj.name }}</h1><button onClick="{{ pj.flag }}" title="Toggle risk flag" style="font-size:12px;padding:3px 10px;border-radius:999px;border:none;background:{{ pj.stBg }};color:{{ pj.stFg }};cursor:pointer">{{ pj.status }}</button></div>
             <span style="color:var(--fg2);font-size:13px">{{ pj.pctLabel }} complete · {{ pj.range }} · {{ pj.template }}</span>
           </div>
         </div>
         <div style="display:flex;gap:12px;align-items:center;flex-wrap:wrap">
           <div style="display:flex;padding-left:6px">
             <sc-for list="{{ pj.members }}" as="m" hint-placeholder-count="3">
-              <span title="{{ m.name }}" style="width:28px;height:28px;margin-left:-6px;border-radius:50%;background:{{ m.color }};border:2px solid var(--base);display:grid;place-items:center;font-size:10px;font-weight:600;color:#15140F">{{ m.ini }}</span>
+              <span title="{{ m.name }}" style="width:28px;height:28px;margin-left:-6px;border-radius:50%;background:{{ m.color }};border:2px solid var(--base);display:grid;place-items:center;font-size:10px;font-weight:600;color:#0E0E0E">{{ m.ini }}</span>
             </sc-for>
           </div>
           <div style="display:flex;padding:3px;border-radius:999px;background:var(--card);border:1px solid var(--line)">
@@ -251,9 +226,9 @@ input:focus,select:focus,textarea:focus{outline:none;border-color:var(--line2) !
                 <div style="display:flex;flex-direction:column">
                   <sc-for list="{{ s.tasks }}" as="t" hint-placeholder-count="3">
                     <div onClick="{{ t.open }}" style="display:grid;grid-template-columns:{{ listCols }};gap:12px;align-items:center;padding:10px 14px;border-top:1px solid var(--line);cursor:pointer;background:{{ t.bg }}" style-hover="background:var(--hover)">
-                      <button onClick="{{ t.toggle }}" style="width:18px;height:18px;border-radius:50%;border:1.5px solid {{ t.ring }};background:{{ t.fill }};cursor:pointer;padding:0;font-size:10px;color:#15140F">{{ t.tick }}</button>
+                      <button onClick="{{ t.toggle }}" style="width:18px;height:18px;border-radius:50%;border:1.5px solid {{ t.ring }};background:{{ t.fill }};cursor:pointer;padding:0;font-size:10px;color:#0E0E0E">{{ t.tick }}</button>
                       <span style="display:flex;gap:8px;align-items:center;min-width:0"><span style="white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:{{ t.fg }};text-decoration:{{ t.deco }}">{{ t.title }}</span><span style="font-size:11px;color:var(--fg3);white-space:nowrap">{{ t.meta }}</span></span>
-                      <sc-if value="{{ wide }}" hint-placeholder-val="{{ true }}"><span style="display:flex;gap:6px;align-items:center;min-width:0"><span style="width:20px;height:20px;border-radius:50%;background:{{ t.av.color }};display:grid;place-items:center;font-size:8px;font-weight:600;color:#15140F;flex:none">{{ t.av.ini }}</span><span style="font-size:12px;color:var(--fg2);white-space:nowrap;overflow:hidden;text-overflow:ellipsis">{{ t.av.first }}</span></span></sc-if>
+                      <sc-if value="{{ wide }}" hint-placeholder-val="{{ true }}"><span style="display:flex;gap:6px;align-items:center;min-width:0"><span style="width:20px;height:20px;border-radius:50%;background:{{ t.av.color }};display:grid;place-items:center;font-size:8px;font-weight:600;color:#0E0E0E;flex:none">{{ t.av.ini }}</span><span style="font-size:12px;color:var(--fg2);white-space:nowrap;overflow:hidden;text-overflow:ellipsis">{{ t.av.first }}</span></span></sc-if>
                       <span style="font-size:12px;color:{{ t.dueColor }}">{{ t.dueFmt }}</span>
                       <sc-if value="{{ wide }}" hint-placeholder-val="{{ true }}"><span style="font-size:12px;color:{{ t.prColor }}">{{ t.priority }}</span></sc-if>
                     </div>
@@ -273,9 +248,9 @@ input:focus,select:focus,textarea:focus{outline:none;border-color:var(--line2) !
               <div style="display:flex;justify-content:space-between;padding:2px 4px 4px"><span style="font-weight:600">{{ s.name }}</span><span style="font-size:12px;color:var(--fg3)">{{ s.doneLabel }}</span></div>
               <sc-for list="{{ s.tasks }}" as="t" hint-placeholder-count="2">
                 <div draggable="true" onDragStart="{{ t.dragStart }}" onClick="{{ t.open }}" style="padding:12px;border-radius:14px;background:var(--card2);border:1px solid var(--line);display:flex;flex-direction:column;gap:10px;cursor:grab;opacity:{{ t.op }};box-shadow:0 6px 18px var(--shadow)" style-hover="border-color:var(--line2)">
-                  <div style="display:flex;gap:8px;align-items:flex-start"><button onClick="{{ t.toggle }}" style="width:16px;height:16px;margin-top:2px;flex:none;border-radius:50%;border:1.5px solid {{ t.ring }};background:{{ t.fill }};cursor:pointer;padding:0;font-size:9px;color:#15140F">{{ t.tick }}</button><span style="text-decoration:{{ t.deco }}">{{ t.title }}</span></div>
+                  <div style="display:flex;gap:8px;align-items:flex-start"><button onClick="{{ t.toggle }}" style="width:16px;height:16px;margin-top:2px;flex:none;border-radius:50%;border:1.5px solid {{ t.ring }};background:{{ t.fill }};cursor:pointer;padding:0;font-size:9px;color:#0E0E0E">{{ t.tick }}</button><span style="text-decoration:{{ t.deco }}">{{ t.title }}</span></div>
                   <div style="display:flex;justify-content:space-between;align-items:center;gap:8px">
-                    <span style="display:flex;gap:6px;align-items:center"><span style="width:20px;height:20px;border-radius:50%;background:{{ t.av.color }};display:grid;place-items:center;font-size:8px;font-weight:600;color:#15140F">{{ t.av.ini }}</span><span style="font-size:11px;padding:2px 7px;border-radius:999px;background:var(--card);color:{{ t.prColor }}">{{ t.priority }}</span></span>
+                    <span style="display:flex;gap:6px;align-items:center"><span style="width:20px;height:20px;border-radius:50%;background:{{ t.av.color }};display:grid;place-items:center;font-size:8px;font-weight:600;color:#0E0E0E">{{ t.av.ini }}</span><span style="font-size:11px;padding:2px 7px;border-radius:999px;background:var(--card);color:{{ t.prColor }}">{{ t.priority }}</span></span>
                     <span style="font-size:11px;color:{{ t.dueColor }}">{{ t.meta }} {{ t.dueFmt }}</span>
                   </div>
                 </div>
@@ -304,11 +279,11 @@ input:focus,select:focus,textarea:focus{outline:none;border-color:var(--line2) !
                     <div style="height:100%;width:{{ r.pct }};background:{{ r.color }}"></div>
                     <span style="position:absolute;left:8px;top:50%;transform:translateY(-50%);font-size:11px;font-weight:600;white-space:nowrap">{{ r.label }}</span>
                   </div>
-                  <sc-if value="{{ tl.showToday }}" hint-placeholder-val="{{ false }}"><span style="position:absolute;top:-8px;bottom:-8px;left:{{ tl.today }};width:2px;background:#C9A066"></span></sc-if>
+                  <sc-if value="{{ tl.showToday }}" hint-placeholder-val="{{ false }}"><span style="position:absolute;top:-8px;bottom:-8px;left:{{ tl.today }};width:2px;background:var(--accent)"></span></sc-if>
                 </div>
               </div>
             </sc-for>
-            <div style="display:flex;gap:16px;padding-top:12px;font-size:12px;color:var(--fg2)"><span style="display:flex;gap:6px;align-items:center"><span style="width:12px;height:2px;background:#C9A066"></span>Today</span><span>Bars fill as tasks are completed</span></div>
+            <div style="display:flex;gap:16px;padding-top:12px;font-size:12px;color:var(--fg2)"><span style="display:flex;gap:6px;align-items:center"><span style="width:12px;height:2px;background:var(--accent)"></span>Today</span><span>Bars fill as tasks are completed</span></div>
           </div>
         </div>
       </sc-if>
@@ -317,12 +292,12 @@ input:focus,select:focus,textarea:focus{outline:none;border-color:var(--line2) !
 
   <sc-if value="{{ isTemplates }}" hint-placeholder-val="{{ false }}">
     <div data-screen-label="Templates" style="display:flex;flex-direction:column;gap:20px">
-      <div style="display:flex;flex-direction:column;gap:4px"><span style="color:var(--fg2)">Repeatable engagements, ready to launch for any client</span><h1 style="font-family:'Cormorant Garamond',serif;font-style:italic;margin:0;font-size:clamp(26px,3vw,34px);font-weight:600;letter-spacing:-0.035em">Templates</h1></div>
+      <div style="display:flex;flex-direction:column;gap:4px"><span style="color:var(--fg2)">Repeatable engagements, ready to launch for any client</span><h1 style="font-family:'Inter',sans-serif;font-style:normal;margin:0;font-size:clamp(26px,3vw,34px);font-weight:600;letter-spacing:-0.02em">Templates</h1></div>
       <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:14px;align-items:start">
         <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,200px),1fr));gap:10px">
           <sc-for list="{{ tplCards }}" as="t" hint-placeholder-count="5">
             <button onClick="{{ t.pick }}" style="padding:16px;border-radius:18px;border:1px solid {{ t.bd }};background:{{ t.bg }};display:flex;flex-direction:column;gap:10px;text-align:left;cursor:pointer;color:var(--fg)" style-hover="background:var(--card2)">
-              <span style="width:36px;height:36px;border-radius:11px;background:{{ t.color }};display:grid;place-items:center;font-size:12px;font-weight:700;color:#15140F">{{ t.mark }}</span>
+              <span style="width:36px;height:36px;border-radius:11px;background:{{ t.color }};display:grid;place-items:center;font-size:12px;font-weight:700;color:#0E0E0E">{{ t.mark }}</span>
               <span style="display:flex;flex-direction:column;gap:2px"><span style="font-weight:600">{{ t.name }}</span><span style="font-size:12px;color:var(--fg2)">{{ t.service }}</span></span>
               <span style="font-size:12px;color:var(--fg3)">{{ t.meta }}</span>
             </button>
@@ -331,7 +306,7 @@ input:focus,select:focus,textarea:focus{outline:none;border-color:var(--line2) !
         <div style="padding:20px;border-radius:20px;border:1px solid var(--line2);background:var(--card);display:flex;flex-direction:column;gap:14px">
           <div style="display:flex;justify-content:space-between;gap:12px;align-items:flex-start;flex-wrap:wrap">
             <div style="display:flex;flex-direction:column;gap:4px"><span style="font-size:19px;font-weight:600;letter-spacing:-0.02em">{{ tp.name }}</span><span style="color:var(--fg2);max-width:44ch">{{ tp.desc }}</span></div>
-            <button onClick="{{ tp.use }}" style="padding:9px 16px;border-radius:999px;border:none;background:var(--solid);color:var(--solidFg);font-weight:500;cursor:pointer" style-hover="background:#C9A066;color:#15140F">Use template</button>
+            <button onClick="{{ tp.use }}" style="padding:9px 16px;border-radius:999px;border:none;background:var(--solid);color:var(--solidFg);font-weight:500;cursor:pointer" style-hover="background:var(--accent);color:var(--accentFg)">Use template</button>
           </div>
           <span style="font-size:12px;color:var(--fg3)">{{ tp.meta }}</span>
           <sc-for list="{{ tp.sections }}" as="s" hint-placeholder-count="4">
@@ -347,7 +322,7 @@ input:focus,select:focus,textarea:focus{outline:none;border-color:var(--line2) !
 
   <sc-if value="{{ isFinance }}" hint-placeholder-val="{{ false }}">
     <div data-screen-label="Finance" style="display:flex;flex-direction:column;gap:20px">
-      <div style="display:flex;flex-direction:column;gap:4px"><span style="color:var(--fg2)">Q4 2026</span><h1 style="font-family:'Cormorant Garamond',serif;font-style:italic;margin:0;font-size:clamp(26px,3vw,34px);font-weight:600;letter-spacing:-0.035em">Finance &amp; pipeline</h1></div>
+      <div style="display:flex;flex-direction:column;gap:4px"><span style="color:var(--fg2)">Q4 2026</span><h1 style="font-family:'Inter',sans-serif;font-style:normal;margin:0;font-size:clamp(26px,3vw,34px);font-weight:600;letter-spacing:-0.02em">Finance &amp; pipeline</h1></div>
       <div style="padding:18px;border-radius:18px;border:1px solid var(--line);background:var(--card);display:flex;flex-direction:column;gap:8px">
         <div style="display:flex;justify-content:space-between;align-items:baseline"><span style="font-weight:600">{{ goal.label }}</span><span style="font-size:12px;color:var(--fg2)">{{ goal.pctLabel }}</span></div>
         <div style="height:10px;border-radius:999px;background:var(--track);overflow:hidden"><div style="height:100%;border-radius:999px;background:{{ goal.barColor }};width:{{ goal.pct }}"></div></div>
@@ -359,7 +334,7 @@ input:focus,select:focus,textarea:focus{outline:none;border-color:var(--line2) !
         </sc-for>
       </div>
       <div style="display:flex;flex-direction:column;gap:8px">
-        <div style="display:flex;justify-content:space-between;align-items:center"><span style="font-weight:600">Pipeline</span><button type="button" onClick="{{ openNewLead }}" style="padding:6px 14px;border-radius:999px;border:none;background:var(--solid);color:var(--solidFg);cursor:pointer;font-size:13px" style-hover="background:#C9A066;color:#15140F">New lead</button></div>
+        <div style="display:flex;justify-content:space-between;align-items:center"><span style="font-weight:600">Pipeline</span><button type="button" onClick="{{ openNewLead }}" style="padding:6px 14px;border-radius:999px;border:none;background:var(--solid);color:var(--solidFg);cursor:pointer;font-size:13px" style-hover="background:var(--accent);color:var(--accentFg)">New lead</button></div>
         <div style="display:flex;gap:10px;overflow-x:auto;padding-bottom:6px;align-items:flex-start">
           <sc-for list="{{ pipeCols }}" as="col" hint-placeholder-count="4">
             <div style="flex:1 0 190px;padding:10px;border-radius:16px;background:var(--card);border:1px solid var(--line);display:flex;flex-direction:column;gap:8px">
@@ -398,13 +373,11 @@ input:focus,select:focus,textarea:focus{outline:none;border-color:var(--line2) !
 </main>
 </div>
 
-<sc-if value="{{ isMobile }}" hint-placeholder-val="{{ false }}">
-  <nav style="position:fixed;left:10px;right:10px;bottom:10px;z-index:30;display:flex;justify-content:space-around;padding:8px 6px calc(8px + env(safe-area-inset-bottom));background:var(--sheet);backdrop-filter:blur(40px) saturate(180%);-webkit-backdrop-filter:blur(40px) saturate(180%);border:1px solid var(--line2);border-radius:24px;box-shadow:inset 0 1px 0 var(--hi),0 20px 50px var(--shadow)">
-    <sc-for list="{{ nav }}" as="n" hint-placeholder-count="5">
-      <button onClick="{{ n.go }}" style="flex:1;min-height:48px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;border:none;border-radius:16px;background:{{ n.bg }};cursor:pointer;color:var(--fg);font-size:11px"><span style="font-size:17px;line-height:1">{{ n.icon }}</span>{{ n.short }}</button>
-    </sc-for>
-  </nav>
-</sc-if>
+<nav style="position:fixed;left:12px;right:12px;bottom:12px;z-index:30;max-width:400px;margin:0 auto;display:flex;justify-content:space-around;gap:2px;padding:6px;background:var(--sheet);border:1px solid var(--line2);border-radius:999px;box-shadow:0 20px 50px var(--shadow)">
+  <sc-for list="{{ nav }}" as="n" hint-placeholder-count="5">
+    <button onClick="{{ n.go }}" style="flex:1;min-height:46px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;border:none;border-radius:999px;background:{{ n.bg }};cursor:pointer;color:{{ n.fg }};font-size:10px;transition:background .15s"><span style="font-size:16px;line-height:1">{{ n.icon }}</span>{{ n.short }}</button>
+  </sc-for>
+</nav>
 
 <sc-if value="{{ hasTask }}" hint-placeholder-val="{{ false }}">
   <div style="position:fixed;top:{{ sheet.top }};right:{{ sheet.right }};bottom:{{ sheet.bottom }};left:{{ sheet.left }};width:{{ sheet.width }};z-index:40;box-sizing:border-box;overflow:auto;padding:20px 20px 32px;display:flex;flex-direction:column;gap:18px;background:var(--sheet);backdrop-filter:blur(50px) saturate(180%);-webkit-backdrop-filter:blur(50px) saturate(180%);border:1px solid var(--line2);border-radius:{{ sheet.radius }};box-shadow:inset 0 1px 0 var(--hi),0 40px 100px var(--shadow);animation:slideIn .28s cubic-bezier(.2,.7,.2,1)">
@@ -430,7 +403,7 @@ input:focus,select:focus,textarea:focus{outline:none;border-color:var(--line2) !
     <div style="display:flex;flex-direction:column;gap:2px">
       <span style="font-size:13px;color:var(--fg2);padding-bottom:4px">Subtasks {{ tk.subLabel }}</span>
       <sc-for list="{{ tk.subs }}" as="s" hint-placeholder-count="2">
-        <button onClick="{{ s.toggle }}" style="display:flex;gap:10px;align-items:center;padding:8px 0;border:none;border-top:1px solid var(--line);background:none;cursor:pointer;text-align:left;color:{{ s.fg }}"><span style="width:15px;height:15px;border-radius:4px;border:1.5px solid {{ s.ring }};background:{{ s.fill }};flex:none;font-size:9px;color:#15140F;display:grid;place-items:center">{{ s.tick }}</span><span style="text-decoration:{{ s.deco }}">{{ s.t }}</span></button>
+        <button onClick="{{ s.toggle }}" style="display:flex;gap:10px;align-items:center;padding:8px 0;border:none;border-top:1px solid var(--line);background:none;cursor:pointer;text-align:left;color:{{ s.fg }}"><span style="width:15px;height:15px;border-radius:4px;border:1.5px solid {{ s.ring }};background:{{ s.fill }};flex:none;font-size:9px;color:#0E0E0E;display:grid;place-items:center">{{ s.tick }}</span><span style="text-decoration:{{ s.deco }}">{{ s.t }}</span></button>
       </sc-for>
       <input onKeyDown="{{ tk.addSub }}" placeholder="+ Add subtask" style="padding:9px 0;border:none;border-top:1px solid var(--line);background:transparent;font-size:13px">
     </div>
@@ -438,7 +411,7 @@ input:focus,select:focus,textarea:focus{outline:none;border-color:var(--line2) !
       <span style="font-size:13px;color:var(--fg2)">Comments</span>
       <sc-for list="{{ tk.comments }}" as="c" hint-placeholder-count="2">
         <div style="display:grid;grid-template-columns:28px minmax(0,1fr);gap:10px">
-          <span style="width:28px;height:28px;border-radius:50%;background:{{ c.av.color }};display:grid;place-items:center;font-size:10px;font-weight:600;color:#15140F">{{ c.av.ini }}</span>
+          <span style="width:28px;height:28px;border-radius:50%;background:{{ c.av.color }};display:grid;place-items:center;font-size:10px;font-weight:600;color:#0E0E0E">{{ c.av.ini }}</span>
           <div style="padding:9px 12px;border-radius:4px 14px 14px 14px;background:var(--card2);display:flex;flex-direction:column;gap:2px"><span style="font-size:12px"><span style="font-weight:600">{{ c.av.first }}</span> <span style="color:var(--fg3)">{{ c.when }}</span></span><span>{{ c.text }}</span></div>
         </div>
       </sc-for>
@@ -477,7 +450,7 @@ input:focus,select:focus,textarea:focus{outline:none;border-color:var(--line2) !
           <select name="source" style="padding:10px 12px;border-radius:12px;border:1px solid var(--line2);background:var(--card)"><sc-for list="{{ sourceOpts }}" as="o"><option value="{{ o }}">{{ o }}</option></sc-for></select>
         </div>
       </sc-if>
-      <button type="submit" style="align-self:flex-end;padding:10px 20px;border-radius:999px;border:none;background:var(--solid);color:var(--solidFg);font-weight:500;cursor:pointer" style-hover="background:#C9A066;color:#15140F">{{ modalCta }}</button>
+      <button type="submit" style="align-self:flex-end;padding:10px 20px;border-radius:999px;border:none;background:var(--solid);color:var(--solidFg);font-weight:500;cursor:pointer" style-hover="background:var(--accent);color:var(--accentFg)">{{ modalCta }}</button>
     </form>
   </div>
 </sc-if>
@@ -531,13 +504,13 @@ function buildGate() {
   if (wrap) return wrap;
   wrap = document.createElement('div');
   wrap.id = 'authGate';
-  wrap.style.cssText = 'position:fixed;inset:0;z-index:9999;display:flex;align-items:center;justify-content:center;background:#15140F;font-family:\'Bricolage Grotesque\',-apple-system,sans-serif;color:#F0EAE0';
+  wrap.style.cssText = 'position:fixed;inset:0;z-index:9999;display:flex;align-items:center;justify-content:center;background:#0E0E0E;font-family:\'Inter\',-apple-system,sans-serif;color:#F2F2F0';
   wrap.innerHTML = '<form id="authForm" style="width:min(340px,90vw);display:flex;flex-direction:column;gap:12px;padding:28px;border-radius:20px;background:rgba(255,255,255,0.06);border:1px solid rgba(255,255,255,0.1)">'
     + '<div style="font-weight:600;font-size:16px">Studio OS</div>'
     + '<div id="authMsg" style="font-size:13px;color:rgba(245,242,238,0.6);min-height:16px"></div>'
-    + '<input id="authEmail" type="email" required placeholder="Email" autocomplete="username" style="padding:10px 12px;border-radius:10px;border:1px solid rgba(255,255,255,0.16);background:rgba(255,255,255,0.06);color:#F0EAE0">'
-    + '<input id="authPass" type="password" required minlength="6" placeholder="Password" autocomplete="current-password" style="padding:10px 12px;border-radius:10px;border:1px solid rgba(255,255,255,0.16);background:rgba(255,255,255,0.06);color:#F0EAE0">'
-    + '<button type="submit" style="padding:10px 12px;border:none;border-radius:999px;background:#C9A066;color:#15140F;font-weight:600;cursor:pointer">Continue</button>'
+    + '<input id="authEmail" type="email" required placeholder="Email" autocomplete="username" style="padding:10px 12px;border-radius:10px;border:1px solid rgba(255,255,255,0.16);background:rgba(255,255,255,0.06);color:#F2F2F0">'
+    + '<input id="authPass" type="password" required minlength="6" placeholder="Password" autocomplete="current-password" style="padding:10px 12px;border-radius:10px;border:1px solid rgba(255,255,255,0.16);background:rgba(255,255,255,0.06);color:#F2F2F0">'
+    + '<button type="submit" style="padding:10px 12px;border:none;border-radius:999px;background:var(--accent);color:var(--accentFg);font-weight:600;cursor:pointer">Continue</button>'
     + '</form>';
   document.body.appendChild(wrap);
   wrap.querySelector('#authForm').addEventListener('submit', onAuthSubmit);
@@ -583,8 +556,8 @@ async function initAuth() {
   if (session) { await afterSignIn(); }
 }
 const PAL = {
-  dark: { green: '#9BAA74', amber: '#C9A066', red: '#D88A63', blue: '#C9C1B2', mute: 'rgba(240,234,224,0.55)', soft: '#C9C1B2' },
-  light: { green: '#5C6B3E', amber: '#8A6A3A', red: '#A8512F', blue: '#5C584D', mute: 'rgba(21,20,15,0.5)', soft: '#4A463D' },
+  dark: { green: 'var(--accent)', amber: '#D9B166', red: '#E0695A', blue: '#9CA3AF', mute: 'rgba(242,242,240,0.55)', soft: '#9CA3AF' },
+  light: { green: 'var(--accent)', amber: '#B98A3E', red: '#C14A36', blue: '#6B7280', mute: 'rgba(20,20,20,0.5)', soft: '#6B7280' },
 };
 const CLIENT_COLORS = ['#A79BFF', '#C9A066', '#5FD89F', '#F2C14E', '#FF9FC0', '#7FD3F7'];
 const SERVICES = ['Personal Institution', 'Concept to Distribution', 'Ghost Founder', 'Art & Creative Direction'];
@@ -690,7 +663,7 @@ class Component extends DCLogic {
     super(p);
     let theme = null;
     try { theme = localStorage.getItem(KEY + '.theme'); } catch (e) {}
-    this.state = { data: EMPTY_DATA, enquiries: [], theme: theme || p.defaultTheme || 'dark', w: typeof window !== 'undefined' ? window.innerWidth : 1280, view: 'home', clientId: null, projectId: null, pview: 'list', task: null, collapsed: {}, tpl: 'pi', modal: null, toast: null };
+    this.state = { data: EMPTY_DATA, enquiries: [], theme: theme || p.defaultTheme || 'dark', w: typeof window !== 'undefined' ? window.innerWidth : 1280, view: 'home', clientId: null, projectId: null, pview: 'list', task: null, collapsed: {}, tpl: 'pi', modal: null, toast: null, moreOpen: false };
   }
   componentDidMount() {
     window.__appInstance = this;
@@ -720,10 +693,7 @@ class Component extends DCLogic {
   onEnter(fn) { return e => { if (e.key === 'Enter' && e.target.value.trim()) { const v = e.target.value.trim(); e.target.value = ''; e.preventDefault(); fn(v); } }; }
   renderVals() {
     const s = this.state, d = s.data, P = PAL[s.theme] || PAL.dark;
-    const vw = s.w || 1280;
-    const bp = vw < 720 ? 'mob' : vw < 1100 ? 'tab' : 'desk';
-    const _unused = s.w < 720 ? 'mob' : s.w < 1100 ? 'tab' : 'desk';
-    const isMobile = bp === 'mob', wide = !isMobile;
+    const isMobile = true, wide = false;
     const ST = { 'On track': P.green, 'At risk': P.amber, 'Off track': P.red, Complete: P.blue };
     const PR = { High: P.red, Medium: P.amber, Low: P.mute };
     const INV = { Paid: P.green, Sent: P.soft, Overdue: P.red, Draft: P.mute };
@@ -757,9 +727,8 @@ class Component extends DCLogic {
     const curView = s.view;
     const nav = [['home', '⌂', 'Home', 'Home', ''], ['mytasks', '✓', 'My tasks', 'Tasks', weekCount], ['clients', '◎', 'Clients', 'Clients', d.clients.length], ['templates', '▦', 'Templates', 'Templates', TEMPLATES.length], ['finance', '€', 'Finance', 'Finance', '']].map(([k, icon, label, short, badge]) => {
       const on = curView === k || (k === 'clients' && (curView === 'client' || curView === 'project'));
-      return { icon, label, short, badge: badge === '' ? '' : String(badge), go: () => this.setState({ view: k, task: null }), bg: on ? 'var(--sel)' : 'transparent', badgeBg: badge === '' ? 'transparent' : k === 'mytasks' ? '#C9A066' : 'var(--card2)', badgeFg: k === 'mytasks' ? '#15140F' : 'var(--fg2)' };
+      return { icon, label, short, badge: badge === '' ? '' : String(badge), go: () => this.setState({ view: k, task: null }), bg: on ? 'var(--solid)' : 'transparent', fg: on ? 'var(--solidFg)' : 'var(--fg2)', badgeBg: badge === '' ? 'transparent' : k === 'mytasks' ? 'var(--accent)' : 'var(--card2)', badgeFg: k === 'mytasks' ? 'var(--accentFg)' : 'var(--fg2)' };
     });
-    const sideProjects = active.map(p => ({ name: p.name, client: client(p.clientId).name, color: client(p.clientId).color, open: openProject(p.id), bg: curView === 'project' && s.projectId === p.id ? 'var(--sel)' : 'transparent' }));
 
     const invs = d.invoices.map(i => ({ ...i, st: i.status === 'Sent' && i.due < TODAY ? 'Overdue' : i.status }));
     const outstanding = invs.filter(i => i.st === 'Sent' || i.st === 'Overdue').reduce((a, i) => a + i.amount, 0);
@@ -858,7 +827,7 @@ class Component extends DCLogic {
       { label: 'Weighted pipeline', value: eur(weighted), color: 'var(--fg)' },
     ];
     const pipeCols = STAGES.map(st => { const ls = d.leads.filter(l => l.stage === st); return { name: st, total: eurK(ls.reduce((a, l) => a + l.value, 0)), leads: ls.map(l => ({ ...l, valueFmt: eurK(l.value), hasSource: !!l.source,
-      btn: st === 'Won' ? 'Open client' : st === 'Proposal' ? 'Mark won' : 'Advance →', btnBg: st === 'Proposal' ? '#C9A066' : 'var(--solid)', btnFg: st === 'Proposal' ? '#15140F' : 'var(--solidFg)',
+      btn: st === 'Won' ? 'Open client' : st === 'Proposal' ? 'Mark won' : 'Advance →', btnBg: st === 'Proposal' ? 'var(--accent)' : 'var(--solid)', btnFg: st === 'Proposal' ? 'var(--accentFg)' : 'var(--solidFg)',
       adv: () => {
         if (st === 'Won') { if (l.clientId) this.setState({ view: 'client', clientId: l.clientId }); return; }
         const next = STAGES[STAGES.indexOf(st) + 1];
@@ -924,13 +893,12 @@ class Component extends DCLogic {
     return {
       customWall: !!this.props.wallpaper && this.props.wallpaper !== 'Recognition' && !!WALL[this.props.wallpaper],
       theme: s.theme, wallpaper: WALL[this.props.wallpaper] || WALL.Recognition,
-      isMobile, wide, showSidebar: !isMobile, showLabels: bp === 'desk', sideW: bp === 'desk' ? '236px' : '68px', toggleDir: bp === 'desk' ? 'row' : 'column',
-      outerPad: isMobile ? '8px 8px 96px' : '12px', mainPad: isMobile ? '18px 14px 24px' : bp === 'tab' ? '22px 20px 36px' : '24px 30px 40px', mainRadius: isMobile ? '22px' : '24px',
+      isMobile, wide,
       listCols: wide ? '24px minmax(0,1fr) 120px 64px 60px' : '24px minmax(0,1fr) 64px', myCols: wide ? '24px minmax(0,1fr) 64px 70px' : '24px minmax(0,1fr) 64px',
       invCols: wide ? '72px minmax(0,1fr) 80px 64px 76px 96px' : 'minmax(0,1fr) 68px 70px 84px', colW: isMobile ? '82%' : '272px', toastBottom: isMobile ? '100px' : '24px',
-      themeOpts: [['dark', '☾', 'Dark'], ['light', '☀', 'Light']].map(([k, icon, label]) => ({ icon, label, set: () => this.setTheme(k), bg: s.theme === k ? 'var(--card2)' : 'transparent', shadow: s.theme === k ? '0 2px 8px var(--shadow)' : 'none' })),
       flipTheme: () => this.setTheme(s.theme === 'dark' ? 'light' : 'dark'), themeIcon: s.theme === 'dark' ? '☀' : '☾',
-      nav, sideProjects,
+      moreOpen: s.moreOpen, toggleMore: () => this.setState({ moreOpen: !s.moreOpen }),
+      nav,
       isHome: s.view === 'home', isMyTasks: s.view === 'mytasks', isClients: s.view === 'clients', isClient: s.view === 'client', isProject: s.view === 'project', isTemplates: s.view === 'templates', isFinance: s.view === 'finance',
       homeStats, weekTasks, portfolio, activity, goMyTasks: () => this.setState({ view: 'mytasks' }), myGroups,
       hasEnquiries: enquiryCards.length > 0, enquiryCards,
