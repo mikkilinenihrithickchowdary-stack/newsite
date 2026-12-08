@@ -1,3 +1,11 @@
 {
-  "cleanUrls": true
+  "cleanUrls": true,
+  "redirects": [
+    { "source": "/services/personal-institution", "destination": "/personal-institution/", "permanent": true },
+    { "source": "/services/concept-to-distribution", "destination": "/concept-to-distribution/", "permanent": true },
+    { "source": "/services/ghost-founder", "destination": "/ghost-founder/", "permanent": true },
+    { "source": "/services/art-and-creative-direction", "destination": "/art-and-creative-direction/", "permanent": true },
+    { "source": "/services", "destination": "/#practice", "permanent": true },
+    { "source": "/contact", "destination": "/#enquiry", "permanent": true }
+  ]
 }

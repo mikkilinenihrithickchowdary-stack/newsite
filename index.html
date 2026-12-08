@@ -140,6 +140,7 @@ input,textarea,button{font:inherit}
             </ul>
             <div style="display:flex;flex-direction:column;gap:12px;align-items:flex-start;color:#6B6862">
               <span>{{ s.forWho }}</span>
+              <a href="{{ s.page }}" style="border-bottom:1px solid currentColor;color:#341F1A">How it works →</a>
               <a href="#enquiry" onClick="{{ s.pick }}" style="border-bottom:1px solid currentColor;color:#341F1A">Enquire about this ↗</a>
             </div>
           </div>
@@ -235,7 +236,7 @@ input,textarea,button{font:inherit}
           <textarea name="message" rows="4" placeholder="A few lines on where you are and where you want to go" style="padding:10px 0;border:none;border-bottom:1px solid {{ eqMessageBd }};background:transparent;font-size:15px;outline:none;resize:vertical"></textarea>
           <div style="display:flex;gap:10px">
             <button type="button" onClick="{{ eqBack }}" style="padding:11px 20px;border-radius:1px;border:1px solid #D9D6CF;background:none;color:#341F1A;cursor:pointer;font-size:14px">Back</button>
-            <button type="submit" style="padding:11px 20px;border-radius:1px;border:none;background:#341F1A;color:#FFF8E7;cursor:pointer;font-size:14px">Send enquiry ↗</button>
+            <button type="submit" style="padding:11px 20px;border-radius:1px;border:none;background:#341F1A;color:#FFF8E7;cursor:{{ eqSendCursor }};opacity:{{ eqSendOpacity }};font-size:14px">{{ eqSendLabel }}</button>
           </div>
         </div>
       </form>
@@ -260,7 +261,7 @@ input,textarea,button{font:inherit}
   <div style="font-weight:600;font-size:clamp(56px,15.5vw,280px);line-height:0.8;letter-spacing:-0.065em;margin-left:-0.04em">Hrithick</div>
   <div style="display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;font-size:12px;color:#8A867E">
     <span>All rights reserved © 2026. Hrithick</span>
-    <div style="display:flex;gap:16px"><a href="https://hrithick.xyz/privacy/" style="color:#8A867E">Privacy</a><a href="https://hrithick.xyz/terms/" style="color:#8A867E">Terms</a><a href="#top" style="color:#8A867E">Back to top ↑</a></div>
+    <div style="display:flex;gap:16px"><a href="/privacy/" style="color:#8A867E">Privacy</a><a href="/terms/" style="color:#8A867E">Terms</a><a href="#top" style="color:#8A867E">Back to top ↑</a></div>
   </div>
 </footer>
 </div>
@@ -270,7 +271,7 @@ const sb = window.supabase.createClient('https://puozickscvklidwjfvon.supabase.c
 const DEFAULT_TEAM_ID = '00000000-0000-0000-0000-000000000001';
 
 class Component extends DCLogic {
-  state = { svc: 0, faq: -1, filter: 'All', chip: null, section: 'top', eqStep: 0, eqError: '', eqErrField: '' };
+  state = { svc: 0, faq: -1, filter: 'All', chip: null, section: 'top', eqStep: 0, eqError: '', eqErrField: '', eqSending: false };
   componentDidMount() {
     const ids = ['top', 'work', 'practice', 'about', 'enquiry'];
     this.io = new IntersectionObserver(entries => {
@@ -307,10 +308,10 @@ class Component extends DCLogic {
     const caseSteps = [['01', 'Positioning', 'Who it is for and the desire it answers'], ['02', 'Narrative', 'Origin, myth and voice'], ['03', 'Identity', 'Visual language and sensory character'], ['04', 'Art direction', 'Casting, styling, the campaign shoot'], ['05', 'Communication', 'Consistent across every channel']].map(([n, t, d]) => ({ n, t, d }));
 
     const svcData = [
-      { name: 'Personal Institution', line: 'Positioning, identity and public presence built around your expertise.', price: 'From €5,000', forWho: 'For founders, experts, coaches and creators', body: 'For people whose work has substance but whose public presence has yet to express it. Architecture builds the foundation; Systems builds the team behind an existing brand.', points: ['Positioning and brand DNA', 'Aesthetic and sensory direction', 'Presence and performance coaching', 'Editorial launch slate', 'Workflows and governance'] },
-      { name: 'Concept to Distribution', line: 'The product, its story, the experience and the team taking it to market.', price: 'On enquiry', forWho: 'For luxury, consumer, lifestyle and wellness brands', body: 'Positioning luxury founders as category creators: brands people love talking about, not just premium ones.', points: ['Myth modelling', 'Desirability engineering', 'Six Pillars of Luxury', 'DNA positioning'] },
-      { name: 'Ghost Founder', line: 'Turn an established audience into a venture.', price: 'On enquiry', forWho: 'For creators and public figures', body: 'We shape the offer, the brand world, and the people and operations needed to run it.', points: ['Venture concept and offer', 'Brand world from your audience', 'Team and operating structure'] },
-      { name: 'Art & Creative Direction', line: 'Concept and expression through imagery, type, material and composition.', price: 'On enquiry', forWho: 'For a campaign, film, project or brand', body: 'A conceptual universe carried consistently across film, product, spatial and digital.', points: ['Narrative system', 'Visual language', 'Moodboards and future-state visuals', 'Guidelines for teams and vendors'] },
+      { name: 'Personal Institution', page: '/personal-institution/', line: 'Positioning, identity and public presence built around your expertise.', price: 'From €5,000', forWho: 'For founders, experts, coaches and creators', body: 'For people whose work has substance but whose public presence has yet to express it. Architecture builds the foundation; Systems builds the team behind an existing brand.', points: ['Positioning and brand DNA', 'Aesthetic and sensory direction', 'Presence and performance coaching', 'Editorial launch slate', 'Workflows and governance'] },
+      { name: 'Concept to Distribution', page: '/concept-to-distribution/', line: 'The product, its story, the experience and the team taking it to market.', price: 'On enquiry', forWho: 'For luxury, consumer, lifestyle and wellness brands', body: 'Positioning luxury founders as category creators: brands people love talking about, not just premium ones.', points: ['Myth modelling', 'Desirability engineering', 'Six Pillars of Luxury', 'DNA positioning'] },
+      { name: 'Ghost Founder', page: '/ghost-founder/', line: 'Turn an established audience into a venture.', price: 'On enquiry', forWho: 'For creators and public figures', body: 'We shape the offer, the brand world, and the people and operations needed to run it.', points: ['Venture concept and offer', 'Brand world from your audience', 'Team and operating structure'] },
+      { name: 'Art & Creative Direction', page: '/art-and-creative-direction/', line: 'Concept and expression through imagery, type, material and composition.', price: 'On enquiry', forWho: 'For a campaign, film, project or brand', body: 'A conceptual universe carried consistently across film, product, spatial and digital.', points: ['Narrative system', 'Visual language', 'Moodboards and future-state visuals', 'Guidelines for teams and vendors'] },
     ];
     const services = svcData.map((d, i) => { const open = s.svc === i; return { ...d, open, sign: open ? '−' : '+', toggle: () => this.setState({ svc: open ? -1 : i }), pick: () => this.setState({ chip: d.name }) }; });
 
@@ -342,13 +343,21 @@ class Component extends DCLogic {
       const f = new FormData(e.target), name = f.get('name') || '';
       const message = (f.get('message') || '').toString().trim();
       if (!message) { this.setState({ eqError: 'Please add a few lines before sending.', eqErrField: 'message' }); return; }
-      sb.from('enquiries').insert({
-        team_id: DEFAULT_TEAM_ID, name: String(name), email: f.get('email'), link: f.get('link') || '',
-        service: s.chip || '', message,
-      }).then(({ error }) => {
-        if (error) console.error('enquiry save failed', error);
-        window.location.href = '/thank-you?name=' + encodeURIComponent(String(name).split(' ')[0] || '');
-      });
+      if (this.state.eqSending) return;
+      this.setState({ eqSending: true, eqError: '', eqErrField: '' });
+      const failed = err => {
+        console.error('enquiry save failed', err);
+        this.setState({ eqSending: false, eqError: 'Your enquiry didn’t send. Please try again, or email collab@hrithick.xyz. Your message is still here.' });
+      };
+      try {
+        sb.from('enquiries').insert({
+          team_id: DEFAULT_TEAM_ID, name: String(name), email: f.get('email'), link: f.get('link') || '',
+          service: s.chip || '', message,
+        }).then(({ error }) => {
+          if (error) return failed(error);
+          window.location.href = '/thank-you?name=' + encodeURIComponent(String(name).split(' ')[0] || '');
+        }, failed);
+      } catch (err) { failed(err); }
     };
 
     const fieldBd = key => s.eqErrField === key ? '#B5472F' : '#CFCBC3';
@@ -358,7 +367,7 @@ class Component extends DCLogic {
       colsCss: `${cols} 220px`,
       spotsLabel: `${spots} ${spots === 1 ? 'spot' : 'spots'} left this quarter`,
       eqStep0Disp: s.eqStep === 0 ? 'flex' : 'none', eqStep1Disp: s.eqStep === 1 ? 'flex' : 'none', eqStep2Disp: s.eqStep === 2 ? 'flex' : 'none', eqDots, eqStepLabel, eqNext, eqBack,
-      eqError: s.eqError || '', eqNameBd: fieldBd('name'), eqEmailBd: fieldBd('email'), eqMessageBd: fieldBd('message'),
+      eqError: s.eqError || '', eqSending: !!s.eqSending, eqSendLabel: s.eqSending ? 'Sending…' : 'Send enquiry ↗', eqSendCursor: s.eqSending ? 'wait' : 'pointer', eqSendOpacity: s.eqSending ? 0.6 : 1, eqNameBd: fieldBd('name'), eqEmailBd: fieldBd('email'), eqMessageBd: fieldBd('message'),
     };
   }
 }
