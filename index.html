@@ -13,256 +13,473 @@
 <meta property="og:description" content="Personal Institution: founder positioning, identity and public presence, built directly with Hrithick Chowdary.">
 <meta property="og:url" content="https://hrithick.xyz/">
 <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Person","@id":"https://hrithick.xyz/#hrithick","name":"Hrithick Chowdary","url":"https://hrithick.xyz/","jobTitle":"Brand strategist and creative director","sameAs":["https://www.linkedin.com/in/hrithick-chowdary-m-81a51719a/","https://www.instagram.com/hrithick.xyz"],"worksFor":{"@id":"https://hrithick.xyz/#practice"}},{"@type":"Organization","@id":"https://hrithick.xyz/#practice","name":"Hrithick.xyz","url":"https://hrithick.xyz/","founder":{"@id":"https://hrithick.xyz/#hrithick"}},{"@type":"WebSite","@id":"https://hrithick.xyz/#website","name":"Hrithick.xyz","url":"https://hrithick.xyz/","publisher":{"@id":"https://hrithick.xyz/#practice"}}]}</script>
+<meta property="og:image" content="https://hrithick.xyz/art/share.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image"><link rel="icon" type="image/png" href="/art/icon.png"><link rel="apple-touch-icon" href="/art/icon.png">
 </head>
 <body>
 <x-dc>
 <helmet>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Geist:wght@300..700&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant:wght@500;600&family=Jost:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
-html{scroll-behavior:smooth}
-body{margin:0;background:#FFF8E7;color:#341F1A;-webkit-font-smoothing:antialiased}
-a{color:#341F1A;text-decoration:none}a:hover{color:#341F1A}
-input,textarea,button{font:inherit}
-::selection{background:#341F1A;color:#FFF8E7}
-@keyframes pulse{0%,100%{opacity:1}50%{opacity:0.25}}
-.work-card .work-overlay{background:rgba(20,20,20,0);transition:background .3s}
-.work-card .work-cta{opacity:0;transition:opacity .3s}
-.work-card:hover .work-overlay{background:rgba(20,20,20,0.3)}
-.work-card:hover .work-cta{opacity:1}
-.work-card img{transition:transform .8s cubic-bezier(.2,.7,.2,1)}
-.work-card:hover img{transform:scale(1.03)}
-.nav-pill{transition:background .2s,color .2s}
+html{scroll-behavior:smooth;scroll-padding-top:50px}
+:root{--red:#BE2F24;--ink:#12100E;--bone:#EFE6D2;--teal:#24383E;--pink:#F0A594;--mono:inherit;--pad:clamp(20px,1.7vw,28px)}
+body{margin:0;background:var(--ink);color:var(--ink);-webkit-font-smoothing:antialiased}
+.site{font-family:'Jost','Helvetica Neue',Arial,sans-serif;font-size:17px;line-height:1.42;letter-spacing:-.005em}
+a{color:inherit;text-decoration:none}input,textarea,button{font:inherit;color:inherit;letter-spacing:inherit}
+p,h1,h2,ul{margin:0}ul{padding:0;list-style:none}
+::selection{background:var(--ink);color:var(--bone)}
+a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible{outline:2px solid currentColor;outline-offset:4px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:.25}}
+@keyframes write{from{clip-path:inset(-60% 110% -60% -10%)}to{clip-path:inset(-60% -15% -60% -10%)}}
+@property --b{syntax:'<number>';inherits:false;initial-value:.055}
+@property --k{syntax:'<number>';inherits:false;initial-value:1}
+@keyframes focus{0%,100%{--b:.055}50%{--b:.012}}
+@keyframes swing{0%{rotate:0deg}16%{rotate:6.5deg}36%{rotate:-4.6deg}55%{rotate:2.8deg}72%{rotate:-1.5deg}87%{rotate:.6deg}100%{rotate:0deg}}
+@keyframes glint{from{background-position:140% 0}to{background-position:-60% 0}}
+.note{font-size:16px;line-height:1.14;font-weight:600;letter-spacing:-.015em}
+.hd{font-weight:500;text-transform:uppercase;letter-spacing:-.012em;line-height:.98;font-size:7.6vw;white-space:nowrap}
+.hd .l{display:block}.hd i{font-style:normal;display:inline-block;filter:blur(calc(var(--b)*var(--k)*1em));animation:focus 7s ease-in-out infinite;transition:--k .5s cubic-bezier(.2,.8,.2,1)}.hd i:nth-of-type(even){animation-delay:-3.5s}
+.sc{font-weight:400;text-transform:none;letter-spacing:0;line-height:.8;display:block;width:max-content;font-size:1.75em}
+.btn{display:inline-block;padding:12px 18px;background:var(--ink);color:var(--bone);font-weight:600;font-size:16px;cursor:pointer}
+.link{border-bottom:1.5px solid currentColor;font-weight:600;font-size:16px}
+.acts{display:flex;gap:12px 22px;flex-wrap:wrap;align-items:center}
+
+.bar{position:sticky;top:0;z-index:20;background:var(--ink);color:var(--bone);display:flex;align-items:center;justify-content:space-between;gap:6px 24px;flex-wrap:wrap;padding:9px var(--pad)}
+.bar nav{display:flex;gap:4px}.bar nav a{padding:6px 10px}.bar .side{display:flex;gap:20px;align-items:center}
+
+.stage{position:relative;overflow:hidden;min-height:clamp(620px,56vw,960px);display:grid;place-items:center}
+.stage>.fig{position:absolute;z-index:1;display:block;pointer-events:none}
+.stage>.hd{position:relative;z-index:2;text-align:center}
+.stage>.n{position:absolute;z-index:3}
+.tl{top:var(--pad);left:var(--pad)}.tr{top:var(--pad);right:var(--pad);text-align:right}
+.bl{bottom:var(--pad);left:var(--pad)}.br{bottom:var(--pad);right:var(--pad);text-align:right}
+
+.hero{background:var(--red);color:var(--bone);min-height:max(600px,min(calc(100svh - 48px),62vw))}
+.hero .hd{color:var(--ink);margin-top:2vw}
+.hero .sc{color:var(--bone);font-size:2.35em;margin:-.3em 0 0 2.0em;animation:write 1.7s cubic-bezier(.45,.05,.3,1) .6s both}
+.pin.on:after{content:"";display:block;height:120svh}.pin.on .hero{position:sticky;top:var(--bar,48px)}
+.hero .arm{height:58%;bottom:-11%;left:50%;transform:translate(calc(-67% + var(--hx,0px)),var(--hy,0px)) rotate(var(--hr,-9deg))}
+.hero .crowd{height:29%;bottom:-2.6%;left:50%;transform:translateX(-44.5%)}
+.hero .w{display:inline-block;will-change:transform}.hero .wl{transform-origin:100% 60%}.hero .wr{transform-origin:0 60%}
+.hero .hd i{--k:var(--kk,1)}.hero>.hd{pointer-events:none;transform:translateY(var(--ty,0px))}
+.hero .apple{height:25%;top:-5%;left:50%;transform:translate(calc(-54.6% + var(--ax,0px)),var(--ay,0px)) rotate(var(--ar,8deg));transform-origin:80% -160%}
+.hero .apple{aspect-ratio:608/404}.hero .apple img{position:absolute;inset:0;width:100%;height:100%;display:block;max-width:none}.hero .apple .br-long{inset:auto;left:-32.24%;top:-246.5%;width:164.47%;height:346.5%}
+.fruit{position:absolute;inset:0;transform-origin:53.6% 32%;transition:scale .55s cubic-bezier(.3,1.9,.5,1),filter .4s;scale:1;transform:rotate(var(--sw,0deg))}
+.fruit:after{content:"";position:absolute;inset:0;background:linear-gradient(105deg,transparent 40%,rgba(255,236,214,.62) 50%,transparent 60%) 140% 0/60% 100% no-repeat;-webkit-mask:url(/art/cut-fruit.webp) 0 0/100% 100%;mask:url(/art/cut-fruit.webp) 0 0/100% 100%}
+.hit{position:absolute;left:33%;top:36%;width:43%;height:70%;border-radius:50%;pointer-events:auto;-webkit-tap-highlight-color:transparent}
+.hero .arm{transition:translate .75s cubic-bezier(.3,1.5,.45,1),rotate .75s cubic-bezier(.3,1.5,.45,1);transform-origin:50% 100%}
+.hit:hover~.fruit{scale:1.045;filter:brightness(1.18) saturate(1.12);animation:swing 1.7s ease-in-out}
+.hit:hover~.fruit:after{animation:glint .8s .08s ease-out both}
+.hero:has(.hit:hover) .arm{translate:0 -.5%;rotate:1deg}
+.hero .hd .sc{transform:translateX(var(--sx,0px))}
+.hero:has(.hit:hover) .hd i{--k:0;transition-duration:.35s}
+.hero .n1{top:21%;left:15%}.hero .n2{bottom:21%;right:11%;text-align:right}
+
+.frame{background:var(--red);padding:var(--pad)}
+.paint{position:relative;min-height:clamp(560px,54vw,920px);background:url(/art/bacchus-ariadne-toned.webp) 50% 38%/cover;display:flex;align-items:flex-end;justify-content:center;padding:clamp(20px,5vw,72px)}
+.paint .say{position:relative;color:var(--bone);width:min(100%,800px);padding:22px;font-weight:500;isolation:isolate}
+.paint .say:before{content:"";position:absolute;inset:-34px;z-index:-1;background:rgba(18,16,14,.66);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);-webkit-mask:linear-gradient(90deg,transparent,#000 34px,#000 calc(100% - 34px),transparent),linear-gradient(transparent,#000 34px,#000 calc(100% - 34px),transparent);-webkit-mask-composite:source-in;mask:linear-gradient(90deg,transparent,#000 34px,#000 calc(100% - 34px),transparent) intersect,linear-gradient(transparent,#000 34px,#000 calc(100% - 34px),transparent)}
+.say .row{display:grid;grid-template-columns:minmax(0,300px) minmax(0,1fr);gap:0 14px;margin-top:4px}
+.say img{width:100%;aspect-ratio:4/3;object-fit:cover;object-position:50% 38%;filter:grayscale(1) contrast(1.1);display:block}
+
+.work{background:var(--ink);color:var(--bone);padding:clamp(56px,6vw,100px) var(--pad)}
+.whead{display:grid;grid-template-columns:1fr auto 1fr;align-items:start;margin-bottom:clamp(36px,5vw,80px)}
+.whead .sc{color:#F0604C;margin:-.3em 0 0 .9em}
+.filters{display:flex;gap:2px 16px;justify-content:flex-end;flex-wrap:wrap}.filters button{padding:4px 0;border:none;background:none;cursor:pointer}
+.work-card{display:block;break-inside:avoid;margin-bottom:22px}.work-card .pic{overflow:hidden}.work-card img{width:100%;display:block;object-fit:cover;transition:transform .8s cubic-bezier(.2,.7,.2,1)}.work-card:hover img{transform:scale(1.03)}
+.cap{display:flex;justify-content:space-between;gap:8px;padding-top:8px}
+
+.case{background:var(--red);color:var(--bone)}
+.case .fig{height:84%;top:8%;left:50%;transform:translateX(-50%);aspect-ratio:4/5;object-fit:cover}
+.case .hd{margin-bottom:38vw;font-size:6.2vw;color:var(--ink)}.case .sc{color:var(--red);margin:-.12em auto 0;font-size:.8em}
+.case .steps{width:min(25vw,340px);bottom:var(--pad);right:var(--pad)}.case .steps div{padding:7px 0;border-top:1px solid rgba(239,230,210,.45)}.case .steps b{display:block}
+
+.svc .copy{width:min(29vw,410px)}.svc .copy p{margin-bottom:18px;font-weight:500}
+.pts li:nth-child(even){margin-right:2.4em}.pts li+li{margin-top:.5em}
+.pi{background:var(--bone)}.pi .sc{color:var(--teal);margin:-.3em 0 0 1.5em}.pi .fig{height:97%;bottom:0;left:50%;transform:translateX(-48.2%)}.pi .hd{margin-top:13vw}
+.cd{background:var(--teal);color:var(--bone)}.cd .sc{color:var(--pink);margin:-.3em 0 0 1.2em}.cd .fig{height:97%;bottom:0;left:50%;transform:translateX(-50%)}.cd .hd{margin-bottom:23vw}
+.ad{background:var(--red);color:var(--bone)}.ad .hd{color:var(--ink);margin-bottom:29vw}.ad .sc{color:var(--bone);margin:-.3em 0 0 2.3em}.ad .fig{height:70%;bottom:0;left:50%;transform:translateX(-50%)}
+.gf{background:var(--ink);color:var(--bone)}.gf .sc{color:#F0604C;margin:-.26em 0 0 1em}.gf .fig{height:80%;bottom:0;left:50%;transform:translateX(-50%)}.gf .hd{margin-bottom:33vw}.gf .btn{background:var(--red)}
+
+.info{background:var(--bone)}.info .hd{font-size:6.1vw}.info .sc{color:var(--red);margin:-.24em 0 0 2.4em}
+.info .copy{width:min(38vw,500px)}
+.info{min-height:clamp(600px,48vw,820px)}.info .hd{margin-bottom:9vw}.info .copy p+p{margin-top:.8em}
+.faq{background:var(--teal);color:var(--bone);padding:clamp(56px,6vw,100px) var(--pad);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:40px 5vw;align-items:start}
+.faq img{width:min(70%,440px);display:block;justify-self:center}
+.faq .hd{grid-column:1/-1;text-align:center;margin-bottom:.1em}
+.faq .q{width:100%;display:flex;justify-content:space-between;gap:20px;padding:17px 0;border:none;border-top:1px solid rgba(239,230,210,.4);background:none;cursor:pointer;text-align:left;font-weight:600}
+.enq{background:var(--red);color:var(--bone);padding:0 var(--pad) clamp(56px,6vw,96px)}
+.enq .stage{min-height:clamp(560px,56vw,960px);margin:0 calc(var(--pad)*-1)}
+.enq .hd{color:var(--bone);margin-top:9vw}.enq .sc{color:var(--bone);font-size:2.2em;margin:-.3em 0 0 2.05em}
+.enq .fig{height:94%;bottom:0;left:50%;transform:translateX(-50%)}
+.enq .formbox{padding-top:clamp(32px,4vw,64px);max-width:640px;margin:0 auto}
+.enq input,.enq textarea{border-radius:0;font-size:17px!important;outline-offset:6px;min-width:0}.enq ::placeholder{color:var(--bone);opacity:.9}
+.foot-end{background:var(--ink);color:var(--bone);padding:var(--pad);display:flex;justify-content:space-between;gap:20px 32px;flex-wrap:wrap}
+
+@media (max-width:800px){
+html{scroll-padding-top:98px}
+.bar nav{order:3;width:100%;justify-content:space-between}.bar nav a{padding:6px 4px}.bar .side{gap:12px}
+.hd{font-size:11.2vw}
+.stage{min-height:0;display:flex;flex-direction:column;align-items:stretch;padding:20px;gap:26px}
+.stage>.n{position:static;text-align:left;width:auto!important}.stage>.hd,.svc .hd,.info .hd,.case .hd{margin:0}
+.stage>.fig{position:relative;inset:auto;transform:none;height:auto;width:78%;align-self:center;order:-2}
+.svc .hd,.case .hd,.info .hd{order:-1;margin-top:0}
+.svc.pi .fig{width:min(68%,400px);transform:translateX(1.8%)}.svc.pi .hd{margin-top:calc(-26px - .15em);position:relative;z-index:2}
+.pi .hd{font-size:12.6vw}.gf .hd{font-size:10.4vw}.info .hd{font-size:8.1vw;margin-top:0!important}.info .sc{margin-left:1.2em}
+.svc .hd .sc{margin-left:.9em}
+.pts li:nth-child(even){margin:.5em 0 0 2.4em}
+.hero{display:grid;grid-template-columns:1fr 1fr;align-content:space-between;min-height:calc(100svh - 138px);gap:16px}
+.hero>.n{justify-self:start}.hero>.n.tl{grid-area:1/1}.hero>.n.tr{grid-area:1/2;text-align:right;display:none}.hero>.n.n1{display:none}
+.hero .m{display:block!important}
+.hero>.hd{grid-area:2/1/3/3;margin:0;font-size:10.4vw;align-self:center}.hero .sc{margin:-.25em 0 0 .75em}
+.hero>.n.n2{display:none}.hero>.n.bl{grid-area:4/1}.hero>.n.br{grid-area:4/2;justify-self:end;text-align:right}
+.hero>.fig{position:absolute;width:auto}.hero>.arm{left:50%;height:48%;bottom:-8%;transform:translate(calc(-67% + var(--hx,0px)),var(--hy,0px)) rotate(var(--hr,-9deg))}.hero>.crowd{left:50%;height:25%;bottom:-1%;transform:translateX(-44.5%)}.hero>.apple{left:50%;height:19%;top:-3%;transform:translate(calc(-54.6% + var(--ax,0px)),var(--ay,0px)) rotate(var(--ar,8deg))}.hero>.n.tl{opacity:var(--tl,1)}.hero>.hd{color:color-mix(in srgb,var(--ink) calc(var(--tl,1)*100%),var(--bone))}
+.hero:after{content:"";position:absolute;inset:auto 0 0;height:17%;z-index:2;background:linear-gradient(transparent,var(--ink) 62%);pointer-events:none}.hero .btn{background:var(--bone);color:var(--ink)}
+.paint{min-height:205vw;background-color:#17130F;background-position:38% 0;background-size:auto 64%;background-repeat:no-repeat;padding:20px}.say .row{grid-template-columns:1fr;gap:12px}.paint .say{padding:8px}.paint .say:before{inset:-28px -20px -20px;-webkit-mask:linear-gradient(transparent,#000 34px);mask:linear-gradient(transparent,#000 34px);background:#17130F}
+.whead{grid-template-columns:1fr;gap:18px}.whead .hd{order:-1;font-size:15vw}.filters{justify-content:flex-start}
+.grid{columns:2!important;column-gap:12px!important}.cap{flex-direction:column;gap:0}
+.case .fig{width:100%}.case .hd{font-size:11vw}.case .sc{color:var(--bone)}
+.faq{grid-template-columns:minmax(0,1fr)}.faq .hd{font-size:15vw}
+.enq .stage{display:grid;min-height:132vw;padding:0}.enq .stage>.fig{position:absolute;width:auto;height:94%;bottom:0;left:50%;transform:translateX(-50%)}.enq .stage>.hd{margin-top:50vw;font-size:10.4vw}.enq .sc{margin:-.15em 0 0 1.45em}
+.foot-end{display:grid;grid-template-columns:1fr 1fr}
+}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.hero .sc,.hd i,.hit:hover~.fruit,.hit:hover~.fruit:after{animation:none}.hd i{--b:.03}.fruit,.hero .arm,.hd i{transition:none}.hit:hover~.fruit{scale:1}.hero:has(.hit:hover) .arm{translate:none;rotate:none}.work-card img{transition:none}}
+
+/* Inscriptional capitals, site-wide */
+.hd,.sec h2,.end h2{font-family:'Cormorant',Georgia,serif;font-weight:500;letter-spacing:.015em;line-height:.92}
+.hd i{filter:none!important;animation:none!important}
+.hd .sc{font-family:inherit;font-weight:600;text-transform:uppercase;font-size:.27em;letter-spacing:.16em;line-height:1;width:auto;margin:.75em 0 0!important;animation:none!important}
+.hero .hd .sc,.enq .hd .sc{font:inherit;letter-spacing:inherit;color:inherit;margin:0!important;transform:none;clip-path:none}
+.whead .hd>span[aria-hidden]{display:flex;flex-direction:column}.whead .hd .sc{order:-1;margin:0 0 .5em!important}
+.case .hd .sc{color:var(--ink)}
+@media (max-width:800px){.hero>.hd{font-size:9vw}.enq .stage>.hd{font-size:9vw}.cd .hd{font-size:11vw}.ad .hd{font-size:11vw}.gf .hd{font-size:10.4vw}.pi .hd{font-size:12.4vw}.hd .sc{font-size:.34em}.case .hd{font-size:10.4vw}.info .hd{font-size:7.5vw}}
+@media (min-width:801px){.svc .hd>span[aria-hidden],.case .hd>span[aria-hidden]{display:flex;flex-direction:column;align-items:center}
+.svc .hd .sc,.case .hd .sc{order:-1;margin:0 0 .8em!important}.svc.pi .hd .sc{order:0;align-self:flex-start;margin:.8em 0 0 .3em!important}
+.svc.ad .fig{height:62%}.svc.gf .fig{height:74%}}
+
+/* Quiet text */
+.site{font-family:'Jost','Futura','Century Gothic',sans-serif;letter-spacing:.01em;font-weight:400}.note{font-weight:400;font-size:15px;line-height:1.35;letter-spacing:.025em}
+.bar nav a,.bar .side a{font-size:12.5px;text-transform:uppercase;letter-spacing:.08em}
+.hd{letter-spacing:.03em}
+.btn,.link{font-size:13px;font-weight:500;text-transform:uppercase;letter-spacing:.07em;line-height:1.4}.btn{padding:14px 20px}.link{border-bottom-width:1px;padding-bottom:2px}
+.bar>a:first-child{font-family:'Cormorant',Georgia,serif;font-weight:600;font-size:23px;line-height:1.1;text-transform:uppercase;letter-spacing:.16em;margin-right:-.16em}
+@media (min-width:801px){.bar{display:grid;grid-template-columns:1fr auto 1fr}.bar>a:first-child{grid-area:1/2}.bar>nav{grid-area:1/3;justify-self:end}.bar:has(.side)>nav{grid-area:1/1;justify-self:start;margin-left:-10px}.bar>.side{grid-area:1/3;justify-self:end}}
+@media (max-width:800px){.bar>a:first-child{width:100%;text-align:center;margin:0}.bar .side{width:100%;justify-content:space-between}}
+.paint .say,.svc .copy p{font-weight:400}.steps b{font-weight:500}
+.faq .q{font-family:'Cormorant',Georgia,serif;font-weight:500;font-size:22px;letter-spacing:.01em}
+.hd .sc{font-weight:500;font-size:max(.27em,13px)}
+@media (min-width:801px){.svc.cd .hd .sc{align-self:flex-start;margin-left:.3em!important}}
+@media (min-width:801px){.svc .hd,.whead .hd,.faq .hd{font-size:6.2vw}.case .hd{font-size:5.4vw}.info .hd{font-size:5vw}}
+@media (max-width:800px){.hd .sc{font-size:max(.34em,12px)}.hero>.hd,.enq .stage>.hd{font-size:8.7vw}.cd .hd,.ad .hd{font-size:10.4vw}.gf .hd{font-size:9.9vw}.pi .hd{font-size:11.8vw}.case .hd{font-size:10vw}.info .hd{font-size:7.2vw}.whead .hd,.faq .hd{font-size:13vw}}
+
+/* DESIGN RULES (what we never do) */
+:root{--t1:12px;--t2:15px;--t3:18px;--t4:26px;--t5:clamp(28px,3.2vw,46px)}
+@media (max-width:800px){:root{--t5:min(28px,7.4vw)}}
+@media (min-width:801px) and (max-width:1100px){.bar nav a,.bar .side a{white-space:nowrap;letter-spacing:.03em}.bar nav a{padding:6px 7px}.bar{gap:6px 12px}.bar .side{gap:14px}}
+.site{font-size:var(--t3);line-height:1.5}
+.site *{font-weight:400!important;border-radius:0!important;box-shadow:none!important;text-shadow:none!important}
+.bar>a:first-child,.hd,.hd *,.sec h2,.end h2,.lead,.q,.q *,.ask{font-weight:500!important}
+.note{font-size:var(--t2)}.bar nav a,.bar .side a,.btn,.link{font-size:var(--t1)}.bar>a:first-child{font-size:var(--t4)}
+.items>div:nth-child(even){margin:0!important}
+.stage>.hd i,.hd i{filter:none}
+.hd{font-size:var(--t5);line-height:1}
+.hero>.hd{color:color-mix(in srgb,var(--ink) calc(var(--tl,1)*100%),var(--bone))}
+.hd .sc,.whead .hd .sc{font-family:'Jost',sans-serif;font-size:var(--t1)!important;letter-spacing:.08em;line-height:1.4;font-weight:400!important;color:inherit!important;margin:0 0 12px!important;order:-1;transform:none}
+.hd>span[aria-hidden]{display:flex;flex-direction:column}
+.hero .hd .sc,.enq .hd .sc{font:inherit;font-size:1em!important;font-weight:500!important;line-height:inherit;letter-spacing:inherit;margin:0!important;order:0}
+.faq .q{font-size:var(--t4);line-height:1.2}.faq .hd{text-align:left;font-size:var(--t5)}.steps b{font-size:var(--t1);text-transform:uppercase;letter-spacing:.08em}
+.enq input,.enq textarea{font-size:var(--t3)!important}.pts li,.pts li:nth-child(even){margin:0!important}.pts li+li:nth-child(n){margin:.7em 0 0!important}
+.info .hd .sc{display:none!important}.ad .hd,.case .hd{color:var(--bone)}
+.frame .paint{min-height:0;aspect-ratio:16/9;padding:0}.frame .say{color:var(--bone);display:grid;grid-template-columns:minmax(0,300px) minmax(0,1fr);gap:16px 32px;padding:var(--pad) 0 clamp(24px,3vw,48px)}
+.frame .say .lead{font-family:'Cormorant',Georgia,serif;font-size:var(--t4);line-height:1.2;margin:0 0 .5em}.frame .say p{max-width:46ch}
+.enq .ask{font-size:var(--t4)!important}
+@media (min-width:801px){
+.hero .hd{font-size:min(6.4vw,calc((100svh - 48px)*.108));align-self:start;margin-top:calc(max(600px,min(100svh - 48px,62vw))*.215)}
+.svc,.case,.info{grid-template:"tl tr" auto ". br" 1fr "hd br" auto "bl br" auto/1fr 1fr;padding:var(--pad);place-items:stretch}
+.svc>.n,.case>.n,.info>.n{position:relative;inset:auto}
+.svc>.tl,.case>.tl,.info>.tl{grid-area:tl}.svc>.tr,.case>.tr,.info>.tr{grid-area:tr}.svc>.bl,.case>.bl,.info>.bl{grid-area:bl;align-self:end}.svc>.br,.info>.br,.case>.steps{grid-area:br;align-self:end;justify-self:end}
+.svc>.hd,.case>.hd,.info>.hd,.svc.pi>.hd{grid-area:hd;justify-self:start;text-align:left;font-size:var(--t5);margin:0 0 20px}
+.svc .hd>span[aria-hidden],.case .hd>span[aria-hidden]{align-items:flex-start}.svc .hd .sc,.case .hd .sc,.svc.pi .hd .sc,.svc.cd .hd .sc{order:-1;align-self:flex-start;margin:0 0 12px!important}
+.case .hd .l{white-space:normal;max-width:6em}.svc.ad .fig{height:78%}.svc.gf .fig{height:86%}
+.whead .hd{font-size:var(--t5)}
+.enq{display:grid;grid-template-columns:1fr 1fr;grid-template-rows:auto 1fr;gap:0 5vw;padding-bottom:0}.enq .stage{display:contents}
+.enq .stage>.fig{position:static;transform:none;grid-area:1/1/3/2;align-self:end;justify-self:center;height:auto;width:min(82%,520px);margin-top:clamp(56px,6vw,100px)}
+.enq .stage>.hd{grid-area:1/2;text-align:left;margin:clamp(56px,6vw,100px) 0 0;font-size:var(--t5)}.enq .formbox{grid-area:2/2;margin:0;width:100%;padding:32px 0 clamp(56px,6vw,96px)}
+}
+@media (min-width:801px) and (max-aspect-ratio:11/10){.hero{min-height:calc(100svh - 48px)}.hero .hd{margin-top:calc((100svh - 48px)*.24)}
+.hero:after{content:"";position:absolute;inset:auto 0 0;height:92px;z-index:2;background:var(--ink)}.hero .btn{background:var(--bone);color:var(--ink)}}
+@media (min-width:801px) and (max-width:1100px){.svc .fig,.svc.ad .fig,.svc.gf .fig{height:66%}.case .fig{height:62%}}
+@media (max-width:800px){
+.hero:after{height:86px;background:var(--ink)}
+.svc .hd,.pi .hd,.cd .hd,.ad .hd,.gf .hd,.case .hd,.info .hd,.whead .hd,.faq .hd,.enq .stage>.hd{font-size:var(--t5)}
+.svc,.case,.info{gap:22px}.svc{padding-bottom:0}.svc .hd,.svc.pi .hd,.case .hd,.info .hd{text-align:left;order:-1;margin:0}.svc .fig,.svc.pi .fig{order:9;width:76%;transform:none;margin-top:12px}
+.svc .hd .sc{margin-left:0!important}
+.frame .paint{aspect-ratio:4/5;background-size:cover;background-position:38% 38%}.frame .say{grid-template-columns:1fr}
+.enq{display:flex;flex-direction:column;padding-top:56px;padding-bottom:0}.enq .stage{display:contents}.enq .stage>.hd{text-align:left;margin:0}.enq .formbox{padding:24px 0 48px;margin:0;width:100%}.enq .stage>.fig{order:9;position:static;transform:none;height:auto;width:80%;align-self:center}
+}
+/* House of Svolta */
+.frame{background:var(--ink);color:var(--bone)}
+.board{position:relative;aspect-ratio:1}.board img,.board canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+.pair{display:flex;gap:16px;align-items:flex-start;margin-top:16px}.pair>div{position:relative;overflow:hidden;width:0;min-width:0;flex:1146 0 0;aspect-ratio:1199/1312}.pair>.poster{flex-grow:836;aspect-ratio:1024/1536}.pair img,.pair canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+.cap{margin-top:12px}
+@media (max-width:800px){.pair{gap:10px;margin-top:10px}}
+@media (min-width:801px){.frame{display:grid;grid-template-columns:minmax(46vw,min(54vw,calc(100svh - 96px))) minmax(0,1fr);grid-template-rows:auto auto 1fr;column-gap:16px}
+.board{grid-row:1/4;align-self:start}.pair{margin-top:0}.frame .say{align-self:end;padding:32px 0 0;grid-template-columns:minmax(0,200px) minmax(0,1fr);gap:16px 24px}.frame .say img{width:100%;height:auto}}
+@media (min-width:801px) and (max-width:1100px){.frame .say{grid-template-columns:1fr;padding-top:20px}.frame .say img{display:none}}
+.svc.pi .day{transform:translateX(-50%);width:auto;height:82%}
+@media (min-width:801px) and (max-width:1100px){.svc.pi .day{height:59%}}
+@media (max-width:800px){.svc.pi .day{transform:none;width:88%;height:auto}}
+
+/* pictures run off the screen edge */
+@media (min-width:801px){.stage.svc:is(.cd,.ad,.gf){--pic:35vw;--h:94%;grid-template:"pic tl tr" auto "pic . br" 1fr "pic hd br" auto "pic bl br" auto/var(--pic) minmax(0,1fr) auto;column-gap:24px;padding:20px 24px 24px 0;place-items:stretch}
+.stage.svc.ad{--pic:45vw}.stage.svc.gf{--pic:40vw}
+.stage.svc:is(.cd,.ad,.gf)>.fig{left:0;right:auto;top:auto;bottom:0;transform:none;width:auto;height:var(--h);max-width:calc(var(--pic) - 2.5vw);object-fit:contain;object-position:0 100%}
+.stage.svc:is(.cd,.ad,.gf)>.n{position:static;width:auto}.stage.svc:is(.cd,.ad,.gf)>.tl{grid-area:tl}.stage.svc:is(.cd,.ad,.gf)>.tr{grid-area:tr;justify-self:end;text-align:right}.stage.svc:is(.cd,.ad,.gf)>.bl{grid-area:bl;align-self:end;justify-self:start;max-width:410px}
+.stage.svc:is(.cd,.ad,.gf)>.hd{grid-area:hd;align-self:end;justify-self:start;text-align:left;margin:0 0 20px}}
+@media (max-width:800px){.stage.svc:is(.cd,.ad,.gf){padding-bottom:0}.stage.svc:is(.cd,.ad,.gf)>.fig{order:9;width:100vw;max-width:none;height:auto;align-self:flex-start;margin:12px 0 0 -20px;transform:none!important}.stage.svc.ad.ad>.fig,.stage.svc.gf.gf>.fig{width:105vw}}
+@media (min-width:801px){.svc.pi .day{left:58%}}@media (max-width:800px){.svc.pi .day{width:100%;margin-bottom:28px}}
+/* Vision note: the cross runs off both sides */
+.vision{--c:min(31vw,62svh);--w:2px solid var(--bone);background:var(--ink);color:var(--bone);display:grid;overflow:hidden;position:relative;grid-template:"vt v3 vr" auto "v1 vf v2" minmax(calc(var(--c)*.6),auto) "vl vf ve" 1fr "vl v4 ve" auto/minmax(0,1fr) var(--c) minmax(0,1fr)}
+.vision h2,.vision h3{font-family:'Cormorant',Georgia,serif;font-weight:500;font-size:var(--t4);line-height:1.15;margin:0 0 .5em;letter-spacing:.01em;text-transform:none}.vision h2{font-size:var(--t5);text-transform:uppercase;letter-spacing:.04em;line-height:1;margin:0}
+.vision p{margin:0;line-height:1.5}.v{padding:24px;min-width:0;box-sizing:border-box}
+.vt{grid-area:vt;border-bottom:var(--w)}.v3{grid-area:v3;border-inline:var(--w)}.vr{grid-area:vr;border-bottom:var(--w);text-align:right}
+.v1{grid-area:v1;border-bottom:var(--w);padding-right:calc(var(--c)*.14)}.v2{grid-area:v2;border-bottom:var(--w);padding-left:calc(var(--c)*.14)}
+.v1 p,.v2 p{max-width:34ch}.vl{grid-area:vl;border-right:var(--w)}.ve{grid-area:ve;border-left:var(--w);align-self:stretch;display:flex;align-items:flex-end;justify-content:flex-end}
+.v4{grid-area:v4;padding-top:20px;padding-bottom:36px}.vf{grid-area:vf;padding:0;height:calc(var(--c)*1.384);position:relative;pointer-events:none}
+.vision canvas{position:absolute;top:0;left:50%;width:calc(var(--c)*1.107);height:auto;transform:translateX(-48.9%);display:block}
+.vision svg{position:absolute;top:0;left:50%;width:calc(var(--c)*1.107);height:auto;transform:translateX(-48.9%);overflow:visible;display:block}
+@media (min-width:801px){.faq .hd{grid-column:1}.faq>div{grid-column:2}}
+@media (min-width:801px) and (max-width:1100px){.vision{--c:34vw}.vision .v1{padding-right:calc(var(--c)*.17)}.vision .v2{padding-left:calc(var(--c)*.17)}}
+@media (max-width:800px){.vision{--c:92vw;grid-template:"vt vt" auto "vf vf" auto "v1 v2" auto "v3 v4" auto "vr ve" auto/minmax(0,1fr) minmax(0,1fr)}
+.vision .v{border:0;padding:20px}.vision .vf{padding:0;margin-top:12px;height:calc(var(--c)*1.384)}.vision .vt{padding-bottom:0;padding-top:44px}.vl{display:none}
+.vision .v1,.vision .v3{border-top:var(--w);border-right:var(--w)}.vision .v2,.vision .v4{border-top:var(--w)}.vision .vr,.vision .ve{border-top:var(--w);text-align:left;padding-bottom:44px}.vision .ve{align-items:flex-start}}
+/* the cowgirl runs off the left and bottom edges */
+.enq .stage>.fig.girl{position:relative;left:0;right:auto;top:auto;bottom:auto;transform:none;aspect-ratio:1199/1312;height:auto;max-width:none;overflow:hidden}
+.girl>*{position:absolute;inset:0;width:100%;height:100%;display:block}
+@media (min-width:801px){.enq .stage>.fig.girl{width:calc(50vw - 2.5vw);justify-self:start;margin-left:calc(var(--pad)*-1)}}
+@media (max-width:800px){.enq .stage>.fig.girl{width:100vw;align-self:flex-start;margin:0 0 0 -20px}}
+
+/* the levitating man, on red */
+.stage.svc.gf{background:var(--red);color:var(--bone)}.stage.svc.gf .sc{color:var(--bone)}.stage.svc.gf .btn{background:var(--ink);color:var(--bone)}
+.stage.svc.gf.gf>.fig.monk{aspect-ratio:14/17;overflow:visible}.monk>*{position:absolute;inset:0;width:100%;height:100%;display:block}
+@media (min-width:801px){.stage.svc.gf.gf{--pic:47vw}.stage.svc.gf.gf>.fig.monk{position:absolute;left:0;bottom:1%;height:auto;max-height:none;max-width:none;width:min(45vw,78svh)}}
+@media (max-width:800px){.stage.svc.gf.gf>.fig.monk{position:relative;left:0;right:auto;top:auto;bottom:auto;width:100vw}}
+
+/* the winged man walks out of the cream, wings edge to edge */
+.stage.svc.ad{background:var(--bone);color:var(--ink);overflow:hidden}.stage.svc.ad .hd,.stage.svc.ad .hd .sc{color:var(--ink)}
+.walker>*{position:absolute;inset:0;width:100%;height:100%;display:block}
+@media (min-width:801px){.stage.svc.ad.ad.ad{grid-template:"tl tr" auto "pic pic" auto "hd br" auto "bl br" auto/minmax(0,1fr) minmax(0,1fr);padding:20px 24px 28px;column-gap:24px;min-height:0;height:auto}
+.stage.svc.ad.ad.ad>.fig.walker{grid-area:pic;position:relative;left:0;bottom:auto;width:100vw;max-width:none;height:auto;aspect-ratio:1956/818;margin:0 0 0 -24px;z-index:0}}
+@media (min-width:1101px){.stage.svc.ad.ad.ad>.fig.walker{margin-bottom:-12.5vw}.stage.svc.ad.ad.ad>.bl,.stage.svc.ad.ad.ad>.hd{max-width:36vw}}
+@media (max-width:800px){.stage.svc.ad.ad.ad>.fig.walker{position:relative;left:0;right:auto;top:auto;bottom:auto;width:150vw;max-width:none;height:auto;aspect-ratio:1956/818;align-self:flex-start;margin:20px 0 24px calc(-25vw - 20px)}}
+
+/* the logo is a little longer than the address was */
+.bar>a:first-child{white-space:nowrap}
+@media (min-width:801px) and (max-width:1100px){.bar>a:first-child{font-size:var(--t3)}}
+
+/* tiles and poster on their own, same height side by side */
+.duo{background:var(--ink);padding:var(--pad)}.duo .pair{display:flex;gap:16px;margin:0 auto;max-width:max(700px,calc((100svh - 48px - 2*var(--pad))*1.6))}
+.duo .tiles{flex:.9139 1 0;min-width:0}.duo .poster{flex:.6667 1 0;min-width:0}
+@media (max-width:800px){.duo .pair{gap:8px}}
+@media (min-width:801px){.frame{grid-template-rows:auto 1fr}.frame .board{grid-row:1/3}.frame .cap{margin-top:0}}
+
+/* giant hand, tiny man */
+.stage.svc.cd.cd.cd>.fig.giant{container-type:size;overflow:hidden}.giant img{position:absolute;display:block;height:auto;max-width:none}
+@media (min-width:801px){.stage.svc.cd.cd.cd{grid-template:"tl tl tr" auto ". . br" 1fr ". hd br" auto ". bl br" auto/29vw minmax(0,1fr) auto}.stage.svc.cd.cd.cd>.tl{margin-left:24px}
+.stage.svc.cd.cd.cd>.fig.giant{position:absolute;inset:0;width:100%;height:100%;max-width:none;margin:0;z-index:0}
+.giant .h{right:0;top:3.4cqh;width:min(64cqw,106cqh,(100cqh - var(--words))*1.94)}.giant .m{left:0;bottom:0;width:auto;height:17cqh}}
+@media (max-width:800px){.stage.svc.cd.cd.cd>.fig.giant{position:relative;inset:auto;width:100vw;max-width:none;height:98vw!important;margin:12px 0 0 -20px}.giant .h{right:0;top:4cqw;width:94cqw}.giant .m{left:0;bottom:0;width:15.5cqw}}
+.stage.svc.cd{--words:330px}
+/* the ending: the painting's ember lights an eye that opens while the room goes dark */
+.enq .ask{font-weight:500}.enq{position:relative;isolation:isolate;overflow:hidden}.cast{position:absolute;inset:0;z-index:-1;pointer-events:none}.cast canvas{display:block;width:100%;height:100%}.enq .sky{display:block;object-fit:cover;max-width:none}
+.enq .stage>.fig.eye.eye{position:relative;left:auto;right:auto;top:auto;bottom:auto;transform:none;height:auto;max-width:none;aspect-ratio:2000/1122;pointer-events:none}.eye>*{position:absolute;inset:0;width:100%;height:100%;display:block}
+@media (min-width:801px){.enq{grid-template-rows:auto auto auto auto;grid-template-columns:minmax(0,1fr) minmax(0,1fr);scroll-margin-top:-66vw}.enq .stage>.sky{grid-area:1/1/2/3;width:calc(100% + 2*var(--pad));margin:0 calc(var(--pad)*-1);height:auto;aspect-ratio:2420/1668}
+.enq .stage>.fig.eye.eye{grid-area:3/1/4/3;justify-self:start;align-self:start;width:100vw;margin:0 0 0 calc(var(--pad)*-1)}.enq .stage>.hd.hd{grid-area:4/1/5/3;margin:0;padding:clamp(28px,3vw,52px) 0;display:flex;justify-content:center;gap:0 .3em}.enq .stage>.hd .l,.enq .stage>.hd .sc{display:inline}.enq .stage>.hd>span[aria-hidden]{display:flex;gap:0 .3em}.enq .formbox{grid-area:2/1/3/3;justify-self:center;max-width:640px;padding:clamp(32px,3vw,56px) 0 clamp(40px,4vw,72px)}.enq form{min-height:288px}}
+@media (max-width:1200px){.enq form{min-height:320px}}@media (max-width:900px){.enq form{min-height:368px}}
+@media (max-width:800px){.enq{padding-top:0;scroll-margin-top:-100vw}.enq .stage>.sky{order:-3;width:100vw;margin:0 0 0 -20px;height:auto;aspect-ratio:1/1.05;object-position:58% 50%}.enq .stage>.fig.eye.eye{order:9;align-self:flex-start;flex:none;width:112vw;margin:0 0 0 calc(-3.4vw - 20px)}.enq .formbox{padding-top:28px}.enq .stage>.hd.hd{order:10;margin:0;padding:28px 0 32px}}
+
+/* the flying men, edge to edge */
+@media (min-width:801px){.stage.svc.gf.gf.gf{grid-template:"tl tl tr" auto "pic pic pic" auto "hd bl br" auto/minmax(0,1fr) minmax(0,1fr) auto;padding:20px 24px 28px;column-gap:24px;min-height:0;height:auto}
+.stage.svc.gf.gf.gf>.fig.flyers{grid-area:pic;position:relative;left:0;bottom:auto;width:100vw;max-width:none;height:auto;aspect-ratio:1500/836;margin:18px 0 28px -24px}.stage.svc.gf.gf.gf>.hd{margin:0;align-self:start;}.stage.svc.gf.gf.gf>.bl{align-self:start}}
+@media (max-width:800px){.stage.svc.gf.gf.gf>.fig.flyers{position:relative;left:0;right:auto;top:auto;bottom:auto;width:100vw;height:auto;aspect-ratio:1/1.02}}
+.flyers>*{position:absolute;inset:0;width:100%;height:100%;display:block;object-fit:cover;object-position:57% 100%}
+
+/* the winged man as an old master painting, edge to edge */
+.oil{overflow:hidden}.oil .in{position:absolute;top:0;height:100%;aspect-ratio:1956/1050;left:50%;transform:translateX(-50%)}.oil .land{display:block;width:100%;height:100%}.oil .walker{position:absolute;left:0;top:18.667%;width:100%;height:77.905%}
+@media (min-width:801px){.stage.svc.ad.ad.ad>.fig.oil{grid-area:pic;position:relative;left:0;bottom:auto;width:100vw;max-width:none;height:auto;aspect-ratio:1956/1050;margin:18px 0 28px -24px;z-index:0}}
+@media (max-width:800px){.stage.svc.ad.ad.ad>.fig.oil{position:relative;left:0;right:auto;top:auto;bottom:auto;width:100vw;max-width:none;height:auto;aspect-ratio:1/1.04}}
+/* menu */
+.bar nav a,.bar .side a{font-size:var(--t1);letter-spacing:.05em}
+.bar .side{flex-direction:column;align-items:flex-end;gap:0!important}.bar .side a{display:block;line-height:1;padding:4px 0}.bar .side .who{padding:3px 0 3px 26px}.who svg{display:block}
+@media (min-width:801px){.bar{padding-top:5px;padding-bottom:5px}.bar nav{gap:0}.bar nav a{padding:6px 8px!important}.bar:has(.side)>nav{margin-left:-8px}}
+@media (max-width:800px){html{scroll-padding-top:76px}.bar{display:grid;grid-template-columns:auto 1fr;gap:0;padding-top:8px;padding-bottom:5px}.bar>a:first-child{grid-area:1/1/2/3;justify-self:center;width:auto}.bar>nav{grid-area:2/1;order:0;width:auto;justify-content:flex-start;gap:0;margin-left:-6px}.bar nav a{padding:7px 6px}.bar>.side{grid-area:1/2/3/3;justify-self:end;width:auto;justify-content:space-between;pointer-events:none}.bar .side a{pointer-events:auto;padding:7px 0;line-height:inherit;white-space:nowrap}.bar .side .who{padding:4px 0 4px 18px}.bar>.side{align-self:stretch}}
+@media (max-width:360px){.bar>a:first-child{font-size:var(--t3);padding:4px 0}.bar nav a{padding:7px 4px;letter-spacing:.02em}.bar>nav{margin-left:-4px}.bar .side a{letter-spacing:.02em}}
+.enq .stage>.hd.hd{background:var(--ink)}
+@media (min-width:801px){.enq .stage>.hd.hd{margin:0 calc(var(--pad)*-1)}}@media (max-width:800px){.enq .stage>.hd.hd{width:100vw;margin:0 0 0 -20px;padding-left:20px;align-self:flex-start;box-sizing:border-box}}
+
+.flyers.flyers.flyers{overflow:visible}.flyers>.turn{inset:auto;top:calc(100% + 7px);left:0;right:0;width:auto;height:auto;padding:0 24px;text-align:right;line-height:1.3;font-size:var(--t1);pointer-events:none;transition:opacity .9s}.flyers>.turn button{pointer-events:auto;cursor:pointer;background:none;border:0;margin:-14px 0;padding:14px 0;font:inherit;letter-spacing:inherit;color:inherit;text-decoration:underline;text-underline-offset:3px;touch-action:manipulation}.flyers>.turn button:focus-visible{outline:1px solid var(--bone)}.flyers canvas:focus-visible{outline:2px solid var(--bone);outline-offset:-4px}
+@media (max-width:800px){.flyers>.turn{text-align:left;padding:0 20px}.stage.stage.stage>.fig.fig.flyers.flyers.flyers.flyers.flyers{margin-bottom:36px}}
+@media (min-width:801px){.stage.stage.stage>.fig.fig.flyers.flyers.flyers.flyers.flyers{margin-bottom:52px}}
 </style>
 </helmet>
-<div style="font-family:'Geist',sans-serif;font-size:14px;line-height:1.5;background:#FFF8E7;color:#341F1A;min-height:100vh">
-
-<header style="position:sticky;top:0;z-index:20;background:rgba(255,248,231,0.92);backdrop-filter:blur(10px)">
-  <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:10px 24px;align-items:center;padding:16px clamp(16px,2.4vw,32px)">
-    <a href="#top" style="font-weight:600;letter-spacing:-0.01em">Hrithick.xyz</a>
-    <nav style="display:flex;gap:2px;padding:4px;border-radius:1px;background:#CFE1E2;flex-wrap:wrap;justify-self:center">
-      <sc-for list="{{ navItems }}" as="n" hint-placeholder-count="4">
-        <a href="{{ n.href }}" style="padding:7px 14px;border-radius:1px;font-size:13px;background:{{ n.bg }};color:{{ n.fg }};font-weight:{{ n.weight }}">{{ n.label }}</a>
-      </sc-for>
-    </nav>
-    <div style="justify-self:end;display:flex;flex-direction:column;align-items:flex-end;gap:6px">
-      <a href="#enquiry" style="display:flex;align-items:center;gap:8px;padding:7px 14px;border-radius:1px;background:#341F1A;color:#FFF8E7;font-size:13px" style-hover="background:#341F1A;color:#FFF8E7">{{ dot }}{{ spotsLabel }}</a>
-      <a href="/portal" style="color:#8A867E;font-size:12px">Client login</a>
-    </div>
-  </div>
+<div class="site">
+<header class="bar note">
+  <a href="#top">Hrithick’s Eye</a>
+  <nav aria-label="Main"><sc-for list="{{ navItems }}" as="n" hint-placeholder-count="4"><a href="{{ n.href }}" style="text-decoration:{{ n.bg }};text-underline-offset:.4em">{{ n.label }}</a></sc-for></nav>
+  <div class="side"><a class="who" href="/portal" aria-label="Client login" title="Client login"><svg viewBox="0 0 20 20" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.3" aria-hidden="true"><circle cx="10" cy="6.4" r="3.7"></circle><path d="M2.8 18.2c.5-4.3 3.3-6.3 7.2-6.3s6.700 2 7.200 6.300"></path></svg></a><a href="#enquiry">{{ spotsLabel }}</a></div>
 </header>
 
-<section id="top" data-screen-label="01 Intro" style="padding:clamp(56px,9vw,140px) clamp(16px,2.4vw,32px) clamp(40px,5vw,72px);display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:32px">
-  <div style="display:flex;flex-direction:column;gap:6px;color:#6B6862">
-    <span style="color:#341F1A;font-weight:500">Hrithick Chowdary</span>
-    <span>Brand architecture &amp; creative direction</span>
-    <span>For founders and established experts</span>
-  </div>
-  <div style="grid-column:span 2;display:flex;flex-direction:column;gap:28px">
-    <h1 style="margin:0;max-width:17ch;font-weight:500;font-size:clamp(32px,4.4vw,64px);line-height:1.02;letter-spacing:-0.035em;text-wrap:balance">Turning established names into worlds people want to step into.</h1>
-    <p style="margin:0;max-width:62ch;font-size:16px;line-height:1.6">Hrithick.xyz is Hrithick Chowdary’s private brand strategy and creative direction practice for founders and established experts. <a href="/personal-institution/" style="text-decoration:underline">Personal Institution</a> is an 8–10 week founder personal branding and brand architecture engagement. The Architecture engagement is €5,000; scope and any production are agreed separately.</p>
-    <div style="display:flex;gap:10px;flex-wrap:wrap">
-      <a href="#enquiry" style="padding:11px 18px;border-radius:1px;background:#341F1A;color:#FFF8E7;font-weight:500" style-hover="background:#341F1A;color:#FFF8E7">Start a project</a>
-      <a href="#practice" style="padding:11px 18px;border-radius:1px;border:1px solid #D9D6CF;color:#341F1A" style-hover="border-color:#341F1A">Ways to work together</a>
-    </div>
-  </div>
-</section>
+<div id="top" class="pin"><section class="stage hero">
+  <img class="fig arm" src="/art/cut-arm.webp" alt="A sculpted arm reaching up" fetchpriority="high"><img class="fig crowd" src="/art/cut-crowd.webp" alt=""><div class="fig apple"><img class="br-long" src="/art/cut-branch-long.webp" alt="A red apple on a branch, just out of reach"><span class="hit"></span><span class="fruit"><img src="/art/cut-fruit.webp" alt=""></span></div>
+  <p class="n tl note" aria-hidden="true">we have barely<br>begun to explore<br>the possibilities<br>of an individual</p>
+  <p class="sr">We have barely begun to explore the possibilities of an individual.</p>
+  <h1 class="hd"><span class="sr">What one can envision, one can become.</span><span aria-hidden="true"><span class="l"><span class="w wl">W<i>ha</i>t</span> <span class="w wr">one can</span></span><span class="l"><span class="w wl">En<i>vi</i>sion,</span> <span class="w wr">one c<i>an</i></span></span><span class="sc"><span class="w wl">be</span><span class="w wr">come</span></span></span></h1>
+  <p class="n tr note">established names into<br>worlds people step into</p>
+  <div class="n bl"><a class="btn" href="#enquiry">Start a project</a></div>
+  <p class="n br note"><a class="link" href="#practice">Ways to work<br>together</a></p>
+</section></div>
 
-<section id="work" data-screen-label="02 Work" style="padding:0 clamp(8px,1vw,14px) clamp(64px,8vw,120px)">
-  <div style="display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap;padding:0 clamp(8px,1.4vw,18px) 14px;color:#6B6862">
-    <span>Selected work, 2021 to now</span>
-    <div style="display:flex;gap:4px 16px;flex-wrap:wrap">
-      <sc-for list="{{ filters }}" as="f" hint-placeholder-count="4">
-        <button onClick="{{ f.onClick }}" style="padding:0;border:none;background:none;cursor:pointer;color:{{ f.fg }}">{{ f.label }}</button>
-      </sc-for>
-    </div>
-  </div>
-  <div style="columns:{{ colsCss }};column-gap:8px">
+<section class="frame"><div class="board"><img src="/art/svolta-world.webp" width="1254" height="1254" alt="House of Svolta brand world: a hand above pomegranates in a bronze bowl, embossed paper, olives, a leather book, the Svolta monogram, a wax seal, a villa garden, brocade and a drawing of a dome"></div>
+
+<p class="note cap">House of Svolta: the renaissance of individual expression</p><div class="say">
+  <img src="/portrait.jpg" alt="Portrait of Hrithick Chowdary" loading="lazy"><div><p class="lead">I turn established names into worlds people want to step into.</p><p>Personal branding has barely scratched the surface. What if an art director brought a distinctive taste to your story?</p><p><a href="/personal-institution/" style="text-decoration:underline;text-underline-offset:.2em">Personal Institution</a> is brand architecture, personalised to you. Engagements start from €5,000.</p></div>
+</div></section>
+
+<section id="work" class="work">
+  <div class="whead"><p class="note">brand worlds, art direction,<br>handcrafted luxury<br>and creative direction</p>
+    <h2 class="hd"><span class="sr">Selected work</span><span aria-hidden="true"><span class="l">W<i>or</i>k</span><span class="sc">selected</span></span></h2>
+    <div class="filters note"><sc-for list="{{ filters }}" as="f" hint-placeholder-count="4"><button onClick="{{ f.onClick }}" style="text-decoration:{{ f.fg }};text-underline-offset:.4em">{{ f.label }}</button></sc-for></div></div>
+  <div class="grid" style="columns:{{ colsCss }};column-gap:22px">
     <sc-for list="{{ works }}" as="w" hint-placeholder-count="10">
-      <a href="{{ w.href }}" target="_blank" class="work-card" style="display:block;break-inside:avoid;margin-bottom:14px;color:#341F1A">
-        <div style="position:relative;overflow:hidden;border-radius:4px;background:{{ w.bg }}">
-          <img src="{{ w.src }}" alt="{{ w.title }}" loading="lazy" style="width:100%;display:block;aspect-ratio:{{ w.ratio }};object-fit:cover">
-          <span class="work-overlay" style="position:absolute;inset:0;display:flex;align-items:center;justify-content:center"><span class="work-cta" style="padding:8px 16px;border-radius:1px;background:#FFF8E7;color:#341F1A;font-size:12px;font-weight:500">See case study ↗</span></span>
-        </div>
-        <div style="display:flex;justify-content:space-between;gap:8px;padding:8px 2px 0;font-size:12px">
-          <span style="font-weight:500">{{ w.title }}</span><span style="color:#6B6862">{{ w.tag }}</span>
-        </div>
-      </a>
+      <a href="{{ w.href }}" target="_blank" class="work-card"><div class="pic" style="background:{{ w.bg }}"><img src="{{ w.src }}" alt="{{ w.title }}" loading="lazy" style="aspect-ratio:{{ w.ratio }}"></div>
+        <div class="note cap"><span>{{ w.title }}</span><span style="opacity:.75">{{ w.tag }}</span></div></a>
     </sc-for>
   </div>
-  <p style="margin:6px clamp(8px,1.4vw,18px) 0;font-size:12px;color:#8A867E">Paintings are AI-generated editorial studies, not client projects.</p>
+  <p class="note" style="opacity:.75;margin-top:8px">My own paintings and collages are editorial studies, not client projects. Some are hand-drawn, some are AI-generated.</p>
 </section>
 
-<section data-screen-label="03 Case" style="padding:clamp(64px,8vw,120px) clamp(16px,2.4vw,32px);border-top:1px solid #E4E1DA;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:32px">
-  <div style="display:flex;flex-direction:column;gap:6px;color:#6B6862">
-    <span style="color:#341F1A;font-weight:500">Case study</span>
-    <span>Litchi Siciliani</span>
-    <span>Client: Alankrta Naturals, 2023</span>
-  </div>
-  <div style="grid-column:span 2;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:32px;align-items:start">
-    <div style="aspect-ratio:4/5;overflow:hidden;border-radius:4px;background:#C9302C"><img src="https://framerusercontent.com/images/vAEMpzHcA47iSeQq3N9IIEDqMkE.jpg" alt="Litchi Siciliani campaign" style="width:100%;height:100%;object-fit:cover;display:block"></div>
-    <div style="display:flex;flex-direction:column;gap:24px">
-      <p style="margin:0;font-size:clamp(20px,1.8vw,26px);line-height:1.25;letter-spacing:-0.02em;text-wrap:pretty">A brand world built end to end: who it's for, the story it tells, and the "main characters only" campaign that made people want in.</p>
-      <div style="border-top:1px solid #E4E1DA">
-        <sc-for list="{{ caseSteps }}" as="c" hint-placeholder-count="5">
-          <div style="display:grid;grid-template-columns:32px 130px minmax(0,1fr);gap:12px;padding:12px 0;border-bottom:1px solid #E4E1DA">
-            <span style="font-family:'Geist Mono',monospace;font-size:12px;color:#8A867E">{{ c.n }}</span>
-            <span style="font-weight:500">{{ c.t }}</span>
-            <span style="color:#6B6862">{{ c.d }}</span>
-          </div>
-        </sc-for>
-      </div>
-      <a href="https://hrithick.com/works/reckless-protagonistas" target="_blank" style="align-self:flex-start;border-bottom:1px solid currentColor">See the full case ↗</a>
-    </div>
-  </div>
+<section class="stage case">
+  <img class="fig" src="https://framerusercontent.com/images/vAEMpzHcA47iSeQq3N9IIEDqMkE.jpg" alt="Litchi Siciliani campaign" loading="lazy">
+  <h2 class="hd"><span class="sr">Litchi Siciliani</span><span aria-hidden="true"><span class="l">Li<i>tc</i>hi Sicil<i>ia</i>ni</span><span class="sc">main characters only</span></span></h2>
+  <p class="n tl note">case study</p><p class="n tr note">Alankrta Naturals<br>2023</p>
+  <div class="n bl" style="width:min(25vw,340px)"><p style="margin-bottom:16px;font-weight:400">The Protagonistas campaign ran on one idea: main characters only. People wanted in before the brand had told them what it was selling.</p><a class="link" href="https://hrithick.com/works/reckless-protagonistas" target="_blank">See the full case</a></div>
+  <div class="n steps note"><sc-for list="{{ caseSteps }}" as="c" hint-placeholder-count="5"><div><b>{{ c.t }}</b><span style="font-weight:400">{{ c.d }}</span></div></sc-for></div>
+</section>
+<section class="duo"><div class="pair"><div class="tiles"><img src="/art/svolta-tiles.webp" width="1199" height="1312" alt="Glazed relief tiles for House of Svolta in green, burgundy and cream" loading="lazy"></div><div class="poster"><img src="/art/svolta-poster.webp" width="1024" height="1536" alt="House of Svolta poster with an Italian villa framed by acanthus leaves" loading="lazy"></div></div></section>
+
+<div id="practice">
+<section class="stage svc pi">
+  <canvas class="fig day" width="1000" height="1300" role="img" aria-label="The Ideal Day score, example week: each three-hour block from Monday to Sunday is marked as lived or missed, giving 74 percent, and a figure floats at that height on a scale of 0 to 100"></canvas>
+  <h2 class="hd"><span class="sr">Personal Institution</span><span aria-hidden="true"><span class="l">P<i>er</i>sonal</span><span class="l">Ins<i>ti</i>tution</span><span class="sc">the name</span></span></h2>
+  <p class="n tl note">for founders, creators, artists<br>and individuals with<br>zeitgeist stories</p><p class="n tr note">engagements from €5,000<br>personalised to you</p>
+  <div class="n bl copy"><p>Individual expression can still be crafted in ways nobody has tried. Presence comes from inner work. So what if the inside could be art directed?</p><p>That question brought us here. Architecture builds an atmosphere you can flow in. Systems builds the team, and a culture that turns into a brand people delight in and truly trust.</p><div class="acts"><a class="link" href="#enquiry" onClick="{{ pick0 }}">Enquire about this</a><a class="link" href="/personal-institution/">How it works</a></div></div>
+  <ul class="n br note pts"><li>positioning and<br>brand DNA</li><li>aesthetic and<br>sensory direction</li><li>presence and<br>performance coaching</li><li>editorial<br>launch slate</li><li>workflows and<br>governance</li></ul>
+</section>
+<section class="stage svc cd">
+  <div class="fig giant" role="img" aria-label="Drawing of a giant hand holding a lit cigarette; far below, a tiny marble man draped in red looks up at it"><img class="h" src="/art/giant-hand.webp" alt="" width="1900" height="1365"><img class="m" src="/art/giant-man.webp" alt="" width="684" height="909"></div>
+  <h2 class="hd"><span class="sr">Concept to Distribution</span><span aria-hidden="true"><span class="l">Con<i>ce</i>pt to</span><span class="l">Distri<i>bu</i>tion</span><span class="sc">the world</span></span></h2>
+  <p class="n tl note">for luxury brands,<br>unconventional products,<br>blue ocean companies<br>and future tech</p><p class="n tr note">on enquiry</p>
+  <div class="n bl copy"><p>The product, its story, the experience and the team taking it to market. Brands people love talking about, not just premium ones.</p><div class="acts"><a class="link" href="#enquiry" onClick="{{ pick1 }}">Enquire about this</a><a class="link" href="/concept-to-distribution/">How it works</a></div></div>
+  <ul class="n br note pts"><li>myth modelling</li><li>desirability<br>engineering</li><li>six pillars<br>of luxury</li><li>DNA positioning</li></ul>
+</section>
+<section class="stage svc ad">
+  <div class="fig oil"><div class="in"><img class="land" src="/art/room-dark.webp" alt="" width="1956" height="1050"><div class="walker"><img src="/art/walker.webp" alt="Man in a long dark coat walking forward with wide orange wings, standing in a dark room lit by a single shaft of light" width="1956" height="818"></div></div></div>
+  <h2 class="hd"><span class="sr">Art and Creative Direction</span><span aria-hidden="true"><span class="l">Art &amp; Cre<i>at</i>ive</span><span class="l">Di<i>re</i>ction</span><span class="sc">the look</span></span></h2>
+  <p class="n tl note">for a campaign, film,<br>project or brand</p><p class="n tr note">on enquiry</p>
+  <div class="n bl copy"><p>A conceptual universe carried consistently across film, product, spatial and digital.</p><div class="acts"><a class="link" href="#enquiry" onClick="{{ pick3 }}">Enquire about this</a><a class="link" href="/art-and-creative-direction/">How it works</a></div></div>
+  <ul class="n br note pts"><li>narrative system</li><li>visual language</li><li>moodboards and<br>future-state visuals</li><li>guidelines for<br>teams and vendors</li></ul>
+</section>
+<section class="stage svc gf">
+  <div class="fig flyers"><img src="/art/flyers.webp" alt="Four men in dark red suits flying around a deep blue sun, a crowd below reaching up" width="1500" height="1034"></div>
+  <h2 class="hd"><span class="sr">Fractional Partner</span><span aria-hidden="true"><span class="l">Fr<i>ac</i>tional</span><span class="l">P<i>ar</i>tner</span><span class="sc">the venture</span></span></h2>
+  <p class="n tl note">for creators<br>and public figures</p><p class="n tr note">on enquiry</p>
+  <div class="n bl copy"><p>Turn an established audience into a venture. We shape the offer, the brand world, and the people and operations needed to run it.</p><div class="acts"><a class="link" href="#enquiry" onClick="{{ pick2 }}">Enquire about this</a><a class="link" href="/ghost-founder/">How it works</a></div></div>
+  <ul class="n br note pts"><li>venture concept<br>and offer</li><li>brand world<br>from your audience</li><li>team and<br>operating structure</li></ul>
+</section>
+</div>
+
+<section id="about" class="stage info">
+  <h2 class="hd"><span class="sr">From napkin sketch to an international brand. I'm the department in between.</span><span aria-hidden="true"><span class="l">From n<i>ap</i>kin sketch</span><span class="l">to an intern<i>at</i>ional</span><span class="l">br<i>an</i>d</span><span class="sc">in between</span></span></h2>
+  <p class="n tl note">brands built<br>Litchi Siciliani<br>Alankrta Naturals<br><a href="https://houseofsvolta.com" target="_blank">House of Svolta</a></p>
+  <p class="n tr note">8 to 10 weeks<br>direct with Hrithick<br>limited clients</p>
+  <div class="n bl copy"><p>I'm Hrithick Chowdary, a creative director and brand strategist. My experience spans company building, design and creative direction. I start with a question of taste, then follow it into the practical decisions needed to deliver it.</p></div>
+  <div class="n br copy" style="text-align:left"><p>I'm the department in between. Most founders and experts I meet are better at their craft than their public presence lets on. I take that gap personally. It's the whole reason this practice exists. I read every enquiry myself, and I only take on work I can give real attention to.</p></div>
 </section>
 
-<section id="practice" data-screen-label="04 Practice" style="padding:clamp(64px,8vw,120px) clamp(16px,2.4vw,32px);border-top:1px solid #E4E1DA;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:32px">
-  <div style="display:flex;flex-direction:column;gap:6px;color:#6B6862">
-    <span style="color:#341F1A;font-weight:500">Practice</span>
-    <span>Four ways to work together</span>
-    <span>Not sure? Enquire and I'll recommend one.</span>
-  </div>
-  <div style="grid-column:span 2;border-top:1px solid #341F1A">
-    <sc-for list="{{ services }}" as="s" hint-placeholder-count="4">
-      <div style="border-bottom:1px solid #E4E1DA">
-        <button onClick="{{ s.toggle }}" style="width:100%;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,180px),1fr));gap:6px 20px;align-items:baseline;padding:18px 0;border:none;background:none;cursor:pointer;text-align:left;color:#341F1A">
-          <span style="font-size:clamp(18px,1.6vw,22px);font-weight:500;letter-spacing:-0.02em">{{ s.name }}</span>
-          <span style="color:#6B6862">{{ s.line }}</span>
-          <span style="display:flex;justify-content:space-between;gap:12px"><span>{{ s.price }}</span><span style="color:#8A867E">{{ s.sign }}</span></span>
-        </button>
-        <sc-if value="{{ s.open }}" hint-placeholder-val="{{ false }}">
-          <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:20px;padding:0 0 24px">
-            <p style="margin:0;color:#3E3C38;text-wrap:pretty">{{ s.body }}</p>
-            <ul style="margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:4px;color:#3E3C38">
-              <sc-for list="{{ s.points }}" as="p"><li>— {{ p }}</li></sc-for>
-            </ul>
-            <div style="display:flex;flex-direction:column;gap:12px;align-items:flex-start;color:#6B6862">
-              <span>{{ s.forWho }}</span>
-              <a href="{{ s.page }}" style="border-bottom:1px solid currentColor;color:#341F1A">How it works →</a>
-              <a href="#enquiry" onClick="{{ s.pick }}" style="border-bottom:1px solid currentColor;color:#341F1A">Enquire about this ↗</a>
-            </div>
-          </div>
-        </sc-if>
-      </div>
-    </sc-for>
-  </div>
+<section class="vision">
+  <div class="v vt"><h2>Vision note</h2></div>
+  <div class="v v3"><h3>What I’ll acquire</h3><p>A small team I trust. A system that remembers for me. One real case study a quarter.</p></div>
+  <p class="v vr note">The client writes it.<br>Nobody edits their final words.</p>
+  <div class="v v1"><h3>Where I am now</h3><p>I work alone from a laptop, between two countries. Good clients, but each one starts from zero. Money comes in waves.</p></div>
+  <div class="v vf"><svg viewBox="0 0 920 1150" role="img" aria-label="A figure in a hat and long coat, arms wide, standing inside a circle and a square; the open coat shows the sea at sunset"><g fill="none" stroke="#D2523A" stroke-width="2.4"><circle pathLength="1" cx="450" cy="597.6" r="506" transform="rotate(-90 450 597.6)"/><path pathLength="1" d="M72 1104V19H828V1104Z"/><path pathLength="1" d="M450 1142V14"/></g><image href="/art/vision-figure.webp" width="920" height="1150"/></svg></div>
+  <div class="v v2"><h3>Where I’m headed</h3><p>A studio with a name people say quietly. Five clients a year, each one an institution. A long table, a sea view, and my own films.</p></div>
+  <div class="v vl"></div>
+  <div class="v v4"><h3>What I’ll let go</h3><p>Saying yes to everything. Starting over with each client. Waiting to be ready.</p></div>
+  <p class="v ve note">Example note</p>
 </section>
 
-<section id="about" data-screen-label="05 Info" style="padding:clamp(64px,8vw,120px) clamp(16px,2.4vw,32px);border-top:1px solid #E4E1DA;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:32px">
-  <div style="display:flex;flex-direction:column;gap:16px">
-    <span style="font-weight:500">Info</span>
-    <div style="max-width:240px;aspect-ratio:4/5;overflow:hidden;border-radius:4px;background:#341F1A"><img src="/portrait.jpg" alt="Portrait of Hrithick Chowdary" style="width:100%;height:100%;object-fit:cover;display:block;object-position:50% 14%"></div>
-  </div>
-  <div style="grid-column:span 2;display:flex;flex-direction:column;gap:24px;max-width:760px">
-    <p style="margin:0;font-size:clamp(20px,1.8vw,26px);line-height:1.25;letter-spacing:-0.02em;text-wrap:pretty">From napkin sketch to an international brand. I'm the department in between.</p>
-    <p style="margin:0;color:#3E3C38;font-size:15px;text-wrap:pretty">I'm Hrithick Chowdary, a creative director and brand strategist. My experience spans company building, operations, hospitality, education and creative direction. I start with a question of taste, then follow it into the practical decisions needed to deliver it.</p>
-    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,180px),1fr));gap:20px;padding-top:16px;border-top:1px solid #E4E1DA;color:#6B6862">
-      <div style="display:flex;flex-direction:column;gap:2px"><span style="color:#341F1A;font-weight:500">Brands built</span><span>Litchi Siciliani</span><span>Alankrta Naturals</span><a href="https://houseofsvolta.com" target="_blank" style="color:#6B6862">House of Svolta ↗</a></div>
-      <div style="display:flex;flex-direction:column;gap:2px"><span style="color:#341F1A;font-weight:500">Disciplines</span><span>Positioning</span><span>Identity &amp; art direction</span><span>Systems &amp; teams</span></div>
-      <div style="display:flex;flex-direction:column;gap:2px"><span style="color:#341F1A;font-weight:500">Engagement</span><span>8 to 10 weeks</span><span>Direct with Hrithick</span><span>Limited clients</span></div>
-    </div>
-    <div style="border-radius:16px;border:1px solid #E4E1DA;overflow:hidden;max-width:460px;margin-top:8px">
-      <div style="padding:10px 16px;background:#CFE1E2;font-size:13px;color:#6B6862">A note from me, directly:</div>
-      <div style="padding:16px;display:flex;gap:12px;align-items:flex-start;background:#FFFFFF">
-        <img src="/portrait.jpg" alt="Hrithick Chowdary" style="width:34px;height:34px;border-radius:50%;object-fit:cover;object-position:50% 14%;flex:none">
-        <p style="margin:0;font-size:14px;line-height:1.5;color:#3E3C38;text-wrap:pretty">Most founders and experts I meet are better at their craft than their public presence lets on. I take that gap personally — it's the whole reason this practice exists. I read every enquiry myself, and I only take on work I can give real attention to.</p>
-      </div>
-    </div>
-  </div>
+<section class="faq">
+  <h2 class="hd">Q<i>ue</i>stions</h2>
+  <div><sc-for list="{{ faqs }}" as="q" hint-placeholder-count="5"><div><button class="q" onClick="{{ q.onClick }}">{{ q.q }}<span aria-hidden="true">{{ q.sign }}</span></button><sc-if value="{{ q.open }}" hint-placeholder-val="{{ false }}"><p style="margin:0 0 20px;max-width:60ch">{{ q.a }}</p></sc-if></div></sc-for>
+    <p class="note" style="padding-top:20px;border-top:1px solid rgba(239,230,210,.4)"><a href="mailto:collab@hrithick.xyz">collab@hrithick.xyz</a></p></div>
 </section>
 
-<section data-screen-label="06 FAQ" style="padding:clamp(64px,8vw,120px) clamp(16px,2.4vw,32px);border-top:1px solid #E4E1DA;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:32px">
-  <div style="display:flex;flex-direction:column;gap:6px;color:#6B6862">
-    <span style="color:#341F1A;font-weight:500">Questions</span>
-    <a href="mailto:collab@hrithick.xyz" style="color:#6B6862">collab@hrithick.xyz</a>
-  </div>
-  <div style="grid-column:span 2;border-top:1px solid #341F1A">
-    <sc-for list="{{ faqs }}" as="q" hint-placeholder-count="6">
-      <div style="border-bottom:1px solid #E4E1DA">
-        <button onClick="{{ q.onClick }}" style="width:100%;display:flex;justify-content:space-between;gap:20px;padding:14px 0;border:none;background:none;cursor:pointer;text-align:left;color:#341F1A;font-size:15px">{{ q.q }}<span style="color:#8A867E">{{ q.sign }}</span></button>
-        <sc-if value="{{ q.open }}" hint-placeholder-val="{{ false }}">
-          <p style="margin:0 0 18px;max-width:640px;color:#3E3C38">{{ q.a }}</p>
-        </sc-if>
-      </div>
-    </sc-for>
-  </div>
-</section>
-
-<section id="enquiry" data-screen-label="07 Enquiry" style="padding:clamp(64px,8vw,120px) clamp(16px,2.4vw,32px);border-top:1px solid #E4E1DA;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:32px">
-  <div style="display:flex;flex-direction:column;gap:6px;color:#6B6862">
-    <span style="color:#341F1A;font-weight:500">Project enquiry</span>
-    <span>Reviewed for fit, scope and availability.</span>
-    <a href="https://calendly.com/mikkilinenihrithickchowdary/30min" target="_blank" style="color:#341F1A;border-bottom:1px solid currentColor;align-self:flex-start;margin-top:8px">Or book a 30-min call ↗</a>
-  </div>
-  <div style="grid-column:span 2;max-width:760px">
+<section id="enquiry" class="enq">
+  <div class="stage"><div class="cast"></div><img class="sky" src="/art/ember.webp" alt="Painting of a giant hand lowering a lit cigarette through a deep blue sky, a small falling figure beneath the ember" width="2420" height="1668" loading="lazy"><div class="fig eye"><img src="/art/eye-still.webp" alt="Drawing of an eye opening, close up, in warm orange and black ink" width="1600" height="898" loading="lazy"></div><h2 class="hd"><span class="sr">What one can envision, one can become.</span><span aria-hidden="true"><span class="l">W<i>ha</i>t one can</span><span class="l">En<i>vi</i>sion, one c<i>an</i></span><span class="sc">become</span></span></h2></div>
+  <div class="formbox"><p class="note" style="display:flex;justify-content:space-between;gap:12px 32px;flex-wrap:wrap;margin-bottom:28px"><span>project enquiry, reviewed for<br>fit, scope and availability</span><a href="https://calendly.com/mikkilinenihrithickchowdary/30min" target="_blank" style="text-decoration:underline;text-underline-offset:.25em">or book a 30-min call</a></p>
       <form onSubmit="{{ submit }}" novalidate="{{ true }}" style="display:flex;flex-direction:column;gap:22px">
         <div style="display:flex;flex-direction:column;gap:6px">
           <div style="display:flex;gap:6px">
             <sc-for list="{{ eqDots }}" as="d" hint-placeholder-count="3">
-              <span style="flex:1;height:4px;border-radius:1px;background:{{ d.bg }}"></span>
+              <span style="flex:1;height:4px;background:{{ d.bg }}"></span>
             </sc-for>
           </div>
-          <span style="font-size:12px;color:#8A867E">About 2 minutes · {{ eqStepLabel }}</span>
-          <span style="font-size:13px;color:#B5472F;min-height:16px">{{ eqError }}</span>
+          <span style="font-size:15px;color:inherit;font-family:var(--mono)">About 2 minutes · {{ eqStepLabel }}</span>
+          <span style="font-size:15px;font-weight:700;min-height:16px">{{ eqError }}</span>
         </div>
 
         <div style="display:{{ eqStep0Disp }};flex-direction:column;gap:22px">
-          <p style="margin:0;font-size:clamp(20px,1.8vw,26px);line-height:1.25;letter-spacing:-0.02em">What would you like your name to make possible?</p>
+          <p style="margin:0;line-height:1.2;font-family:'Cormorant',Georgia,serif" class="ask">Let’s design your character like a protagonist in a movie</p>
           <div style="display:flex;gap:6px;flex-wrap:wrap">
             <sc-for list="{{ chips }}" as="c" hint-placeholder-count="5">
-              <button type="button" onClick="{{ c.onClick }}" style="padding:7px 13px;border-radius:1px;border:1px solid {{ c.bd }};background:{{ c.bg }};color:{{ c.fg }};cursor:pointer;font-size:13px">{{ c.label }}</button>
+              <button type="button" onClick="{{ c.onClick }}" style="padding:9px 13px;border:1px solid {{ c.bd }};background:{{ c.bg }};color:{{ c.fg }};cursor:pointer;font-size:15px">{{ c.label }}</button>
             </sc-for>
           </div>
-          <button type="button" onClick="{{ eqNext }}" style="align-self:flex-start;padding:11px 20px;border-radius:1px;border:none;background:#341F1A;color:#FFF8E7;cursor:pointer;font-size:14px">Next →</button>
+          <button type="button" onClick="{{ eqNext }}" style="align-self:flex-start;padding:11px 20px;border:none;background:#EFE6D2;color:#12100E;cursor:pointer;font-size:15px">Next</button>
         </div>
 
         <div style="display:{{ eqStep1Disp }};flex-direction:column;gap:22px">
-          <p style="margin:0;font-size:clamp(20px,1.8vw,26px);line-height:1.25;letter-spacing:-0.02em">Who am I speaking with?</p>
+          <p style="margin:0;line-height:1.2;font-family:'Cormorant',Georgia,serif" class="ask">Who am I speaking with?</p>
           <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:22px">
-            <input name="name" placeholder="Name" style="padding:10px 0;border:none;border-bottom:1px solid {{ eqNameBd }};background:transparent;font-size:15px;outline:none">
-            <input name="email" type="email" placeholder="Email" style="padding:10px 0;border:none;border-bottom:1px solid {{ eqEmailBd }};background:transparent;font-size:15px;outline:none">
+            <input name="name" aria-label="Name" autocomplete="name" placeholder="Name" style="padding:10px 0;border:none;border-bottom:1px solid {{ eqNameBd }};background:transparent;font-size:15px;">
+            <input name="email" type="email" aria-label="Email" autocomplete="email" placeholder="Email" style="padding:10px 0;border:none;border-bottom:1px solid {{ eqEmailBd }};background:transparent;font-size:15px;">
           </div>
           <div style="display:flex;gap:10px">
-            <button type="button" onClick="{{ eqBack }}" style="padding:11px 20px;border-radius:1px;border:1px solid #D9D6CF;background:none;color:#341F1A;cursor:pointer;font-size:14px">Back</button>
-            <button type="button" onClick="{{ eqNext }}" style="padding:11px 20px;border-radius:1px;border:none;background:#341F1A;color:#FFF8E7;cursor:pointer;font-size:14px">Next →</button>
+            <button type="button" onClick="{{ eqBack }}" style="padding:11px 20px;border:1px solid #EFE6D2;background:none;color:#EFE6D2;cursor:pointer;font-size:15px">Back</button>
+            <button type="button" onClick="{{ eqNext }}" style="padding:11px 20px;border:none;background:#EFE6D2;color:#12100E;cursor:pointer;font-size:15px">Next</button>
           </div>
         </div>
 
         <div style="display:{{ eqStep2Disp }};flex-direction:column;gap:22px">
-          <p style="margin:0;font-size:clamp(20px,1.8vw,26px);line-height:1.25;letter-spacing:-0.02em">Where you are now, and the ambition ahead.</p>
-          <input name="link" placeholder="Website or social link (optional)" style="padding:10px 0;border:none;border-bottom:1px solid #CFCBC3;background:transparent;font-size:15px;outline:none">
-          <textarea name="message" rows="4" placeholder="A few lines on where you are and where you want to go" style="padding:10px 0;border:none;border-bottom:1px solid {{ eqMessageBd }};background:transparent;font-size:15px;outline:none;resize:vertical"></textarea>
+          <p style="margin:0;line-height:1.2;font-family:'Cormorant',Georgia,serif" class="ask">Where you are now, and the ambition ahead.</p>
+          <input name="link" aria-label="Website or social link (optional)" placeholder="Website or social link (optional)" style="padding:10px 0;border:none;border-bottom:1px solid #EFE6D2;background:transparent;font-size:15px;">
+          <textarea name="message" aria-label="Your message" rows="4" placeholder="A few lines on where you are and where you want to go" style="padding:10px 0;border:none;border-bottom:1px solid {{ eqMessageBd }};background:transparent;font-size:15px;;resize:vertical"></textarea>
           <div style="display:flex;gap:10px">
-            <button type="button" onClick="{{ eqBack }}" style="padding:11px 20px;border-radius:1px;border:1px solid #D9D6CF;background:none;color:#341F1A;cursor:pointer;font-size:14px">Back</button>
-            <button type="submit" style="padding:11px 20px;border-radius:1px;border:none;background:#341F1A;color:#FFF8E7;cursor:{{ eqSendCursor }};opacity:{{ eqSendOpacity }};font-size:14px">{{ eqSendLabel }}</button>
+            <button type="button" onClick="{{ eqBack }}" style="padding:11px 20px;border:1px solid #EFE6D2;background:none;color:#EFE6D2;cursor:pointer;font-size:15px">Back</button>
+            <button type="submit" style="padding:11px 20px;border:none;background:#EFE6D2;color:#12100E;cursor:{{ eqSendCursor }};opacity:{{ eqSendOpacity }};font-size:15px">{{ eqSendLabel }}</button>
           </div>
         </div>
       </form>
   </div>
 </section>
 
-<footer style="padding:40px clamp(16px,2.4vw,32px) 24px;border-top:1px solid #E4E1DA;display:flex;flex-direction:column;gap:56px">
-  <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,180px),1fr));gap:28px;color:#6B6862">
-    <div style="display:flex;flex-direction:column;gap:2px">
-      <span style="color:#341F1A;font-weight:500">Other links</span>
-      <a href="https://www.instagram.com/hrithick.xyz" target="_blank" style="color:#6B6862">Instagram</a>
-      <a href="https://www.linkedin.com/in/hrithick-chowdary-m-81a51719a/" target="_blank" style="color:#6B6862">LinkedIn</a>
-      <a href="https://www.behance.net/hrithicchowdar1/projects" target="_blank" style="color:#6B6862">Behance</a>
-    </div>
-    <div style="display:flex;flex-direction:column;gap:2px">
-      <span style="color:#341F1A;font-weight:500">Contact</span>
-      <a href="mailto:collab@hrithick.xyz" style="color:#6B6862">collab@hrithick.xyz</a>
-      <a href="https://houseofsvolta.com" target="_blank" style="color:#6B6862">House of Svolta ↗</a>
-    </div>
-    <a href="#enquiry" style="justify-self:start;align-self:start;display:flex;align-items:center;gap:8px;padding:7px 14px;border-radius:1px;background:#341F1A;color:#FFF8E7;font-size:13px" style-hover="background:#341F1A;color:#FFF8E7">{{ dot }}{{ spotsLabel }}</a>
-  </div>
-  <div style="font-weight:600;font-size:clamp(56px,15.5vw,280px);line-height:0.8;letter-spacing:-0.065em;margin-left:-0.04em">Hrithick</div>
-  <div style="display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;font-size:12px;color:#8A867E">
-    <span>All rights reserved © 2026. Hrithick</span>
-    <div style="display:flex;gap:16px"><a href="/privacy/" style="color:#8A867E">Privacy</a><a href="/terms/" style="color:#8A867E">Terms</a><a href="#top" style="color:#8A867E">Back to top ↑</a></div>
-  </div>
+<footer class="foot-end note">
+    <span><a href="https://www.instagram.com/hrithick.xyz" target="_blank">Instagram</a><br><a href="https://www.linkedin.com/in/hrithick-chowdary-m-81a51719a/" target="_blank">LinkedIn</a><br><a href="https://www.behance.net/hrithicchowdar1/projects" target="_blank">Behance</a></span>
+    <span><a href="mailto:collab@hrithick.xyz">collab@hrithick.xyz</a><br><a href="https://houseofsvolta.com" target="_blank">House of Svolta</a></span>
+    <span><a href="/privacy/">Privacy</a><br><a href="/terms/">Terms</a><br><a href="#top">Back to top</a></span>
+    <span>All rights reserved<br>© 2026 Hrithick</span>
 </footer>
 </div>
 </x-dc>
@@ -284,7 +501,7 @@ class Component extends DCLogic {
     const h = React.createElement, s = this.state;
     const spots = this.props.spots ?? 2;
     const cols = this.props.galleryCols ?? 4;
-    const dot = h('span', { style: { width: 7, height: 7, borderRadius: '50%', background: '#341F1A', display: 'inline-block', animation: 'pulse 1.6s ease-in-out infinite' } });
+    const dot = h('span', { style: { width: 7, height: 7, borderRadius: '50%', background: '#F0604C', display: 'inline-block', animation: 'pulse 1.6s ease-in-out infinite' } });
 
     const all = [
       { title: 'Litchi Siciliani', tag: 'Brand world', cat: 'Brand', src: 'https://framerusercontent.com/images/vAEMpzHcA47iSeQq3N9IIEDqMkE.jpg', href: 'https://hrithick.com/works/reckless-protagonistas', bg: '#C9302C', ratio: '4/5' },
@@ -300,31 +517,31 @@ class Component extends DCLogic {
     ];
     const navItems = [['Work', '#work'], ['Practice', '#practice'], ['Info', '#about'], ['Enquiry', '#enquiry']].map(([label, href]) => {
       const on = s.section === href.slice(1);
-      return { label, href, bg: on ? '#341F1A' : 'transparent', fg: on ? '#FFF8E7' : '#6B6862', weight: on ? 500 : 400 };
+      return { label, href, bg: on ? 'underline' : 'none', fg: '#EFE6D2', weight: on ? 500 : 400 };
     });
     const works = s.filter === 'All' ? all : all.filter(w => w.cat === s.filter);
-    const filters = ['All', 'Brand', 'Art', 'Editorial'].map(l => ({ label: l, fg: s.filter === l ? '#341F1A' : '#8A867E', onClick: () => this.setState({ filter: l }) }));
+    const filters = ['All', 'Brand', 'Art', 'Editorial'].map(l => ({ label: l, fg: s.filter === l ? 'underline' : 'none', onClick: () => this.setState({ filter: l }) }));
 
     const caseSteps = [['01', 'Positioning', 'Who it is for and the desire it answers'], ['02', 'Narrative', 'Origin, myth and voice'], ['03', 'Identity', 'Visual language and sensory character'], ['04', 'Art direction', 'Casting, styling, the campaign shoot'], ['05', 'Communication', 'Consistent across every channel']].map(([n, t, d]) => ({ n, t, d }));
 
     const svcData = [
-      { name: 'Personal Institution', page: '/personal-institution/', line: 'Positioning, identity and public presence built around your expertise.', price: 'From €5,000', forWho: 'For founders, experts, coaches and creators', body: 'For people whose work has substance but whose public presence has yet to express it. Architecture builds the foundation; Systems builds the team behind an existing brand.', points: ['Positioning and brand DNA', 'Aesthetic and sensory direction', 'Presence and performance coaching', 'Editorial launch slate', 'Workflows and governance'] },
-      { name: 'Concept to Distribution', page: '/concept-to-distribution/', line: 'The product, its story, the experience and the team taking it to market.', price: 'On enquiry', forWho: 'For luxury, consumer, lifestyle and wellness brands', body: 'Positioning luxury founders as category creators: brands people love talking about, not just premium ones.', points: ['Myth modelling', 'Desirability engineering', 'Six Pillars of Luxury', 'DNA positioning'] },
-      { name: 'Ghost Founder', page: '/ghost-founder/', line: 'Turn an established audience into a venture.', price: 'On enquiry', forWho: 'For creators and public figures', body: 'We shape the offer, the brand world, and the people and operations needed to run it.', points: ['Venture concept and offer', 'Brand world from your audience', 'Team and operating structure'] },
+      { name: 'Personal Institution', page: '/personal-institution/', line: 'Positioning, identity and public presence built around your expertise.', price: 'Personalised, from €5,000', forWho: 'For founders, creators, artists and individuals with zeitgeist stories', body: 'Individual expression can still be crafted in ways nobody has tried. Presence comes from inner work. So what if the inside could be art directed? That question brought us here. Architecture builds an atmosphere you can flow in. Systems builds the team, and a culture that turns into a brand people delight in and truly trust.', points: ['Positioning and brand DNA', 'Aesthetic and sensory direction', 'Presence and performance coaching', 'Editorial launch slate', 'Workflows and governance'] },
+      { name: 'Concept to Distribution', page: '/concept-to-distribution/', line: 'The product, its story, the experience and the team taking it to market.', price: 'On enquiry', forWho: 'For luxury brands, unconventional products, blue ocean companies and future tech', body: 'Positioning luxury founders as category creators: brands people love talking about, not just premium ones.', points: ['Myth modelling', 'Desirability engineering', 'Six Pillars of Luxury', 'DNA positioning'] },
+      { name: 'Fractional Partner', page: '/ghost-founder/', line: 'Turn an established audience into a venture.', price: 'On enquiry', forWho: 'For creators and public figures', body: 'We shape the offer, the brand world, and the people and operations needed to run it.', points: ['Venture concept and offer', 'Brand world from your audience', 'Team and operating structure'] },
       { name: 'Art & Creative Direction', page: '/art-and-creative-direction/', line: 'Concept and expression through imagery, type, material and composition.', price: 'On enquiry', forWho: 'For a campaign, film, project or brand', body: 'A conceptual universe carried consistently across film, product, spatial and digital.', points: ['Narrative system', 'Visual language', 'Moodboards and future-state visuals', 'Guidelines for teams and vendors'] },
     ];
     const services = svcData.map((d, i) => { const open = s.svc === i; return { ...d, open, sign: open ? '−' : '+', toggle: () => this.setState({ svc: open ? -1 : i }), pick: () => this.setState({ chip: d.name }) }; });
 
     const faqs = [
-      ['Which engagement fits my ambition?', 'Personal Institution is for your name and reputation. Concept to Distribution is for a product or existing brand. Ghost Founder connects an audience to a venture. Art & Creative Direction is a specific creative assignment.'],
-      ['What is the investment?', 'Architecture is €5,000 over 8 to 10 weeks. Systems begins with a $1,000 study, then $2,500 to $3,000 a month, three-month minimum. Other engagements are scoped on enquiry.'],
+      ['Which engagement fits my ambition?', 'Personal Institution is for your name and reputation. Concept to Distribution is for a product or existing brand. Fractional Partner connects an audience to a venture. Art & Creative Direction is a specific creative assignment.'],
+      ['What is the investment?', 'Engagements start from €5,000. Every offer is personalised: we agree the scope, timing and price together after a first conversation.'],
       ['Will I work directly with Hrithick?', 'Yes. Scope, cadence and any specialist contribution are defined in your agreement.'],
       ['Are filming and production included?', 'Direction and production are distinct. Filming, photography and editing are included only when explicitly scoped.'],
       ['How do we begin?', 'Send an enquiry with your ambition and current position. I review it for fit and reply with a next step.'],
     ].map(([q, a], i) => ({ q, a, open: s.faq === i, sign: s.faq === i ? '−' : '+', onClick: () => this.setState({ faq: s.faq === i ? -1 : i }) }));
 
-    const chips = ['Personal Institution', 'Concept to Distribution', 'Ghost Founder', 'Art & Creative Direction', 'Not sure yet'].map(l => { const on = s.chip === l; return { label: l, bg: on ? '#341F1A' : 'transparent', fg: on ? '#FFF8E7' : '#341F1A', bd: on ? '#341F1A' : '#CFCBC3', onClick: () => this.setState({ chip: l }) }; });
-    const eqDots = [0, 1, 2].map(i => ({ bg: i <= s.eqStep ? '#341F1A' : '#E4E1DA' }));
+    const chips = ['Personal Institution', 'Concept to Distribution', 'Fractional Partner', 'Art & Creative Direction', 'Not sure yet'].map(l => { const on = s.chip === l; return { label: l, bg: on ? '#EFE6D2' : 'transparent', fg: on ? '#12100E' : '#EFE6D2', bd: '#EFE6D2', onClick: () => this.setState({ chip: l }) }; });
+    const eqDots = [0, 1, 2].map(i => ({ bg: i <= s.eqStep ? '#EFE6D2' : 'rgba(239,230,210,.3)' }));
     const eqStepLabel = ['Step 1 of 3', 'Step 2 of 3', 'Step 3 of 3'][s.eqStep];
     const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
     const eqNext = () => {
@@ -360,18 +577,74 @@ class Component extends DCLogic {
       } catch (err) { failed(err); }
     };
 
-    const fieldBd = key => s.eqErrField === key ? '#B5472F' : '#CFCBC3';
+    const fieldBd = key => s.eqErrField === key ? '#F0A594' : '#EFE6D2';
 
     return {
+      pick0: services[0].pick, pick1: services[1].pick, pick2: services[2].pick, pick3: services[3].pick,
       dot, navItems, works, filters, caseSteps, services, faqs, chips, submit,
       colsCss: `${cols} 220px`,
-      spotsLabel: `${spots} ${spots === 1 ? 'spot' : 'spots'} left this quarter`,
+      spotsLabel: `${spots} ${spots === 1 ? 'spot' : 'spots'} left`,
       eqStep0Disp: s.eqStep === 0 ? 'flex' : 'none', eqStep1Disp: s.eqStep === 1 ? 'flex' : 'none', eqStep2Disp: s.eqStep === 2 ? 'flex' : 'none', eqDots, eqStepLabel, eqNext, eqBack,
-      eqError: s.eqError || '', eqSending: !!s.eqSending, eqSendLabel: s.eqSending ? 'Sending…' : 'Send enquiry ↗', eqSendCursor: s.eqSending ? 'wait' : 'pointer', eqSendOpacity: s.eqSending ? 0.6 : 1, eqNameBd: fieldBd('name'), eqEmailBd: fieldBd('email'), eqMessageBd: fieldBd('message'),
+      eqError: s.eqError || '', eqSending: !!s.eqSending, eqSendLabel: s.eqSending ? 'Sending…' : 'Send enquiry', eqSendCursor: s.eqSending ? 'wait' : 'pointer', eqSendOpacity: s.eqSending ? 0.6 : 1, eqNameBd: fieldBd('name'), eqEmailBd: fieldBd('email'), eqMessageBd: fieldBd('message'),
     };
   }
 }
 </script>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><filter id="mb" x="-5%" y="-15%" width="110%" height="130%"><feGaussianBlur stdDeviation="0 0"/></filter></svg>
+<script>
+/* Opening scene: scroll lowers the apple to just above the hand */
+(function(){
+  if(matchMedia('(prefers-reduced-motion:reduce)').matches)return;
+  var wrap,hero,bar,apple,imgs,words,blur=document.querySelector('#mb feGaussianBlur'),M={},x=0,v=0,sw=0,sv=0,last=0,run=false,ay0=0,bound=false;
+  function ease(t){t=t<0?0:t>1?1:t;return t*t*t*(t*(t*6-15)+10)}
+  function measure(){
+    M.bar=bar.offsetHeight;wrap.style.setProperty('--bar',M.bar+'px');
+    M.h=hero.offsetHeight;M.w=hero.offsetWidth;M.span=wrap.offsetHeight-M.h;M.phone=M.w<=800;M.arm=hero.querySelector('.arm').offsetHeight;M.app=apple.offsetHeight*2.3;
+    var hd=hero.querySelector('.hd'),c=M.w/2-hd.offsetLeft,gap=apple.offsetHeight*.27*1.3+M.w*.008,room=M.w/2-gap-(M.phone?12:24),big=0;
+    words.forEach(function(e){big=Math.max(big,e.offsetWidth)});M.s=Math.min(1,room/big);
+    M.d=words.map(function(e,i){return i%2?c+gap-e.offsetLeft:c-gap-(e.offsetLeft+e.offsetWidth)});
+  }
+  function target(){var t=(M.bar-wrap.getBoundingClientRect().top)/M.span;return t<0?0:t>1?1:t}
+  function draw(){
+    var a=ease(x/.86),arm=ease((x-.08)/.8),sp=ease((x-.03)/.66),y=a*M.h*(M.phone?.315:.21),st=hero.style,
+      /* opposing turns: hand clockwise, apple anticlockwise; the sideways drift each pivot adds is taken back out by the end */
+      turn=ease(x/.94),hr=-9+14*turn,ar=8-12*turn,rad=Math.PI/180,hx=-Math.sin(5*rad)*M.arm*turn,cx=-Math.sin(4*rad)*M.app*turn;
+    st.setProperty('--ay',y.toFixed(2)+'px');st.setProperty('--ax',((1-a)*(M.phone?.27*M.w:0)+cx).toFixed(2)+'px');
+    st.setProperty('--ar',ar.toFixed(3)+'deg');st.setProperty('--hr',hr.toFixed(3)+'deg');st.setProperty('--hx',hx.toFixed(2)+'px');st.setProperty('--hy',(-arm*M.h*(M.phone?.09:.1)).toFixed(2)+'px');
+    st.setProperty('--ty',(M.phone?-sp*M.h*.155:0).toFixed(2)+'px');st.setProperty('--sx',(sp*M.w*(M.phone?.05:.034)).toFixed(2)+'px');st.setProperty('--kk',(1-ease(x/.9)).toFixed(3));st.setProperty('--tl',(1-ease(x/.4)).toFixed(3));st.setProperty('--sw',sw.toFixed(3)+'deg');
+    words.forEach(function(e,i){e.style.transform=sp?'translateX('+(M.d[i]*sp).toFixed(2)+'px) scale('+(1-(1-M.s)*sp).toFixed(4)+')':''});
+    return y;
+  }
+  function frame(now){
+    var dt=Math.min(.034,(now-last)/1000||.016),t=target();last=now;
+    /* critically damped follow: starts and settles softly however hard the wheel is spun */
+    var W=6.2;for(var n=0;n<2;n++){var h=dt/2;v+=(W*W*(t-x)-2*W*v)*h;x+=v*h}
+    var y=draw(),vy=(y-ay0)/dt;ay0=y;
+    sv+=((-vy*.006-sw)*70-5*sv)*dt;sw+=sv*dt;
+    var b=Math.min(5,Math.abs(vy)/60*.42);blur.setAttribute('stdDeviation','0 '+b.toFixed(2));
+    imgs.forEach(function(e){e.style.filter=b>.3?'url(#mb)':''});
+    if(Math.abs(t-x)<.0002&&Math.abs(v)<.0005&&Math.abs(sw)<.01&&Math.abs(sv)<.02){x=t;v=sw=sv=0;draw();run=false}else requestAnimationFrame(frame);
+  }
+  function go(){if(wrap&&!wrap.isConnected){wrap=null;init()}if(!run&&wrap){run=true;last=performance.now();requestAnimationFrame(frame)}}
+  function init(){
+    wrap=document.querySelector('.pin');if(!wrap||wrap.closest('x-dc')||!wrap.querySelectorAll('.w').length){wrap=null;return setTimeout(init,60)}
+    hero=wrap.querySelector('.hero');bar=document.querySelector('.bar');apple=hero.querySelector('.apple');imgs=[].slice.call(apple.querySelectorAll('img'));words=[].slice.call(hero.querySelectorAll('.w'));
+    wrap.classList.add('on');measure();x=target();draw();if(bound)return;bound=true;
+    addEventListener('scroll',go,{passive:true});addEventListener('resize',function(){if(!wrap)return;measure();draw();go()});
+    if(document.fonts)document.fonts.ready.then(function(){if(wrap){measure();draw()}});addEventListener('load',function(){if(wrap){measure();draw()}});
+  }
+  init();
+})();
+</script>
+<script src="/solvent.js" defer></script>
+<script src="/board.js" defer></script>
+<script src="/pair.js" defer></script>
+<script src="/wind.js" defer></script>
+<script src="/day.js" defer></script>
+<script src="/vision.js" defer></script>
+<script src="/eye.js" defer></script><script src="/ash.js" defer></script><script src="/spot.js" defer></script>
+<script src="/fly.js" defer></script>
+<script src="/wings.js" defer></script>
 </body>
 </html>
 

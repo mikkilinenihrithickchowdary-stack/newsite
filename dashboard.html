@@ -600,7 +600,8 @@ const TEMPLATES = [
   ] },
 ];
 const tplById = id => TEMPLATES.find(t => t.id === id) || TEMPLATES[0];
-const tplForService = s => TEMPLATES.find(t => t.service === s) || TEMPLATES[0];
+const SERVICE_ALIAS = { 'Fractional Partner': 'Ghost Founder' };   // renamed on the public site; older records keep the old name
+const tplForService = s => TEMPLATES.find(t => t.service === (SERVICE_ALIAS[s] || s)) || TEMPLATES[0];
 function inst(tpl, clientId, start, frac, id, name, risk) {
   const total = tpl.sections.reduce((a, s) => a + s[1].length, 0);
   const sections = tpl.sections.map((s, si) => ({ id: id + 's' + si, name: s[0] }));
